@@ -63,7 +63,7 @@ theorem first_ressentiment : firstWith .ressentiment = some beyondGoodAndEvil :=
 
 theorem first_perspectivism : firstWith .perspectivism = some beyondGoodAndEvil := rfl
 
-theorem first_herd_morality : firstWith .herdMorality = some beyondGoodAndEvil := rfl
+theorem first_herd_morality : firstWith .herdMorality = some gayScience := rfl
 
 theorem first_christian_morality_critique :
     firstWith .christianMoralityCritique = some thusSpokeZarathustra := rfl

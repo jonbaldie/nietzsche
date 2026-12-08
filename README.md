@@ -21,7 +21,7 @@ lakefile.toml               library target `Nietzsche`, no dependencies
 Nietzsche.lean              root module, imports all
 Nietzsche/
   Basic.lean       core types (Work, Phase, Thesis, Date, Aphorism) + list utils
-  Corpus.lean      data: 24 works, part lists for the major texts
+  Corpus.lean      data: 25 works, part lists for the major texts
   Lifecycle.lean   life dates and arithmetic theorems
   Chronology.lean  ordering, distinctness, spans and gaps
   Phases.lean      three-period classification and partition theorems
@@ -34,8 +34,7 @@ Nietzsche/
 ```
 
 111 theorems.  There are no `sorry`/`admit`/`axiom` declarations anywhere;
-sampled theorems depend only on standard axioms (`propext` at most,
-usually none).
+all theorems depend only on standard axioms (`propext`, `Quot.sound`).
 
 ## 2. Scope
 
@@ -43,9 +42,9 @@ usually none).
 | --- | ---: | --------------- |
 | Principal books (`principalWorks`) | 9 | 1872–1889 |
 | Lifetime supplements (`supplements`) | 3 | 1879–1881 |
-| Other lifetime publications (`otherLifetimeWorks`) | 5 | 1867–1882 |
-| Composed before the collapse, published 1893–1908 (`postCollapseWorks`) | 7 | 1893–1908 |
-| Total (`allPublishedWorks`) | 24 | 1867–1908 |
+| Other lifetime publications (`otherLifetimeWorks`) | 7 | 1867–1882 |
+| Composed before the collapse, published 1893–1908 (`postCollapseWorks`) | 6 | 1893–1908 |
+| Total (`allPublishedWorks`) | 25 | 1867–1908 |
 
 **Principal books** are the nine titles that make up the standard
 Nietzsche canon.  **Lifetime supplements** are book-length works published
@@ -53,16 +52,16 @@ while he was competent but usually shelved with their parent volume:
 the second and third parts of the *Menschliches* series and its
 free-standing sequel *Morgenröthe*.  **Other lifetime publications**
 are the 1867–1873 *Rheinisches Museum* philological studies (including
-the Florentine-treatise study of the contest of Homer and Hesiod, in two
+the 1869 inaugural lecture *Homer und die klassische Philologie* and the
+Florentine-treatise study of the contest of Homer and Hesiod, in two
 instalments, 1870 and 1873) and the 1882 journal poem cycle *Idyllen aus
 Messina*.  (Public lectures whose first printings appeared only long
 after 1908 are unreleased prelectures under the scope rule: e.g. *Das
 griechische Musikdrama*, delivered 1870, first printed 1926.)  **Post-collapse works** are complete works composed before
 the January 1889 collapse and first published in 1893–1908: the Basel
 lectures on education (delivered 1872, first serialized 1893), *Die
-Philosophie im tragischen Zeitalter* (1873; 1893), the 1869 lecture
-*Homer und die klassische Philologie* (1895), *Über Wahrheit und Lüge*
-(1873; 1896), and the three 1888 books.  Only *Ecce Homo* (1908) is
+Philosophie im tragischen Zeitalter* (1873; 1893), *Über Wahrheit und
+Lüge* (1873; 1896), and the three 1888 books.  Only *Ecce Homo* (1908) is
 strictly posthumous.
 
 In scope, therefore, are every work Nietzsche published in his lifetime
@@ -97,29 +96,30 @@ published while he was competent, with one edge case noted below.
 | # | German title | English title | 1st publ. | Composed | Phase |
 | --- | --- | --- | ---: | ---: | --- |
 | 1 | *Zur Geschichte der Theognideischen Spruchsammlung* | On the History of the Theognidean Collection of Sayings | 1867 | 1867 | Early |
-| 2 | *De Laertii Diogenis fontibus* | On the Sources of Diogenes Laertius | 1869 | 1869 | Early |
-| 3 | *Analecta Laertiana* | Laertian Miscellany | 1870 | 1870 | Early |
-| 4 | *Der florentinische Tractat über Homer und Hesiod* | The Florentine Treatise on Homer and Hesiod | 1870 | 1873 | Early |
-| 5 | *Die Geburt der Tragödie aus dem Geiste der Musik* | The Birth of Tragedy | 1872 | 1871 | Early |
-| 6 | *Unzeitgemäße Betrachtungen* | Untimely Meditations | 1873 | 1876 | Early |
-| 7 | *Menschliches, Allzumenschliches* | Human, All Too Human | 1878 | 1878 | Middle |
-| 8 | *Vermischte Meinungen und Sprüche* | Assorted Opinions and Maxims | 1879 | 1879 | Middle |
-| 9 | *Der Wanderer und sein Schatten* | The Wanderer and His Shadow | 1880 | 1879 | Middle |
-| 10 | *Morgenröthe* | Daybreak | 1881 | 1881 | Middle |
-| 11 | *Die fröhliche Wissenschaft* | The Gay Science | 1882 | 1882 | Middle |
-| 12 | *Idyllen aus Messina* | Idylls from Messina | 1882 | 1882 | Middle |
-| 13 | *Also sprach Zarathustra* | Thus Spoke Zarathustra | 1883 | 1885 | Mature |
-| 14 | *Jenseits von Gut und Böse* | Beyond Good and Evil | 1886 | 1886 | Mature |
-| 15 | *Zur Genealogie der Moral* | On the Genealogy of Morals | 1887 | 1887 | Mature |
-| 16 | *Der Fall Wagner* | The Case of Wagner | 1888 | 1888 | Mature |
-| 17 | *Götzendämmerung, oder, Wie man mit dem Hammer philosophiert* | Twilight of the Idols | 1889 | 1888 | Mature |
-| 18 | *Gedanken über die Zukunft unserer Bildungsanstalten* | Thoughts on the Future of Our Educational Institutions | 1893 | 1872 | Early |
-| 19 | *Die Philosophie im tragischen Zeitalter der Griechen* | Philosophy in the Tragic Age of the Greeks | 1893 | 1873 | Early |
-| 20 | *Der Antichrist* | The Antichrist | 1895 | 1888 | Mature |
-| 21 | *Homer und die klassische Philologie* | Homer and Classical Philology | 1895 | 1869 | Early |
-| 22 | *Nietzsche contra Wagner* | Nietzsche contra Wagner | 1895 | 1888 | Mature |
-| 23 | *Über Wahrheit und Lüge im außermoralischen Sinne* | On Truth and Lies in the Nonmoral Sense | 1896 | 1873 | Early |
-| 24 | *Ecce Homo, wie man wird, was man ist* | Ecce Homo | 1908 | 1888 | Mature |
+| 2 | *De Laertii Diogenis fontibus* | On the Sources of Diogenes Laertius | 1868 | 1869 | Early |
+| 3 | *Beiträge zur Kritik der griechischen Lyriker* | Contributions to the Criticism of the Greek Lyricists | 1868 | 1868 | Early |
+| 4 | *Homer und die klassische Philologie* | Homer and Classical Philology | 1869 | 1869 | Early |
+| 5 | *Analecta Laertiana* | Laertian Miscellany | 1870 | 1870 | Early |
+| 6 | *Der florentinische Tractat über Homer und Hesiod* | The Florentine Treatise on Homer and Hesiod | 1870 | 1873 | Early |
+| 7 | *Die Geburt der Tragödie aus dem Geiste der Musik* | The Birth of Tragedy | 1872 | 1871 | Early |
+| 8 | *Unzeitgemäße Betrachtungen* | Untimely Meditations | 1873 | 1876 | Early |
+| 9 | *Menschliches, Allzumenschliches* | Human, All Too Human | 1878 | 1878 | Middle |
+| 10 | *Vermischte Meinungen und Sprüche* | Assorted Opinions and Maxims | 1879 | 1879 | Middle |
+| 11 | *Der Wanderer und sein Schatten* | The Wanderer and His Shadow | 1880 | 1879 | Middle |
+| 12 | *Morgenröthe* | Daybreak | 1881 | 1881 | Middle |
+| 13 | *Die fröhliche Wissenschaft* | The Gay Science | 1882 | 1882 | Middle |
+| 14 | *Idyllen aus Messina* | Idylls from Messina | 1882 | 1882 | Middle |
+| 15 | *Also sprach Zarathustra* | Thus Spoke Zarathustra | 1883 | 1885 | Mature |
+| 16 | *Jenseits von Gut und Böse* | Beyond Good and Evil | 1886 | 1886 | Mature |
+| 17 | *Zur Genealogie der Moral* | On the Genealogy of Morals | 1887 | 1887 | Mature |
+| 18 | *Der Fall Wagner* | The Case of Wagner | 1888 | 1888 | Mature |
+| 19 | *Götzendämmerung, oder, Wie man mit dem Hammer philosophiert* | Twilight of the Idols | 1889 | 1888 | Mature |
+| 20 | *Gedanken über die Zukunft unserer Bildungsanstalten* | Thoughts on the Future of Our Educational Institutions | 1893 | 1872 | Early |
+| 21 | *Die Philosophie im tragischen Zeitalter der Griechen* | Philosophy in the Tragic Age of the Greeks | 1893 | 1873 | Early |
+| 22 | *Der Antichrist* | The Antichrist | 1895 | 1888 | Mature |
+| 23 | *Nietzsche contra Wagner* | Nietzsche contra Wagner | 1895 | 1888 | Mature |
+| 24 | *Über Wahrheit und Lüge im außermoralischen Sinne* | On Truth and Lies in the Nonmoral Sense | 1896 | 1873 | Early |
+| 25 | *Ecce Homo, wie man wird, was man ist* | Ecce Homo | 1908 | 1888 | Mature |
 
 Imprint-vs-composition notes: *Die Geburt der Tragödie* was composed in
 1871 (print manuscript completed late 1871) with an 1872 imprint, and
@@ -167,7 +167,7 @@ first-prominent-appearance theorems:
 | Master–slave morality | *Jenseits von Gut und Böse* | 1886 |
 | Ressentiment | *Jenseits von Gut und Böse* | 1886 |
 | Perspectivism | *Jenseits von Gut und Böse* | 1886 |
-| Herd morality | *Jenseits von Gut und Böse* | 1886 |
+| Herd morality | *Die fröhliche Wissenschaft* (Book IV, §116) | 1882 |
 | Nihilism (systematic) | *Zur Genealogie der Moral* | 1887 |
 
 This mapping is **interpretive and non-exhaustive**: it records first

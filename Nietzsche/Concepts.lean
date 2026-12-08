@@ -58,7 +58,7 @@ def doctrineFirstWork : Doctrine → Work
   | .ubermensch => thusSpokeZarathustra
   | .perspectivism => beyondGoodAndEvil
   | .godIsDead => gayScience
-  | .herdMorality => beyondGoodAndEvil
+  | .herdMorality => gayScience
   | .genealogy => genealogyOfMorals
 
 /-- The phase to which each doctrine is canonically assigned. -/
@@ -75,7 +75,7 @@ def doctrinePhase : Doctrine → Phase
   | .ubermensch => .mature
   | .perspectivism => .mature
   | .godIsDead => .middle
-  | .herdMorality => .mature
+  | .herdMorality => .middle
   | .genealogy => .mature
 
 /-- All fourteen doctrines, in canonical order. -/

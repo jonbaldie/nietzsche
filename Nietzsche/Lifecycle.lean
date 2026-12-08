@@ -76,7 +76,7 @@ theorem before_collapse_count : worksPublishedBeforeCollapse.length = 12 := rfl
 /-- The post-collapse works were all composed before the collapse,
     although published in 1893–1908. -/
 theorem post_collapse_works_composed_before_collapse :
-    composedYears postCollapseWorks = [1872, 1873, 1888, 1869, 1888, 1873, 1888] := rfl
+    composedYears postCollapseWorks = [1872, 1873, 1888, 1888, 1873, 1888] := rfl
 
 /-- *Der Antichrist* and *Nietzsche contra Wagner* (1895) appeared while he was
     alive but incapacitated: their status is `afterCollapse`, not `posthumous`. -/

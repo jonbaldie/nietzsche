@@ -42,13 +42,13 @@ theorem principal_count : principalWorks.length = 9 := rfl
 
 theorem supplements_count : supplements.length = 3 := rfl
 
-theorem other_lifetime_count : otherLifetimeWorks.length = 5 := rfl
+theorem other_lifetime_count : otherLifetimeWorks.length = 7 := rfl
 
 theorem works_1872to1889_count : worksPublished1872to1889.length = 13 := rfl
 
-theorem post_collapse_count : postCollapseWorks.length = 7 := rfl
+theorem post_collapse_count : postCollapseWorks.length = 6 := rfl
 
-theorem all_published_count : allPublishedWorks.length = 24 := rfl
+theorem all_published_count : allPublishedWorks.length = 25 := rfl
 
 theorem principal_years_ordered :
     strictlyIncreasing (pubYears principalWorks) = true := rfl

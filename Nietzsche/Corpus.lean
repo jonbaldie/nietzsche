@@ -49,10 +49,19 @@ def theognis : Work where
   phase := .early
   theses := [] -- Rheinisches Museum philological study
 
+def betraege : Work where
+  germanTitle := "Beiträge zur Kritik der griechischen Lyriker"
+  englishTitle := "Contributions to the Criticism of the Greek Lyricists"
+  firstPublished := 1868
+  composedEnd := 1868
+  status := .lifetime
+  phase := .early
+  theses := [] -- Rheinisches Museum philological study
+
 def laertius : Work where
   germanTitle := "De Laertii Diogenis fontibus"
   englishTitle := "On the Sources of Diogenes Laertius"
-  firstPublished := 1869 -- 1868/69
+  firstPublished := 1868 -- first instalment 1868 (continued 1869)
   composedEnd := 1869
   status := .lifetime
   phase := .early
@@ -139,7 +148,7 @@ def gayScience : Work where
   composedEnd := 1882
   status := .lifetime
   phase := .middle
-  theses := [.godIsDead, .eternalRecurrence, .amorFati]
+  theses := [.godIsDead, .eternalRecurrence, .amorFati, .herdMorality]
 
 def idyllsFromMessina : Work where
   germanTitle := "Idyllen aus Messina"
@@ -230,11 +239,11 @@ def tragicAge : Work where
 def homerPhilology : Work where
   germanTitle := "Homer und die klassische Philologie"
   englishTitle := "Homer and Classical Philology"
-  firstPublished := 1895 -- published posthumously
+  firstPublished := 1869 -- printed Basel 1869 (Basel holdings)
   composedEnd := 1869
-  status := .afterCollapse
+  status := .lifetime
   phase := .early
-  theses := [] -- Basel inaugural lecture (1869), never published in his lifetime
+  theses := [] -- Basel inaugural lecture (1869)
 
 def truthAndLies : Work where
   germanTitle := "Über Wahrheit und Lüge im außermoralischen Sinne"
@@ -283,7 +292,8 @@ def worksPublished1872to1889 : List Work :=
 /-- Other lifetime publications, in first-publication order: the 1867–1873
     philological studies and the 1882 Messina idylls. -/
 def otherLifetimeWorks : List Work :=
-  [theognis, laertius, analecta, florentineTreatise, idyllsFromMessina]
+  [theognis, laertius, betraege, homerPhilology, analecta,
+    florentineTreatise, idyllsFromMessina]
 
 /--
   Works composed before the collapse but first published after it (1893–1908).
@@ -292,13 +302,13 @@ def otherLifetimeWorks : List Work :=
   posthumous.
 -/
 def postCollapseWorks : List Work :=
-  [futureOfEducation, tragicAge, antichrist, homerPhilology,
-    nietzscheContraWagner, truthAndLies, ecceHomo]
+  [futureOfEducation, tragicAge, antichrist, nietzscheContraWagner,
+    truthAndLies, ecceHomo]
 
-/-- The full formalised corpus: twenty-four works, chronological. -/
+/-- The full formalised corpus: twenty-five works, chronological. -/
 def allPublishedWorks : List Work :=
-  [theognis, laertius, analecta, florentineTreatise] ++
-    worksPublished1872to1889 ++ postCollapseWorks
+  [theognis, laertius, betraege, homerPhilology, analecta,
+    florentineTreatise] ++ worksPublished1872to1889 ++ postCollapseWorks
 
 /-- First-publication years of a list of works. -/
 def pubYears (ws : List Work) : List Nat :=
