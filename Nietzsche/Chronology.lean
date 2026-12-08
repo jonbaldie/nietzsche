@@ -42,20 +42,19 @@ theorem principal_count : principalWorks.length = 9 := rfl
 
 theorem supplements_count : supplements.length = 3 := rfl
 
-theorem other_lifetime_count : otherLifetimeWorks.length = 2 := rfl
+theorem other_lifetime_count : otherLifetimeWorks.length = 6 := rfl
 
-theorem works_1872to1889_count : worksPublished1872to1889.length = 14 := rfl
+theorem works_1872to1889_count : worksPublished1872to1889.length = 13 := rfl
 
-theorem post_collapse_count : postCollapseWorks.length = 4 := rfl
+theorem post_collapse_count : postCollapseWorks.length = 7 := rfl
 
-theorem all_published_count : allPublishedWorks.length = 18 := rfl
+theorem all_published_count : allPublishedWorks.length = 25 := rfl
 
 theorem principal_years_ordered :
     strictlyIncreasing (pubYears principalWorks) = true := rfl
 
-/-- Non-decreasing: two first-publication years are shared
-    (1872: *Geburt* and the Basel lectures; 1882: *Gay Science* and the
-    Messina idylls). -/
+/-- Non-decreasing: one first-publication year is shared
+    (1882: *Gay Science* and the Messina idylls). -/
 theorem works_1872to1889_years_ordered :
     sortedLE (pubYears worksPublished1872to1889) = true := rfl
 
@@ -91,9 +90,10 @@ theorem principal_max_first_publication_gap :
     maxOf (successiveGaps (pubYears principalWorks)) = 5 := rfl
 
 /--
-  Including the supplements, first publications run 1872, 1873, 1878, 1879,
-  1880, 1881, 1882, 1883, 1886, 1887, 1888, 1889.  The largest gap remains
-  the five years from the first *Unzeitgemäße Betrachtung* (1873) to
+  Including the supplements and the Messina idylls, first publications run
+  1872, 1873, 1878, 1879, 1880, 1881, 1882 (twice), 1883, 1886, 1887,
+  1888, 1889.  The largest gap remains the five years from the first
+  *Unzeitgemäße Betrachtung* (1873) to
   *Menschliches* (1878); accounting for the meditations' composition span
   (next theorem) closes it to a two-year maximum successive gap at year
   granularity (see `activityGaps`).

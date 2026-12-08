@@ -1,23 +1,27 @@
 /-
   The published output: bibliographic data.
 
-  Scope (README §2 gives the full discussion).  Every work Nietzsche
-  published in his lifetime, and every complete work composed before the
-  collapse that was published afterwards, is included:
+  Scope (README §2 gives the full discussion).  The corpus is every work
+  Nietzsche published in his lifetime, plus every complete work composed
+  before the January 1889 collapse whose first publication fell in the
+  first posthumous wave (1893–1908):
   * nine principal books first published 1872–1889 (`principalWorks`);
   * three book-length lifetime supplements (`supplements`): the second
     and third parts of the *Menschliches* series and its free-standing
     sequel *Morgenröthe*;
-  * two shorter lifetime publications (`otherLifetimeWorks`): the 1872
-    Basel lectures and the 1882 journal poem cycle *Idyllen aus Messina*;
-  * four works composed before the January 1889 collapse but first
-    published after it (`postCollapseWorks`), including the 1873 essay
-    *Über Wahrheit und Lüge*, published in 1896; of these, only
-    *Ecce Homo* is strictly posthumous (after his death).
+  * six other lifetime publications (`otherLifetimeWorks`): the 1867–1873
+    Rheinisches Museum philological studies and the 1882 journal poem
+    cycle *Idyllen aus Messina*;
+  * seven works composed before the collapse and first published in
+    1893–1908 (`postCollapseWorks`): the Basel lectures on education, the
+    early essay *Die Philosophie im tragischen Zeitalter*, the 1869
+    lecture *Homer und die klassische Philologie*, the 1873 essay
+    *Über Wahrheit und Lüge*, and the three 1888 books.  Of these, only
+    *Ecce Homo* (1908) is strictly posthumous (after his death).
 
-  Correspondence and Nachlass notebooks — material never prepared by
-  Nietzsche for publication as a work — are not in this corpus, nor are
-  translations.
+  Correspondence, Nachlass notebooks, and unreleased prelectures — material
+  Nietzsche never prepared for publication as a work — are not in this
+  corpus, nor are translations.
 
   Years are first-publication years in the original German.  Thesis
   attributions are interpretive and non-exhaustive (see `Nietzsche.Theses`).
@@ -36,14 +40,61 @@ def birthOfTragedy : Work where
   phase := .early
   theses := [.apollonianDionysian]
 
+def theognis : Work where
+  germanTitle := "Zur Geschichte der Theognideischen Spruchsammlung"
+  englishTitle := "On the History of the Theognidean Collection of Sayings"
+  firstPublished := 1867
+  composedEnd := 1867
+  status := .lifetime
+  phase := .early
+  theses := [] -- Rheinisches Museum philological study
+
+def laertius : Work where
+  germanTitle := "De Laertii Diogenis fontibus"
+  englishTitle := "On the Sources of Diogenes Laertius"
+  firstPublished := 1869 -- 1868/69
+  composedEnd := 1869
+  status := .lifetime
+  phase := .early
+  theses := [] -- Rheinisches Museum philological study (his dissertation)
+
+def analecta : Work where
+  germanTitle := "Analecta Laertiana"
+  englishTitle := "Laertian Miscellany"
+  firstPublished := 1870
+  composedEnd := 1870
+  status := .lifetime
+  phase := .early
+  theses := [] -- Rheinisches Museum philological study
+
+def musikdrama : Work where
+  germanTitle := "Das griechische Musikdrama"
+  englishTitle := "The Greek Music Drama"
+  firstPublished := 1870
+  composedEnd := 1870
+  status := .lifetime
+  phase := .early
+  theses := [] -- Rheinisches Museum philological study
+
+def florentineTreatise : Work where
+  germanTitle := "Der florentinische Tractat über Homer und Hesiod"
+  englishTitle := "The Florentine Treatise on Homer and Hesiod"
+  firstPublished := 1870
+  composedEnd := 1873 -- published in the Rheinisches Museum in two instalments
+  status := .lifetime
+  phase := .early
+  theses := [] -- study of the contest of Homer and Hesiod (Certamen)
+
 def futureOfEducation : Work where
   germanTitle := "Gedanken über die Zukunft unserer Bildungsanstalten"
   englishTitle := "Thoughts on the Future of Our Educational Institutions"
-  firstPublished := 1872
+  firstPublished := 1893 -- first serialized in *Das Magazin*; book edition 1896
   composedEnd := 1872
-  status := .lifetime
+  status := .afterCollapse
   phase := .early
-  theses := [] -- five Basel lectures (January–March 1872), published the same year
+  theses := [] -- five Basel lectures (January–March 1872); a planned
+  -- book publication (one of the projected five prefaces) never happened
+  -- in his lifetime.
 
 def untimelyMeditations : Work where
   germanTitle := "Unzeitgemäße Betrachtungen"
@@ -176,6 +227,24 @@ def nietzscheContraWagner : Work where
   theses := -- writings collected and published while he was incapacitated
     []
 
+def tragicAge : Work where
+  germanTitle := "Die Philosophie im tragischen Zeitalter der Griechen"
+  englishTitle := "Philosophy in the Tragic Age of the Greeks"
+  firstPublished := 1893 -- published posthumously from the Nachlass
+  composedEnd := 1873
+  status := .afterCollapse
+  phase := .early
+  theses := [] -- early treatise, abandoned by its author
+
+def homerPhilology : Work where
+  germanTitle := "Homer und die klassische Philologie"
+  englishTitle := "Homer and Classical Philology"
+  firstPublished := 1895 -- published posthumously
+  composedEnd := 1869
+  status := .afterCollapse
+  phase := .early
+  theses := [] -- Basel inaugural lecture (1869), never published in his lifetime
+
 def truthAndLies : Work where
   germanTitle := "Über Wahrheit und Lüge im außermoralischen Sinne"
   englishTitle := "On Truth and Lies in the Nonmoral Sense"
@@ -207,7 +276,7 @@ def supplements : List Work :=
   [assortedOpinions, wandererAndShadow, daybreak]
 
 /--
-  All fourteen works first published 1872–1889, in first-publication order.
+  All thirteen works first published 1872–1889, in first-publication order.
   *Götzendämmerung* was announced and with its publisher in autumn 1888,
   when he collapsed in January 1889, and appeared weeks later; the 1895 and
   1908 volumes (of which *Nietzsche contra Wagner* had been set in type
@@ -215,27 +284,31 @@ def supplements : List Work :=
   were published during his biological lifetime.
 -/
 def worksPublished1872to1889 : List Work :=
-  [birthOfTragedy, futureOfEducation, untimelyMeditations, humanAllTooHuman,
-    assortedOpinions, wandererAndShadow, daybreak, gayScience,
-    idyllsFromMessina, thusSpokeZarathustra, beyondGoodAndEvil,
-    genealogyOfMorals, caseOfWagner, twilightOfIdols]
+  [birthOfTragedy, untimelyMeditations, humanAllTooHuman, assortedOpinions,
+    wandererAndShadow, daybreak, gayScience, idyllsFromMessina,
+    thusSpokeZarathustra, beyondGoodAndEvil, genealogyOfMorals,
+    caseOfWagner, twilightOfIdols]
 
-/-- Other shorter publications of his lifetime, in first-publication order. -/
+/-- Other lifetime publications, in first-publication order: the 1867–1873
+    philological studies and the 1882 Messina idylls. -/
 def otherLifetimeWorks : List Work :=
-  [futureOfEducation, idyllsFromMessina]
+  [theognis, laertius, analecta, musikdrama, florentineTreatise,
+    idyllsFromMessina]
 
 /--
-  Works composed before the collapse but first published after it (1895–1908).
-  *Der Antichrist*, *Nietzsche contra Wagner* and *Über Wahrheit und Lüge*
-  appeared while he was alive but incapacitated; *Ecce Homo* alone is
-  strictly posthumous.
+  Works composed before the collapse but first published after it (1893–1908).
+  Everything except *Ecce Homo* appeared while he was alive but
+  incapacitated (before his death in 1900); *Ecce Homo* alone is strictly
+  posthumous.
 -/
 def postCollapseWorks : List Work :=
-  [antichrist, nietzscheContraWagner, truthAndLies, ecceHomo]
+  [futureOfEducation, tragicAge, antichrist, homerPhilology,
+    nietzscheContraWagner, truthAndLies, ecceHomo]
 
-/-- The full formalised corpus: eighteen works, chronological. -/
+/-- The full formalised corpus: twenty-five works, chronological. -/
 def allPublishedWorks : List Work :=
-  worksPublished1872to1889 ++ postCollapseWorks
+  [theognis, laertius, analecta, musikdrama, florentineTreatise] ++
+    worksPublished1872to1889 ++ postCollapseWorks
 
 /-- First-publication years of a list of works. -/
 def pubYears (ws : List Work) : List Nat :=

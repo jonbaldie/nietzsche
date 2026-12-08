@@ -66,17 +66,17 @@ theorem twilight_status : twilightOfIdols.status = .afterCollapse := rfl
 theorem twilight_published_in_collapse_year :
     twilightOfIdols.firstPublished = collapse.year := rfl
 
-/-- Thirteen of the fourteen works first published 1872–1889 appeared before
+/-- Twelve of the thirteen works first published 1872–1889 appeared before
     the collapse year; only *Götzendämmerung* (1889) was not. -/
 def worksPublishedBeforeCollapse : List Work :=
   worksPublished1872to1889.filter fun w => decide (w.firstPublished < collapse.year)
 
-theorem before_collapse_count : worksPublishedBeforeCollapse.length = 13 := rfl
+theorem before_collapse_count : worksPublishedBeforeCollapse.length = 12 := rfl
 
 /-- All three post-collapse works were composed in 1888, before the collapse,
     although published in 1895 and 1908. -/
 theorem post_collapse_works_composed_before_collapse :
-    composedYears postCollapseWorks = [1888, 1888, 1873, 1888] := rfl
+    composedYears postCollapseWorks = [1872, 1873, 1888, 1869, 1888, 1873, 1888] := rfl
 
 /-- *Der Antichrist* and *Nietzsche contra Wagner* (1895) appeared while he was
     alive but incapacitated: their status is `afterCollapse`, not `posthumous`. -/

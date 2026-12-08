@@ -3,7 +3,7 @@
 
   With the cut-points adopted here (early 1872–1876, middle 1878–1882,
   mature 1883–1889), the principal books fall 2 / 2 / 5 across the phases
-  and the full 1872–1889 corpus falls 3 / 6 / 5.  The classification is
+  and the full 1872–1889 corpus falls 2 / 6 / 5.  The classification is
   total (every work has exactly one phase) and period-ordered: each
   phase's first-publication years precede the next phase's.
 -/
@@ -25,7 +25,7 @@ theorem principal_phases_partition :
     = principalWorks.length := rfl
 
 theorem works_1872to1889_early_count :
-    countPhase .early worksPublished1872to1889 = 3 := rfl
+    countPhase .early worksPublished1872to1889 = 2 := rfl
 
 theorem works_1872to1889_middle_count :
     countPhase .middle worksPublished1872to1889 = 6 := rfl
