@@ -17,7 +17,7 @@ Friedrich Nietzsche, grounded in his published output:
    structure of the major texts, first prominent appearances of thirteen
    theses, fourteen indexed doctrines, and six canonical German quotations.
 
-No external dependencies.  All 178 theorems are kernel-checked in pure Lean 4
+No external dependencies.  All 182 theorems are kernel-checked in pure Lean 4
 core (`lean-toolchain`: `4.36.0`) with zero `sorry`/`admit`/`axiom`
 declarations.
 
@@ -58,7 +58,7 @@ Nietzsche/
   Arguments.lean            compact finite argument schemas (7-cycle, overcoming)
 ```
 
-178 theorems (65 in `Nietzsche.Philosophy.*`, 113 in the corpus and grounding
+182 theorems (69 in `Nietzsche.Philosophy.*`, 113 in the corpus and grounding
 modules).  There are no `sorry`/`admit`/`axiom` declarations anywhere; all
 theorems depend only on standard Lean axioms (`propext`, `Quot.sound`) — not
 even `Classical.choice`.
@@ -79,8 +79,11 @@ its attesting published works in `Nietzsche.Corpus`:
   instincts inward while preserving active willing
   (`enclosure_internalises_while_instincts_still_act`), uninterpreted suffering
   collapses willing (`collapseWithoutMeaning`), and priestly redirection of
-  *ressentiment* into guilt preserves willing across the transition
-  (`priestly_redirection_preserves_willing`, `ascetic_ideal_saves_will_from_collapse`).
+  existing external *ressentiment* into guilt preserves willing and averts
+  collapse (`priestly_redirection_preserves_willing`,
+  `priestly_redirection_cannot_revive_extinguished`,
+  `priestly_redirection_requires_ressentiment`,
+  `ascetic_ideal_averts_collapse`).
 * **Perspectivism (`Philosophy.Perspectivism`)**: perspectival systems over
   arbitrary domains, perspectives, and features.  Proves monotonicity of
   affective objectivity (`objectivity_monotone`, *GM* III §12), union-additivity
@@ -112,9 +115,11 @@ its attesting published works in `Nietzsche.Corpus`:
   `recurrence_after_period`, `recurrence_infinitely_often`, `cycleStep_ne_self`)
   to (B) sequence-preserving recurrence of a `LifeHistory` (`recurringAt`,
   `recurringAt_period`, `recurringAt_preserves_order`, *GS* §341 "in the same
-  succession and sequence") and (C) the demon's test, holistic entanglement
-  (*Z* IV §10: `affirming_one_joy_entails_affirming_all_suffering`,
-  `selective_violates_entanglement`), and the three-way separation of
+  succession and sequence") and (C) the demon's test, causal-cycle
+  entanglement (*Z* IV §10: derived from local one-step causal dependence
+  `RespectsLocalCause` + `cycle_reaches_all` via `local_cause_propagates`,
+  proving `affirming_one_joy_entails_affirming_all_suffering` and
+  `selective_violates_local_cause`), and the three-way separation of
   `amorFati`, `resignation`, and `concealment` over necessary moments
   (`amorFati_resignation_concealment_hierarchy`, *EH* "Why I Am So Clever" §10).
 * **Nihilism & Revaluation (`Philosophy.Nihilism`)**: cultural value-grounding

@@ -253,44 +253,77 @@ theorem amorFati_resignation_concealment_hierarchy (L : LifeHistory)
   · intro _ _ _
     rfl
 
-/-- **Holistic entanglement of a life (*Z* IV "The Drunken Song" §10:
-    "All things are entangled, ensnared, enamored")**:
-    a willing relation `wills : Moment → Prop` respects the entanglement of
-    `L` when saying Yes to *any* moment in `L` commits one to saying Yes to
-    every other moment bound up in `L`. -/
-def RespectsEntanglement (wills : Moment → Prop) (L : LifeHistory) : Prop :=
-  ∀ m₁ ∈ L, ∀ m₂ ∈ L, wills m₁ → wills m₂
+/-- **Local one-step causal dependence along the recurring cycle (*Z* IV §10)**:
+    a willing predicate `wills : Fin L.length → Prop` respects local causal
+    dependence when willing a moment `cycleStep n hn i` commits one to willing
+    its immediate causal predecessor `i`. -/
+def RespectsLocalCause (n : Nat) (hn : n > 0) (wills : Fin n → Prop) : Prop :=
+  ∀ i : Fin n, wills (cycleStep n hn i) → wills i
+
+/-- By induction on `k`, respecting one-step causal dependence propagates
+    backwards across `k` steps of the cycle. -/
+theorem local_cause_propagates (n : Nat) (hn : n > 0) (wills : Fin n → Prop)
+    (hcause : RespectsLocalCause n hn wills) (k : Nat) :
+    ∀ i : Fin n, wills (iter (cycleStep n hn) k i) → wills i := by
+  induction k with
+  | zero =>
+      intro i hw
+      exact hw
+  | succ k ih =>
+      intro i hw
+      exact hcause i (ih (cycleStep n hn i) hw)
+
+/-- In any finite cycle of length `n > 0`, every index `j` is reachable from
+    every index `i` in `(j.val + n - i.val) % n` forward steps. -/
+theorem cycle_reaches_all (n : Nat) (hn : n > 0) (i j : Fin n) :
+    ∃ k : Nat, iter (cycleStep n hn) k i = j := by
+  refine ⟨(j.val + n - i.val) % n, ?_⟩
+  apply Fin.ext
+  rw [iter_cycleStep_val]
+  have hi : i.val < n := i.isLt
+  have hj : j.val < n := j.isLt
+  rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod]
+  have hsum : i.val + (j.val + n - i.val) = j.val + n := by omega
+  rw [hsum, Nat.add_mod_right, Nat.mod_eq_of_lt hj]
 
 /-- **Zarathustra IV §10 ("Did you ever say Yes to one joy? Then you also
-    said Yes to all woe")**: without assuming whole-life affirmation up front,
-    if a willing relation respects the holistic entanglement of `L` and affirms
-    even a *single joy* in `L`, then it affirms *every suffering* in `L` (and
-    every moment in `L`). -/
+    said Yes to all woe. All things are entangled, ensnared, enamored")**:
+    derived purely from *local one-step causal dependence* (`RespectsLocalCause`)
+    plus *cyclic recurrence* (`cycle_reaches_all`), without any global all-or-none
+    axiom: if you affirm even a single joy at index `j`, then you affirm every
+    suffering moment at any index `i` in the recurring life `L`. -/
 theorem affirming_one_joy_entails_affirming_all_suffering
-    (wills : Moment → Prop) (L : LifeHistory)
-    (hent : RespectsEntanglement wills L)
-    (hjoy : ∃ j ∈ L, j.valence = .joy ∧ wills j) :
-    ∀ s ∈ L, s.valence = .suffering → wills s := by
-  obtain ⟨j, hjmem, _, hjwills⟩ := hjoy
-  intro s hsmem _
-  exact hent j hjmem s hsmem hjwills
+    (L : LifeHistory) (hL : L.length > 0) (wills : Fin L.length → Prop)
+    (hcause : RespectsLocalCause L.length hL wills)
+    (hjoy : ∃ j : Fin L.length, (L[j]).valence = .joy ∧ wills j) :
+    ∀ i : Fin L.length, (L[i]).valence = .suffering → wills i := by
+  obtain ⟨j, _, hjwills⟩ := hjoy
+  intro i _
+  obtain ⟨k, hreach⟩ := cycle_reaches_all L.length hL i j
+  rw [← hreach] at hjwills
+  exact local_cause_propagates L.length hL wills hcause k i hjwills
 
-/-- **Corollary**: on any life containing both joy and suffering, selective
-    hedonism (`affirmsMoment .selective`) cannot respect holistic entanglement. -/
-theorem selective_violates_entanglement (L : LifeHistory)
-    (hjoy : ∃ j ∈ L, j.valence = .joy)
-    (hsuff : ∃ s ∈ L, s.valence = .suffering) :
-    ¬ RespectsEntanglement (fun m => affirmsMoment .selective m = true) L := by
-  intro hent
-  obtain ⟨j, hjmem, hjval⟩ := hjoy
-  obtain ⟨s, hsmem, hsval⟩ := hsuff
-  have hjaff : affirmsMoment .selective j = true := by
-    simp [affirmsMoment, hjval]
-  have hsaff :=
+/-- **Corollary**: on any non-empty life containing both joy and suffering,
+    selective hedonism (`affirmsMoment .selective`) cannot respect local
+    one-step causal dependence along the recurring cycle. -/
+theorem selective_violates_local_cause (L : LifeHistory) (hL : L.length > 0)
+    (hjoy : ∃ j : Fin L.length, (L[j]).valence = .joy)
+    (hsuff : ∃ i : Fin L.length, (L[i]).valence = .suffering) :
+    ¬ RespectsLocalCause L.length hL (fun idx => affirmsMoment .selective (L[idx]) = true) := by
+  intro hcause
+  obtain ⟨j, hjval⟩ := hjoy
+  obtain ⟨i, hival⟩ := hsuff
+  have hjaff : affirmsMoment .selective (L[j]) = true := by
+    unfold affirmsMoment
+    rw [hjval]
+    rfl
+  have hiaff :=
     affirming_one_joy_entails_affirming_all_suffering
-      (fun m => affirmsMoment .selective m = true) L hent
-      ⟨j, hjmem, hjval, hjaff⟩ s hsmem hsval
-  simp [affirmsMoment, hsval] at hsaff
+      L hL (fun idx => affirmsMoment .selective (L[idx]) = true)
+      hcause ⟨j, hjval, hjaff⟩ i hival
+  unfold affirmsMoment at hiaff
+  rw [hival] at hiaff
+  contradiction
 
 /-- Primary published works grounding this module. -/
 def eternalRecurrenceSources : List Work :=

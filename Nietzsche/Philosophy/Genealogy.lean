@@ -196,14 +196,19 @@ def collapseWithoutMeaning (s : GenealogyState) : GenealogyState :=
   if s.sufferingHasMeaning then s else { s with will := .extinguished }
 
 /-- **Transition 2b (*GM* III §§15, 28 — Priestly Redirection / Ascetic Ideal)**:
-    the ascetic priest redirects *ressentiment* inward as guilt/sin
-    (`selfAsGuilt`), supplying meaning to suffering and redirecting the active
-    will to `nothingness` — preserving willing across the transition. -/
+    the ascetic priest redirects *existing* external *ressentiment* inward as
+    guilt/sin (`selfAsGuilt`) for an agent who still possesses an active will
+    (`hasWill s.will = true`), supplying meaning to suffering and preserving
+    willing as `nothingness`.  It cannot resurrect an already extinguished will
+    or invent guilt when no external *ressentiment* is present. -/
 def priestlyRedirection (s : GenealogyState) : GenealogyState :=
-  { s with
-    ressentiment := .selfAsGuilt
-    sufferingHasMeaning := true
-    will := .nothingness }
+  if hasWill s.will && decide (s.ressentiment = .external) then
+    { s with
+      ressentiment := .selfAsGuilt
+      sufferingHasMeaning := true
+      will := .nothingness }
+  else
+    s
 
 /-- *GM* II §16: social enclosure turns instincts inward while preserving
     active willing (`activeInward`), leaving suffering uninterpreted. -/
@@ -212,26 +217,50 @@ theorem enclosure_internalises_while_instincts_still_act :
     s.direction = .inward ∧ hasWill s.will = true ∧ s.sufferingHasMeaning = false := by
   decide
 
-/-- *GM* III §§15, 28: for *any* state `s` with active willing, priestly
-    redirection preserves `hasWill` across the transition (`hasWill s.will = true →
-    hasWill (priestlyRedirection s).will = true`), supplies meaning to suffering,
-    and redirects *ressentiment* inward as guilt. -/
+/-- *GM* III §§15, 28: for *any* state `s` with an active will and external
+    *ressentiment*, priestly redirection preserves `hasWill` across the
+    transition, supplies meaning to suffering, and redirects *ressentiment*
+    inward as guilt. -/
 theorem priestly_redirection_preserves_willing (s : GenealogyState)
-    (_h : hasWill s.will = true) :
+    (hwill : hasWill s.will = true) (hress : s.ressentiment = .external) :
     hasWill (priestlyRedirection s).will = true ∧
       (priestlyRedirection s).sufferingHasMeaning = true ∧
       (priestlyRedirection s).ressentiment = .selfAsGuilt := by
-  exact ⟨rfl, rfl, rfl⟩
+  unfold priestlyRedirection
+  rw [hwill, hress]
+  simp [hasWill]
+
+/-- Priestly redirection cannot resurrect an extinguished will: once collapse
+    has extinguished willing, `priestlyRedirection` is a no-op and `hasWill`
+    remains `false`. -/
+theorem priestly_redirection_cannot_revive_extinguished (s : GenealogyState)
+    (hext : s.will = .extinguished) :
+    priestlyRedirection s = s ∧ hasWill (priestlyRedirection s).will = false := by
+  unfold priestlyRedirection
+  simp [hasWill, hext]
+
+/-- Priestly redirection requires existing external *ressentiment* (*GM* III §15):
+    it does not invent guilt from a state with `ressentiment = .none`. -/
+theorem priestly_redirection_requires_ressentiment (s : GenealogyState)
+    (hnone : s.ressentiment = .none) :
+    priestlyRedirection s = s := by
+  unfold priestlyRedirection
+  rw [hnone]
+  simp
 
 /-- **Contrast (*GM* III §28 — "man would rather will nothingness than not
-    will")**: from the enclosed bad-conscience state, `collapseWithoutMeaning`
-    extinguishes willing (`hasWill = false`), whereas `priestlyRedirection`
-    preserves willing (`hasWill = true`) via guilt and meaning. -/
-theorem ascetic_ideal_saves_will_from_collapse :
+    will")**: from the enclosed bad-conscience state,
+    * `collapseWithoutMeaning` extinguishes willing irreversibly (even
+      subsequent `priestlyRedirection` cannot revive it), whereas
+    * `priestlyRedirection` applied *before* collapse preserves willing and
+      averts subsequent collapse (`collapseWithoutMeaning` becomes a no-op). -/
+theorem ascetic_ideal_averts_collapse :
     let enclosed := encloseInSociety activeOutward
     hasWill enclosed.will = true ∧
       hasWill (collapseWithoutMeaning enclosed).will = false ∧
-      hasWill (priestlyRedirection enclosed).will = true := by
+      hasWill (priestlyRedirection (collapseWithoutMeaning enclosed)).will = false ∧
+      hasWill (priestlyRedirection enclosed).will = true ∧
+      collapseWithoutMeaning (priestlyRedirection enclosed) = priestlyRedirection enclosed := by
   decide
 
 /-- Primary published works grounding this module. -/
