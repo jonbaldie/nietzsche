@@ -17,6 +17,12 @@ set_option autoImplicit false
   The trait model is deliberately small and toy-like: it formalises the
   *shape* of the two valuations (Genealogy I), not Nietzsche's entire
   psychology.  Doctrines and periods are interpretive (README §9).
+
+  Note on first works: `doctrineFirstWork` records the first prominent
+  presentation in the corpus, agreeing with the thesis-first-appearance
+  mapping in `Theses` (e.g. master/slave morality and ressentiment are
+  introduced in *Beyond Good and Evil* §§195/260; the *Genealogie*
+  develops them).
 -/
 
 /-- The central doctrines, as first-articulated in the corpus. -/
@@ -43,10 +49,10 @@ def doctrineFirstWork : Doctrine → Work
   | .apollonian => birthOfTragedy
   | .dionysian => birthOfTragedy
   | .socraticOptimism => birthOfTragedy
-  | .slaveMorality => genealogyOfMorals
-  | .masterMorality => genealogyOfMorals
-  | .ressentiment => genealogyOfMorals
-  | .willToPower => gayScience
+  | .slaveMorality => beyondGoodAndEvil
+  | .masterMorality => beyondGoodAndEvil
+  | .ressentiment => beyondGoodAndEvil
+  | .willToPower => thusSpokeZarathustra
   | .eternalRecurrence => gayScience
   | .amorFati => gayScience
   | .ubermensch => thusSpokeZarathustra

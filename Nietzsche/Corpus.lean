@@ -67,15 +67,6 @@ def analecta : Work where
   phase := .early
   theses := [] -- Rheinisches Museum philological study
 
-def musikdrama : Work where
-  germanTitle := "Das griechische Musikdrama"
-  englishTitle := "The Greek Music Drama"
-  firstPublished := 1870
-  composedEnd := 1870
-  status := .lifetime
-  phase := .early
-  theses := [] -- Rheinisches Museum philological study
-
 def florentineTreatise : Work where
   germanTitle := "Der florentinische Tractat über Homer und Hesiod"
   englishTitle := "The Florentine Treatise on Homer and Hesiod"
@@ -292,8 +283,7 @@ def worksPublished1872to1889 : List Work :=
 /-- Other lifetime publications, in first-publication order: the 1867–1873
     philological studies and the 1882 Messina idylls. -/
 def otherLifetimeWorks : List Work :=
-  [theognis, laertius, analecta, musikdrama, florentineTreatise,
-    idyllsFromMessina]
+  [theognis, laertius, analecta, florentineTreatise, idyllsFromMessina]
 
 /--
   Works composed before the collapse but first published after it (1893–1908).
@@ -305,9 +295,9 @@ def postCollapseWorks : List Work :=
   [futureOfEducation, tragicAge, antichrist, homerPhilology,
     nietzscheContraWagner, truthAndLies, ecceHomo]
 
-/-- The full formalised corpus: twenty-five works, chronological. -/
+/-- The full formalised corpus: twenty-four works, chronological. -/
 def allPublishedWorks : List Work :=
-  [theognis, laertius, analecta, musikdrama, florentineTreatise] ++
+  [theognis, laertius, analecta, florentineTreatise] ++
     worksPublished1872to1889 ++ postCollapseWorks
 
 /-- First-publication years of a list of works. -/
