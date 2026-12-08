@@ -19,10 +19,11 @@ set_option autoImplicit false
      genuine complementarity (`HasBlindSpots`).
   2. **History of an Error** (*Twilight of the Idols*, "How the 'True World'
      Finally Became a Fable", stages 1–6): models all six stages with distinct
-     epistemic/normative profiles — preserving Stage 4's exact distinction
-     ("unattainable? At any rate, *unattained*. And being unattained, also
-     *unknown*") and separating Stage 5 (abolition of the true world) from
-     Stage 6 (abolition of the apparent world along with it).
+     epistemic/normative profiles — explicitly encoding `known : Bool` for
+     Stage 4 ("unattained → unknown → non-obligating") and proving a *general*
+     relational-contrast theorem over arbitrary `FableProfile`s plus the
+     coherence-enforcing transition from Stage 5 (`freeSpirit`) to Stage 6
+     (`noonOfHumanity`).
 -/
 
 /-- A perspectival system over a domain `D`, a type of perspectives/affects `P`,
@@ -115,6 +116,7 @@ inductive FableStage where
 structure FableProfile where
   attainedNow : Bool             -- attainable/inhabited in the present (stage 1)
   promised : Bool                -- promised for the future (stage 2)
+  known : Bool                   -- epistemically known (true in stage 1; false once unattained in stage 4)
   obligating : Bool              -- still consoles or obligates (stages 1–3)
   trueWorldConcept : Bool        -- "true world" still posited as a concept (stages 1–4)
   apparentWorldContrast : Bool   -- "apparent world" still spoken of as a pole (stages 1–5)
@@ -122,35 +124,67 @@ structure FableProfile where
 
 /-- Structural profile of each of the six *TI* stages. -/
 def stageProfile : FableStage → FableProfile
-  | .platonism      => ⟨true,  false, true,  true,  true⟩
-  | .christianity   => ⟨false, true,  true,  true,  true⟩
-  | .kantianism     => ⟨false, false, true,  true,  true⟩
-  | .positivism     => ⟨false, false, false, true,  true⟩  -- unattained → unknown → non-obligating
-  | .freeSpirit     => ⟨false, false, false, false, true⟩  -- true world abolished; step 6 not yet drawn
-  | .noonOfHumanity => ⟨false, false, false, false, false⟩ -- apparent world abolished with the true one
+  | .platonism      => ⟨true,  false, true,  true,  true,  true⟩
+  | .christianity   => ⟨false, true,  true,  true,  true,  true⟩
+  | .kantianism     => ⟨false, false, false, true,  true,  true⟩
+  | .positivism     => ⟨false, false, false, false, true,  true⟩  -- unattained → unknown → non-obligating
+  | .freeSpirit     => ⟨false, false, false, false, false, true⟩  -- true world abolished; step 6 not yet drawn
+  | .noonOfHumanity => ⟨false, false, false, false, false, false⟩ -- apparent world abolished with the true one
 
-/-- **All six stages of the *TI* fable have distinct structural profiles**
-    (in particular, Stage 5 and Stage 6 are genuinely distinct). -/
+/-- **All six stages of the *TI* fable have distinct structural profiles**. -/
 theorem fable_stages_distinct (s₁ s₂ : FableStage)
     (h : stageProfile s₁ = stageProfile s₂) : s₁ = s₂ := by
   cases s₁ <;> cases s₂ <;> first | rfl | cases h
 
-/-- A stage's apparent-world contrast is **coherently relational** only if the
-    "true world" pole against which it is contrasted still exists. -/
-def apparentContrastCoherent (s : FableStage) : Bool :=
-  (stageProfile s).apparentWorldContrast && (stageProfile s).trueWorldConcept
-
-/-- **Stage 5 → Stage 6 theorem (*TI* "How the 'True World' Finally Became a
-    Fable" §§5–6)**: once the true world is abolished in Stage 5, retaining
-    the "apparent world" contrast is incoherent (`apparentContrastCoherent .freeSpirit = false`),
-    forcing Stage 6 (`noonOfHumanity`) where both poles are gone. -/
-theorem stage5_incoherent_forces_stage6 :
-    (stageProfile .freeSpirit).trueWorldConcept = false ∧
-      (stageProfile .freeSpirit).apparentWorldContrast = true ∧
-      apparentContrastCoherent .freeSpirit = false ∧
-      (stageProfile .noonOfHumanity).trueWorldConcept = false ∧
-      (stageProfile .noonOfHumanity).apparentWorldContrast = false := by
+/-- **Stage 4 epistemic-normative inference (*TI* "History of an Error" §4)**:
+    positivism records the true world as unattained, hence unknown, hence
+    neither consoling nor obligating, while still retaining the concept. -/
+theorem positivism_unattained_unknown_nonobligating :
+    let p := stageProfile .positivism
+    p.attainedNow = false ∧ p.known = false ∧ p.obligating = false ∧
+      p.trueWorldConcept = true := by
   decide
+
+/-- Relational coherence of the two-world contrast: speaking of a "merely
+    apparent world" presupposes a posited "true world" against which it is
+    contrasted. -/
+def TwoWorldCoherent (p : FableProfile) : Prop :=
+  p.apparentWorldContrast = true → p.trueWorldConcept = true
+
+/-- **General relational-contrast theorem (quantified over all profiles)**:
+    for *any* `FableProfile` obeying `TwoWorldCoherent`, abolishing the true
+    world (`trueWorldConcept = false`) forces `apparentWorldContrast = false`. -/
+theorem abolishing_true_world_eliminates_apparent (p : FableProfile)
+    (hcoh : TwoWorldCoherent p) (habolished : p.trueWorldConcept = false) :
+    p.apparentWorldContrast = false := by
+  cases happ : p.apparentWorldContrast with
+  | false => rfl
+  | true =>
+      have htrue := hcoh happ
+      rw [habolished] at htrue
+      contradiction
+
+/-- Operator enforcing relational two-world coherence: when the true world is
+    abolished, the apparent-world contrast is dropped with it. -/
+def enforceTwoWorldCoherence (p : FableProfile) : FableProfile :=
+  if p.trueWorldConcept then p else { p with apparentWorldContrast := false }
+
+/-- `enforceTwoWorldCoherence` restores `TwoWorldCoherent` for *every* profile. -/
+theorem enforceTwoWorldCoherence_is_coherent (p : FableProfile) :
+    TwoWorldCoherent (enforceTwoWorldCoherence p) := by
+  unfold TwoWorldCoherent enforceTwoWorldCoherence
+  cases h : p.trueWorldConcept <;> simp [h]
+
+/-- **Stage 5 → Stage 6 transition (*TI* §§5–6)**: Stage 5 (`freeSpirit`)
+    violates `TwoWorldCoherent`, and enforcing two-world coherence carries
+    Stage 5 directly into Stage 6 (`noonOfHumanity`). -/
+theorem stage5_coherence_transition_yields_stage6 :
+    ¬ TwoWorldCoherent (stageProfile .freeSpirit) ∧
+      enforceTwoWorldCoherence (stageProfile .freeSpirit) = stageProfile .noonOfHumanity := by
+  refine ⟨?_, rfl⟩
+  intro hcoh
+  have h := hcoh rfl
+  contradiction
 
 /-- Primary published works grounding this module. -/
 def perspectivismSources : List Work :=

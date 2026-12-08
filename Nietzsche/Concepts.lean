@@ -207,6 +207,17 @@ theorem dionysian_alone_is_not_tragic :
 theorem tragedy_from_union :
     tragicUnion Drive.apollonian Drive.dionysian = true := rfl
 
+/-- Bridge to `Philosophy.Aesthetics`: `tragicUnion d₁ d₂` agrees with
+    `Philosophy.isAtticTragedy` for the non-Socratic culture formed by `d₁` and `d₂`. -/
+theorem tragicUnion_matches_aesthetics (d₁ d₂ : Drive) :
+    tragicUnion d₁ d₂ =
+      Philosophy.isAtticTragedy
+        { apollonian := decide (d₁ = .apollonian ∨ d₂ = .apollonian)
+          dionysian := decide (d₁ = .dionysian ∨ d₂ = .dionysian)
+          pleasureInDissonance := false
+          socraticOptimism := false } := by
+  cases d₁ <;> cases d₂ <;> rfl
+
 /-- Every doctrine is assigned to exactly one work. -/
 def doctrineWorks : List Work := allDoctrines.map doctrineFirstWork
 

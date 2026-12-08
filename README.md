@@ -17,7 +17,7 @@ Friedrich Nietzsche, grounded in his published output:
    structure of the major texts, first prominent appearances of thirteen
    theses, fourteen indexed doctrines, and six canonical German quotations.
 
-No external dependencies.  All 170 theorems are kernel-checked in pure Lean 4
+No external dependencies.  All 178 theorems are kernel-checked in pure Lean 4
 core (`lean-toolchain`: `4.36.0`) with zero `sorry`/`admit`/`axiom`
 declarations.
 
@@ -58,7 +58,7 @@ Nietzsche/
   Arguments.lean            compact finite argument schemas (7-cycle, overcoming)
 ```
 
-170 theorems (58 in `Nietzsche.Philosophy.*`, 112 in the corpus and grounding
+178 theorems (65 in `Nietzsche.Philosophy.*`, 113 in the corpus and grounding
 modules).  There are no `sorry`/`admit`/`axiom` declarations anywhere; all
 theorems depend only on standard Lean axioms (`propext`, `Quot.sound`) — not
 even `Classical.choice`.
@@ -74,10 +74,13 @@ its attesting published works in `Nietzsche.Corpus`:
   over any trait space `α`.  Proves `slave_eq_revalue_master`,
   `master_never_evil`, `slave_never_bad`, `master_slave_disagree_everywhere`,
   and non-involutivity of the 3-valued revaluation operator
-  (`revalue_not_involutive`, `revalue_never_produces_bad`).  Separates the two
-  genealogical stages of *GM* II §16 (social enclosure → meaningless bad
-  conscience) and *GM* III §§15, 28 (priestly interpretation → ascetic ideal
-  preserving willing at the cost of self-directed guilt).
+  (`revalue_not_involutive`, `revalue_never_produces_bad`).  Models the
+  *GM* II §16 → *GM* III §§15, 28 state transitions: social enclosure turns
+  instincts inward while preserving active willing
+  (`enclosure_internalises_while_instincts_still_act`), uninterpreted suffering
+  collapses willing (`collapseWithoutMeaning`), and priestly redirection of
+  *ressentiment* into guilt preserves willing across the transition
+  (`priestly_redirection_preserves_willing`, `ascetic_ideal_saves_will_from_collapse`).
 * **Perspectivism (`Philosophy.Perspectivism`)**: perspectival systems over
   arbitrary domains, perspectives, and features.  Proves monotonicity of
   affective objectivity (`objectivity_monotone`, *GM* III §12), union-additivity
@@ -85,30 +88,35 @@ its attesting published works in `Nietzsche.Corpus`:
   (`objectivity_strictly_enriched`), `no_view_from_nowhere`, and
   `no_single_perspective_complete` under complementarity (`HasBlindSpots`).
   Models all six stages of *TI* "How the 'True World' Finally Became a Fable"
-  with distinct structural profiles (`fable_stages_distinct`) — preserving
-  Stage 4's "unattained → unknown" distinction and separating Stage 5 from
-  Stage 6 (`stage5_incoherent_forces_stage6`).
+  with distinct structural `FableProfile`s (`fable_stages_distinct`) including
+  Stage 4's `known = false` (`positivism_unattained_unknown_nonobligating`),
+  proves the general relational-contrast law
+  (`abolishing_true_world_eliminates_apparent`), and proves that enforcing
+  two-world coherence carries Stage 5 directly to Stage 6
+  (`stage5_coherence_transition_yields_stage6`).
 * **Will to Power (`Philosophy.WillToPower`)**: psyche as a social structure of
-  drives (*BGE* §§12, 19).  Proves `sublimate_preserves_vitality`,
-  `extirpate_strictly_reduces_vitality`, and `sublimate_dominates_extirpate`
-  (*TI* "Morality as Anti-Nature" §§1, 3); index-based uniqueness of a living
-  commanding drive (`commander_index_unique`), non-well-orderedness of
-  duplicates and arbitrary tied maxima (`duplicate_drives_not_wellOrdered`,
-  `tied_max_drives_not_wellOrdered`), and part-vs-whole decadence
-  (`autonomous_parts_are_decadent`, *CW* §7); plus iterated self-overcoming
-  (`overcomeAll_eq_add_sum`, `overcomeAll_strictly_increases`,
-  `overcomeAll_unbounded`, *Z* II, *BGE* §13).
+  drives (*BGE* §§12, 19) with `effectiveStrength` (extirpated drives always
+  contribute 0, cannot be revived by sublimation, and cannot block a living
+  commander: `sublimate_cannot_revive_extirpated`,
+  `extirpated_cannot_block_living_commander`).  Proves
+  `sublimate_preserves_vitality`, `extirpate_strictly_reduces_vitality`, and
+  `sublimate_dominates_extirpate` (*TI* "Morality as Anti-Nature" §§1, 3);
+  index-based uniqueness of a living commanding drive (`commander_index_unique`),
+  non-well-orderedness of duplicates and arbitrary tied maxima
+  (`duplicate_drives_not_wellOrdered`, `tied_max_drives_not_wellOrdered`), and
+  part-vs-whole decadence (`autonomous_parts_are_decadent`, *CW* §7); plus
+  iterated self-overcoming (`overcomeAll_eq_add_sum`,
+  `overcomeAll_strictly_increases`, `overcomeAll_unbounded`, *Z* II, *BGE* §13).
 * **Eternal Recurrence & *Amor Fati* (`Philosophy.EternalRecurrence`)**:
   connects (A) arbitrary-period finite recurrence (`∀ n > 0`,
   `recurrence_after_period`, `recurrence_infinitely_often`, `cycleStep_ne_self`)
   to (B) sequence-preserving recurrence of a `LifeHistory` (`recurringAt`,
   `recurringAt_period`, `recurringAt_preserves_order`, *GS* §341 "in the same
-  succession and sequence") and (C) the demon's test and *amor fati*: proves
-  `amorFati_passes_demon_test`, `selective_fails_infinitely_often`,
-  `entangled_joy_requires_affirming_suffering` (*Z* IV §10), and the three-way
-  separation of `amorFati`, `resignation`, and `concealment` over necessary
-  moments (`amorFati_resignation_concealment_hierarchy`, *EH* "Why I Am So
-  Clever" §10).
+  succession and sequence") and (C) the demon's test, holistic entanglement
+  (*Z* IV §10: `affirming_one_joy_entails_affirming_all_suffering`,
+  `selective_violates_entanglement`), and the three-way separation of
+  `amorFati`, `resignation`, and `concealment` over necessary moments
+  (`amorFati_resignation_concealment_hierarchy`, *EH* "Why I Am So Clever" §10).
 * **Nihilism & Revaluation (`Philosophy.Nihilism`)**: cultural value-grounding
   transition system combining published diagnoses (*GS* §§108–109, 125, 343;
   *Z* Prologue §5; *GM* III; *TI*) with the explicit *active*/*passive*
@@ -117,9 +125,10 @@ its attesting published works in `Nietzsche.Corpus`:
   (`no_path_returns_to_transcendent`), and path-level necessity of active
   nihilism before revaluation (`every_path_to_revaluation_visits_active`).
 * **Aesthetics (`Philosophy.Aesthetics`)**: Attic tragedy as Apollonian–Dionysian
-  synthesis (*BT* §§1–15) and *BT* §24 aesthetic justification via confronting
-  and transfiguring dissonance (`justifiesViaDissonance`, proved distinct from
-  `isAtticTragedy`).  Proves neither drive alone produces tragedy and
+  synthesis (*BT* §§1–15) and *BT* §24 aesthetic justification via pleasure in
+  dissonance (`justifiesViaDissonance`), proving
+  `dissonance_justification_requires_tragedy`,
+  `dissonance_justification_strictly_stronger`, and
   `socratic_turn_destroys_tragedy_and_justification`.
 
 ## 2. Scope

@@ -15,28 +15,22 @@ set_option autoImplicit false
 
   1. **The soul as a social structure of drives** (*BGE* §§12, 19): an agent
      is modelled as a list of drives, each with vitality `strength`, a
-     `channel` (`raw`, `sublimated`, or `extirpated`), and `alignedWithWhole`
-     (whether the drive serves the organic whole or acts autonomously at its
-     expense).
+     `channel` (`raw`, `sublimated`, or `extirpated`), and `alignedWithWhole`.
+     An extirpated drive has `effectiveStrength = 0`, cannot be revived by
+     sublimation, and cannot block a living drive from commanding.
   2. **Rank-order (*Rangordnung*) vs. Decadence (*CW* §7)**: a drive-system is
      `WellOrdered` when there is a *living* commanding drive at a unique index
-     `i` (`strength > 0`, `channel ≠ .extirpated`) whose strength strictly
-     exceeds every other index `j ≠ i`, AND all living drives are aligned with
-     the whole.  We prove:
-     * index-uniqueness of the commander (`commander_index_unique`),
-     * duplicate or zero-strength extirpated drives cannot form a `WellOrdered`
-       hierarchy (`duplicate_drives_not_wellOrdered`,
-       `tied_max_drives_not_wellOrdered`),
-     * autonomous part-vitality at the expense of the whole yields decadence
-       (*CW* §7: `autonomous_parts_are_decadent`).
+     `i` (`effectiveStrength > 0`) whose effective strength strictly exceeds
+     every other index `j ≠ i`, AND all living drives are aligned with the
+     organic whole.
   3. **Sublimation (*Sublimierung*) vs. Extirpation (*Ausrottung*)**
      (*TI* "Morality as Anti-Nature" §§1, 3): extirpating a living passion
-     strictly destroys vitality, whereas spiritualising/sublimating it
-     preserves vitality while redirecting its channel.
+     strictly destroys vitality, whereas spiritualising/sublimating a living
+     drive preserves vitality while redirecting its channel.
   4. **Iterated Self-Overcoming (*Selbstüberwindung*)** (*Z* II, *BGE* §13):
-     `overcomeAll` folds a sequence of resistances into power (`overcomeAll p rs = p + sumNat rs`),
-     strictly increases power whenever any positive resistance is overcome, and
-     grows unboundedly under iterated unit resistances.
+     `overcomeAll` folds a sequence of resistances into power, strictly
+     increases power whenever any positive resistance is overcome, and grows
+     unboundedly under iterated unit resistances.
 -/
 
 /-- The channel through which a drive expresses its energy. -/
@@ -54,41 +48,59 @@ structure DriveState where
   alignedWithWhole : Bool := true
   deriving DecidableEq, Repr
 
-/-- Whether a drive is alive (positive strength and not extirpated). -/
-def DriveState.isAlive (d : DriveState) : Prop :=
-  d.strength > 0 ∧ d.channel ≠ .extirpated
+/-- Effective vitality of a drive: an extirpated drive contributes `0`
+    regardless of its historical `strength` field. -/
+def DriveState.effectiveStrength (d : DriveState) : Nat :=
+  match d.channel with
+  | .extirpated => 0
+  | .raw        => d.strength
+  | .sublimated => d.strength
 
-/-- Total vitality of a system of drives: the sum of their strengths. -/
+/-- Whether a drive is alive (positive effective strength, hence non-extirpated). -/
+def DriveState.isAlive (d : DriveState) : Prop :=
+  d.effectiveStrength > 0
+
+/-- Total effective vitality of a system of drives. -/
 def totalVitality : List DriveState → Nat
   | [] => 0
-  | d :: ds => d.strength + totalVitality ds
+  | d :: ds => d.effectiveStrength + totalVitality ds
 
 /-- **Sublimation (*Sublimierung*, *TI* "Morality as Anti-Nature" §§1, 3)**:
-    redirect matching drives into the `sublimated` channel aligned with the
-    whole, without destroying their strength. -/
+    redirect matching *non-extirpated* drives into the `sublimated` channel
+    aligned with the whole, without destroying their strength.  An already
+    extirpated drive cannot be resurrected by sublimation. -/
 def sublimate (p : DriveState → Bool) : List DriveState → List DriveState
   | [] => []
   | d :: ds =>
-      (if p d then { d with channel := .sublimated, alignedWithWhole := true } else d) ::
-        sublimate p ds
+      (if p d && decide (d.channel ≠ .extirpated) then
+         { d with channel := .sublimated, alignedWithWhole := true }
+       else d) :: sublimate p ds
 
 /-- **Extirpation (*Ausrottung*, *TI* "Morality as Anti-Nature" §1)**:
-    castrate matching drives by zeroing their strength. -/
+    castrate matching drives by setting their channel to `.extirpated` and
+    zeroing their strength. -/
 def extirpate (p : DriveState → Bool) : List DriveState → List DriveState
   | [] => []
   | d :: ds =>
       (if p d then { d with strength := 0, channel := .extirpated } else d) ::
         extirpate p ds
 
+/-- Sublimation cannot resurrect an extirpated drive. -/
+theorem sublimate_cannot_revive_extirpated (p : DriveState → Bool) (d : DriveState)
+    (hext : d.channel = .extirpated) :
+    sublimate p [d] = [d] := by
+  simp [sublimate, hext]
+
 /-- Under this energy-conserving model of spiritualisation, sublimation
-    preserves total vitality for any drive-system and any target predicate. -/
+    preserves total effective vitality for any drive-system. -/
 theorem sublimate_preserves_vitality (p : DriveState → Bool) (ds : List DriveState) :
     totalVitality (sublimate p ds) = totalVitality ds := by
   induction ds with
   | nil => rfl
   | cons d rest ih =>
       unfold sublimate totalVitality
-      cases p d <;> simp [ih]
+      cases hc : d.channel <;> cases hp : p d <;>
+        simp [DriveState.effectiveStrength, hc, ih]
 
 /-- Extirpation never increases total vitality. -/
 theorem extirpate_le_vitality (p : DriveState → Bool) (ds : List DriveState) :
@@ -99,14 +111,15 @@ theorem extirpate_le_vitality (p : DriveState → Bool) (ds : List DriveState) :
       unfold extirpate totalVitality
       cases p d
       · simp only [Bool.false_eq_true, ↓reduceIte]
-        exact Nat.add_le_add_left ih d.strength
-      · simp only [↓reduceIte, Nat.zero_add]
-        exact Nat.le_trans ih (Nat.le_add_left (totalVitality rest) d.strength)
+        exact Nat.add_le_add_left ih d.effectiveStrength
+      · simp only [↓reduceIte, DriveState.effectiveStrength, Nat.zero_add]
+        exact Nat.le_trans ih (Nat.le_add_left (totalVitality rest) d.effectiveStrength)
 
 /-- **Extirpation strictly diminishes vitality** whenever at least one
-    targeted drive has positive strength (*TI* "Morality as Anti-Nature" §1). -/
+    targeted living drive (`effectiveStrength > 0`) is extirpated
+    (*TI* "Morality as Anti-Nature" §1). -/
 theorem extirpate_strictly_reduces_vitality (p : DriveState → Bool) (ds : List DriveState)
-    (h : ∃ d ∈ ds, p d = true ∧ d.strength > 0) :
+    (h : ∃ d ∈ ds, p d = true ∧ d.isAlive) :
     totalVitality (extirpate p ds) < totalVitality ds := by
   induction ds with
   | nil =>
@@ -118,8 +131,11 @@ theorem extirpate_strictly_reduces_vitality (p : DriveState → Bool) (ds : List
       | head =>
           unfold extirpate totalVitality
           rw [hpx]
-          simp only [↓reduceIte, Nat.zero_add]
+          simp only [↓reduceIte]
+          have h0 : ({ d with strength := 0, channel := .extirpated } : DriveState).effectiveStrength = 0 := rfl
+          rw [h0, Nat.zero_add]
           have hle := extirpate_le_vitality p rest
+          unfold DriveState.isAlive at hpos
           omega
       | tail _ hmemRest =>
           have hsub := ih ⟨x, hmemRest, hpx, hpos⟩
@@ -127,13 +143,13 @@ theorem extirpate_strictly_reduces_vitality (p : DriveState → Bool) (ds : List
           cases p d
           · simp only [Bool.false_eq_true, ↓reduceIte]
             omega
-          · simp only [↓reduceIte, Nat.zero_add]
+          · simp only [↓reduceIte, DriveState.effectiveStrength, Nat.zero_add]
             omega
 
 /-- **Sublimation strictly preserves more vitality than extirpation** whenever
-    any targeted passion is alive (`strength > 0`). -/
+    any targeted passion is alive (`effectiveStrength > 0`). -/
 theorem sublimate_dominates_extirpate (p : DriveState → Bool) (ds : List DriveState)
-    (h : ∃ d ∈ ds, p d = true ∧ d.strength > 0) :
+    (h : ∃ d ∈ ds, p d = true ∧ d.isAlive) :
     totalVitality (extirpate p ds) < totalVitality (sublimate p ds) := by
   rw [sublimate_preserves_vitality]
   exact extirpate_strictly_reduces_vitality p ds h
@@ -141,12 +157,12 @@ theorem sublimate_dominates_extirpate (p : DriveState → Bool) (ds : List Drive
 /-! ### Rank-Order (*Rangordnung*) and Decadence (*CW* §7) -/
 
 /-- Index `i` is the commanding drive of `ds` iff:
-    1. `ds[i]` is alive (`strength > 0` and not extirpated),
-    2. `ds[i]` strictly exceeds every *other* index `j ≠ i` in strength,
+    1. `ds[i]` is alive (`effectiveStrength > 0`),
+    2. `ds[i]` strictly exceeds every *other* index `j ≠ i` in effective strength,
     3. every living drive in `ds` is aligned with the organic whole (*CW* §7). -/
 def IsCommanderAt (ds : List DriveState) (i : Fin ds.length) : Prop :=
   (ds[i]).isAlive ∧
-    (∀ j : Fin ds.length, j ≠ i → (ds[j]).strength < (ds[i]).strength) ∧
+    (∀ j : Fin ds.length, j ≠ i → (ds[j]).effectiveStrength < (ds[i]).effectiveStrength) ∧
     (∀ j : Fin ds.length, (ds[j]).isAlive → (ds[j]).alignedWithWhole = true)
 
 /-- A drive-system is well-ordered (*Rangordnung*) when it has a living
@@ -160,22 +176,47 @@ def WellOrdered (ds : List DriveState) : Prop :=
 def DecadentAnarchy (ds : List DriveState) : Prop :=
   ¬ WellOrdered ds
 
+/-- An extirpated drive (even with non-zero historical `strength`) cannot block
+    a living, aligned drive from commanding. -/
+theorem extirpated_cannot_block_living_commander (live dead : DriveState)
+    (hlive : live.isAlive) (haligned : live.alignedWithWhole = true)
+    (hdead : dead.channel = .extirpated) :
+    WellOrdered [live, dead] := by
+  refine ⟨⟨0, by simp⟩, hlive, ?_, ?_⟩
+  · intro j hne
+    match j with
+    | ⟨0, _⟩ => exact absurd rfl hne
+    | ⟨1, _⟩ =>
+        have h0 : dead.effectiveStrength = 0 := by simp [DriveState.effectiveStrength, hdead]
+        show dead.effectiveStrength < live.effectiveStrength
+        rw [h0]
+        exact hlive
+    | ⟨n + 2, h⟩ => simp at h; omega
+  · intro j hj
+    match j with
+    | ⟨0, _⟩ => exact haligned
+    | ⟨1, _⟩ =>
+        simp [DriveState.isAlive, DriveState.effectiveStrength, hdead] at hj
+    | ⟨n + 2, h⟩ => simp at h; omega
+
 /-- **Uniqueness of the commanding index**: a well-ordered psyche has at most
     one commanding drive index. -/
 theorem commander_index_unique {ds : List DriveState} {i₁ i₂ : Fin ds.length}
     (h₁ : IsCommanderAt ds i₁) (h₂ : IsCommanderAt ds i₂) : i₁ = i₂ := by
   by_cases heq : i₁ = i₂
   · exact heq
-  · have hlt₁ : (ds[i₂]).strength < (ds[i₁]).strength := h₁.2.1 i₂ (Ne.symm heq)
-    have hlt₂ : (ds[i₁]).strength < (ds[i₂]).strength := h₂.2.1 i₁ heq
+  · have hlt₁ : (ds[i₂]).effectiveStrength < (ds[i₁]).effectiveStrength :=
+      h₁.2.1 i₂ (Ne.symm heq)
+    have hlt₂ : (ds[i₁]).effectiveStrength < (ds[i₂]).effectiveStrength :=
+      h₂.2.1 i₁ heq
     omega
 
 /-- **Tied maximum drives yield decadence** for *any* drive-system `ds`
-    containing two distinct indices `i ≠ j` whose strength is maximal. -/
+    containing two distinct indices `i ≠ j` whose effective strength is maximal. -/
 theorem tied_max_drives_not_wellOrdered {ds : List DriveState}
     (i j : Fin ds.length) (hne : i ≠ j)
-    (heq : (ds[i]).strength = (ds[j]).strength)
-    (hmax : ∀ k : Fin ds.length, (ds[k]).strength ≤ (ds[i]).strength) :
+    (heq : (ds[i]).effectiveStrength = (ds[j]).effectiveStrength)
+    (hmax : ∀ k : Fin ds.length, (ds[k]).effectiveStrength ≤ (ds[i]).effectiveStrength) :
     DecadentAnarchy ds := by
   intro ⟨c, _, hdom, _⟩
   by_cases hci : c = i
@@ -196,8 +237,8 @@ theorem duplicate_drives_not_wellOrdered (d : DriveState) :
   · rfl
   · intro k
     match k with
-    | ⟨0, _⟩ => exact Nat.le_refl d.strength
-    | ⟨1, _⟩ => exact Nat.le_refl d.strength
+    | ⟨0, _⟩ => exact Nat.le_refl d.effectiveStrength
+    | ⟨1, _⟩ => exact Nat.le_refl d.effectiveStrength
     | ⟨n + 2, h⟩ => simp at h; omega
 
 /-- **Part-vs-whole decadence (*CW* §7)**: if any living part defects from the

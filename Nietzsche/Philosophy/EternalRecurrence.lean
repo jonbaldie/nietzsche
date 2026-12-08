@@ -10,10 +10,8 @@ set_option autoImplicit false
 
   Formalises both facets of Nietzsche's thought of eternal recurrence and
   *amor fati* (*The Gay Science* §§276, 341; *Thus Spoke Zarathustra* III
-  "On the Vision and the Riddle", IV "The Drunken Song" §10; *Ecce Homo*
-  "Why I Am So Clever" §10), keeping the mathematical/periodic structure
-  cleanly separated from the existential/selective principle while connecting
-  them directly through sequence-indexed recurrence:
+  "On the Vision and the Riddle", IV "The Drunken Song" / "Night-Wanderer's
+  Song" §10; *Ecce Homo* "Why I Am So Clever" §10):
 
   1. **Part A — Arbitrary-period finite recurrence**: for any finite cycle of
      length `n > 0`, stepping through `n` moments returns to the exact starting
@@ -22,17 +20,22 @@ set_option autoImplicit false
      static.
   2. **Part B — Sequence-preserving recurrence of a `LifeHistory` (*GS* §341
      "in the same succession and sequence")**: `recurringAt L hL t` indexes
-     `L` using `iter (cycleStep L.length hL) t ⟨0, hL⟩`.  We prove that two
-     equal-length lives yield the same recurring stream iff they have the exact
-     same sequence (`recurringAt_preserves_order`), and that every moment in
-     `L` recurs infinitely often.
-  3. **Part C — The Demon's Test, Interconnectedness (*Z* IV §10), and
+     `L` using `iter (cycleStep L.length hL) t ⟨0, hL⟩`.  Two equal-length
+     lives yield the same recurring stream iff they have the exact same
+     sequence (`recurringAt_preserves_order`).
+  3. **Part C — The Demon's Test, Holistic Entanglement (*Z* IV §10), and
      *Amor Fati* vs. Resignation & Concealment (*EH* "Why I Am So Clever" §10)**:
-     `Moment.necessary` is load-bearing: `resignation` bears necessary moments
-     without loving them; `concealment` avoids/denies necessary suffering;
-     `selective` affirms only joy (failing the demon's test infinitely often
-     whenever suffering occurs in the life); `amorFati` loves and affirms every
-     moment unconditionally.
+     * `HolisticWilling` formalises *Z* IV §10's entanglement premise ("All
+       things are entangled, ensnared, enamored"): affirming one moment in a
+       life commits one to affirming every moment entangled with it — hence
+       saying Yes to *one joy* in a life containing suffering entails saying
+       Yes to *all suffering* in that life (`affirming_one_joy_entails_affirming_all_suffering`),
+       without assuming whole-life affirmation up front.
+     * `Moment.necessary` is load-bearing across four stances (`selective`,
+       `concealment`, `resignation`, `amorFati`): on any life containing a
+       necessary moment, `concealment` fails to bear necessity, `resignation`
+       bears necessity without loving it, and `amorFati` both bears and loves
+       necessity.
 -/
 
 /-! ### Part A: Arbitrary-Period Finite Recurrence -/
@@ -147,14 +150,14 @@ theorem recurringAt_preserves_order (L₁ L₂ : LifeHistory)
     simp [Nat.mod_eq_of_lt hi₂]
   simpa [hidx₁, hidx₂] using h
 
-/-! ### Part C: The Demon's Test (*GS* §341) and *Amor Fati* (*GS* §276, *EH*) -/
+/-! ### Part C: The Demon's Test (*GS* §341), Entanglement (*Z* IV §10), and *Amor Fati* (*EH*) -/
 
 /-- Four existential stances toward one's life and its necessities (*EH* "Why I
     Am So Clever" §10: "not merely bear what is necessary, still less conceal
     it… but *love* it"). -/
 inductive Stance where
   | selective    -- hedonistic: wills only joy, rejects suffering
-  | concealment  -- denies / hides from necessary suffering
+  | concealment  -- denies / hides from necessary moments
   | resignation  -- stoic endurance: bears what is necessary without loving it
   | amorFati     -- *amor fati*: loves and wills the return of every moment
   deriving DecidableEq, Repr
@@ -176,12 +179,12 @@ def enduresMoment (stance : Stance) (m : Moment) : Bool :=
   | .amorFati    => true
 
 /-- Whether `stance` actively *loves* moment `m` (*EH* "Why I Am So Clever" §10). -/
-def lovesMoment (stance : Stance) (m : Moment) : Bool :=
+def lovesMoment (stance : Stance) (_m : Moment) : Bool :=
   match stance with
   | .selective   => false
   | .concealment => false
   | .resignation => false
-  | .amorFati    => m.necessary || true
+  | .amorFati    => true
 
 /-- **The Demon's Test over the recurring stream (*GS* §341)**:
     passing the test requires affirming *every* moment at *every* time `t`
@@ -248,27 +251,46 @@ theorem amorFati_resignation_concealment_hierarchy (L : LifeHistory)
   · intro _ _ _
     rfl
   · intro _ _ _
-    simp [lovesMoment]
+    rfl
 
-/-- **Entanglement of joy and suffering (*Z* IV "The Drunken Song" §10)**:
-    in any life where joy is entangled with suffering (i.e. some suffering
-    moment occurs in the same sequence), passing the demon's test entails
-    affirming that suffering moment too. -/
-theorem entangled_joy_requires_affirming_suffering (stance : Stance)
-    (L : LifeHistory) (hL : L.length > 0)
-    (hpass : PassesDemonTest stance L hL)
-    (i : Fin L.length) (hsuff : (L[i]).valence = .suffering) :
-    ∃ m : Moment, m.valence = .suffering ∧ affirmsMoment stance m = true := by
-  have h := hpass i.val
-  unfold recurringAt at h
-  have hidx : (iter (cycleStep L.length hL) i.val ⟨0, hL⟩).val = i.val := by
-    rw [iter_cycleStep_val]
-    simp [Nat.mod_eq_of_lt i.isLt]
-  have hget : L[(iter (cycleStep L.length hL) i.val ⟨0, hL⟩)] = L[i] := by
-    congr 1
-    exact Fin.ext hidx
-  rw [hget] at h
-  exact ⟨L[i], hsuff, h⟩
+/-- **Holistic entanglement of a life (*Z* IV "The Drunken Song" §10:
+    "All things are entangled, ensnared, enamored")**:
+    a willing relation `wills : Moment → Prop` respects the entanglement of
+    `L` when saying Yes to *any* moment in `L` commits one to saying Yes to
+    every other moment bound up in `L`. -/
+def RespectsEntanglement (wills : Moment → Prop) (L : LifeHistory) : Prop :=
+  ∀ m₁ ∈ L, ∀ m₂ ∈ L, wills m₁ → wills m₂
+
+/-- **Zarathustra IV §10 ("Did you ever say Yes to one joy? Then you also
+    said Yes to all woe")**: without assuming whole-life affirmation up front,
+    if a willing relation respects the holistic entanglement of `L` and affirms
+    even a *single joy* in `L`, then it affirms *every suffering* in `L` (and
+    every moment in `L`). -/
+theorem affirming_one_joy_entails_affirming_all_suffering
+    (wills : Moment → Prop) (L : LifeHistory)
+    (hent : RespectsEntanglement wills L)
+    (hjoy : ∃ j ∈ L, j.valence = .joy ∧ wills j) :
+    ∀ s ∈ L, s.valence = .suffering → wills s := by
+  obtain ⟨j, hjmem, _, hjwills⟩ := hjoy
+  intro s hsmem _
+  exact hent j hjmem s hsmem hjwills
+
+/-- **Corollary**: on any life containing both joy and suffering, selective
+    hedonism (`affirmsMoment .selective`) cannot respect holistic entanglement. -/
+theorem selective_violates_entanglement (L : LifeHistory)
+    (hjoy : ∃ j ∈ L, j.valence = .joy)
+    (hsuff : ∃ s ∈ L, s.valence = .suffering) :
+    ¬ RespectsEntanglement (fun m => affirmsMoment .selective m = true) L := by
+  intro hent
+  obtain ⟨j, hjmem, hjval⟩ := hjoy
+  obtain ⟨s, hsmem, hsval⟩ := hsuff
+  have hjaff : affirmsMoment .selective j = true := by
+    simp [affirmsMoment, hjval]
+  have hsaff :=
+    affirming_one_joy_entails_affirming_all_suffering
+      (fun m => affirmsMoment .selective m = true) L hent
+      ⟨j, hjmem, hjval, hjaff⟩ s hsmem hsval
+  simp [affirmsMoment, hsval] at hsaff
 
 /-- Primary published works grounding this module. -/
 def eternalRecurrenceSources : List Work :=

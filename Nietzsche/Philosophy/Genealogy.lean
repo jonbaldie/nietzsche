@@ -20,18 +20,20 @@ set_option autoImplicit false
      * Under the 3-valued revaluation operator `revalueValue` (`good ↦ evil`,
        `bad ↦ good`, `evil ↦ good`), `mkSlaveValuation = revalueValue ∘ mkMasterValuation`
        pointwise for any trait type `α`, and `revalueValue` is non-involutive
-       (`revalueValue (revalueValue .bad) ≠ .bad`): reactive inversion can
-       never recover the non-moralised noble `bad` (*schlecht*).
-  2. **Two-stage genealogy of bad conscience and the ascetic ideal**:
-     * **Stage 1 (*GM* II §16)**: social enclosure (`outwardBlocked = true`)
-       turns instinctual drives inward (*bad conscience*), generating
-       self-directed suffering that initially lacks meaning.
-     * **Stage 2 (*GM* III §§15, 28)**: the ascetic priest
-       (`priestlyInterpretation = true`) redirects *ressentiment* inward as
-       guilt/sin, supplying a meaning to suffering and directing the will
-       toward nothingness — preserving willing (`hasWill = true`) against
-       suicidal nihilism (`passiveExtinction`), at the cost of self-directed
-       cruelty.
+       (`revalueValue (revalueValue .bad) ≠ .bad`).
+  2. **State-transition model of Bad Conscience (*GM* II §16) and Priestly
+     Redirection / the Ascetic Ideal (*GM* III §§15, 28)**:
+     * Starting from `activeOutward` (outwardly discharging instincts), social
+       enclosure (`encloseInSociety`, *GM* II §16) turns active instincts
+       *inward* (bad conscience: instincts keep acting inward, `hasWill = true`,
+       while suffering lacks a meaning).
+     * From that enclosed state, two distinct transitions branch (*GM* III §28):
+       - `collapseToExtinction` (uninterpreted suffering collapses into
+         suicidal nihilism: `will := .extinguished`, `hasWill = false`);
+       - `priestlyRedirection` (*GM* III §§15, 28: the ascetic priest redirects
+         *ressentiment* inward as guilt/sin, supplying meaning to suffering and
+         **preserving** `hasWill = true` as `WillObject.nothingness` across the
+         transition!).
 -/
 
 /-- The three moral-evaluative categories distinguished in *GM* I §§10–11. -/
@@ -131,74 +133,105 @@ theorem master_slave_disagree_everywhere {α : Type} (isNoble : α → Bool) (x 
   simp only [masterCode, slaveCode, mkMasterValuation, mkSlaveValuation]
   cases isNoble x <;> simp
 
-/-! ### Two-Stage Model: Bad Conscience (*GM* II §16) & Ascetic Ideal (*GM* III §§15, 28) -/
+/-! ### Transition Model: Bad Conscience (*GM* II §16) & Priestly Redirection (*GM* III §§15, 28) -/
 
-/-- The fate of an instinctual drive under social conditions (*GM* II §16). -/
-inductive DriveOutcome where
-  | outwardDischarge  -- uninhibited active expression
-  | badConscience     -- outward discharge blocked → drive turns inward
-  | passiveExtinction -- cessation of willing (suicidal nihilism)
+/-- Direction of instinctual discharge (*GM* II §16). -/
+inductive DriveDirection where
+  | outward  -- uninhibited active discharge
+  | inward   -- internalised under social enclosure (bad conscience)
   deriving DecidableEq, Repr
 
-/-- What the will takes as its object (*GM* III §28). -/
+/-- Target of *ressentiment* (*GM* III §15). -/
+inductive RessentimentTarget where
+  | none         -- no ressentiment
+  | external     -- directed outward at the noble/other
+  | selfAsGuilt  -- redirected inward by the ascetic priest ("you yourself are to blame")
+  deriving DecidableEq, Repr
+
+/-- What the will takes as its object (*GM* II §16, III §28). -/
 inductive WillObject where
-  | lifeAffirming
-  | nothingness   -- the ascetic ideal: willing nothingness
-  | none          -- not willing at all
+  | lifeAffirming  -- outward creative willing
+  | activeInward   -- blocked instincts still actively discharging inward (*GM* II §16)
+  | nothingness    -- the ascetic ideal: willing nothingness (*GM* III §28)
+  | extinguished   -- suicidal nihilism: cessation of willing
   deriving DecidableEq, Repr
 
-/-- Psychological state resulting from social enclosure (`outwardBlocked`) and
-    optional priestly interpretation (`priestlyInterpretation`). -/
+/-- Psychological state across the *GM* II–III genealogy. -/
 structure GenealogyState where
-  outcome : DriveOutcome
-  will : WillObject
+  direction : DriveDirection
+  ressentiment : RessentimentTarget
   sufferingHasMeaning : Bool
+  will : WillObject
   deriving DecidableEq, Repr
 
 /-- Whether an agent still possesses an active will. -/
 def hasWill : WillObject → Bool
   | .lifeAffirming => true
+  | .activeInward  => true
   | .nothingness   => true
-  | .none          => false
+  | .extinguished  => false
 
-/-- Whether the drive is turned against the agent's own vitality. -/
-def isSelfDirected : DriveOutcome → Bool
-  | .outwardDischarge  => false
-  | .badConscience     => true
-  | .passiveExtinction => false
+/-- Initial active state prior to social enclosure. -/
+def activeOutward : GenealogyState :=
+  { direction := .outward
+    ressentiment := .none
+    sufferingHasMeaning := true
+    will := .lifeAffirming }
 
-/-- Two-stage genealogical response:
-    * Unblocked (`outwardBlocked = false`): active outward discharge.
-    * Blocked without priestly interpretation (*GM* II §16): internalisation
-      (`badConscience`), meaningless suffering, collapsing toward `WillObject.none`.
-    * Blocked *with* priestly interpretation (*GM* III §§15, 28): the ascetic
-      ideal interprets internalised suffering as guilt, giving suffering a
-      meaning and preserving willing (`nothingness`) against extinction. -/
-def genealogicalResponse (outwardBlocked priestlyInterpretation : Bool) : GenealogyState :=
-  if !outwardBlocked then
-    { outcome := .outwardDischarge, will := .lifeAffirming, sufferingHasMeaning := true }
-  else if priestlyInterpretation then
-    { outcome := .badConscience, will := .nothingness, sufferingHasMeaning := true }
-  else
-    { outcome := .badConscience, will := .none, sufferingHasMeaning := false }
+/-- **Transition 1 (*GM* II §16 — Social Enclosure / Bad Conscience)**:
+    outward discharge is blocked, so active instincts turn *inward* and
+    continue to act (`activeInward`), generating uninterpreted suffering and
+    externalised *ressentiment*. -/
+def encloseInSociety (s : GenealogyState) : GenealogyState :=
+  { s with
+    direction := .inward
+    ressentiment := .external
+    sufferingHasMeaning := false
+    will := .activeInward }
 
-/-- *GM* II §16 without *GM* III: social enclosure alone internalises the drive
-    into bad conscience without yet giving suffering an ascetic meaning. -/
-theorem enclosure_alone_produces_meaningless_bad_conscience :
-    let s := genealogicalResponse true false
-    isSelfDirected s.outcome = true ∧
-      s.sufferingHasMeaning = false ∧
-      hasWill s.will = false := by
+/-- **Transition 2a (*GM* III §28 — Uninterpreted Collapse)**:
+    without a meaning for suffering, the enclosed will collapses into suicidal
+    nihilism (`extinguished`). -/
+def collapseWithoutMeaning (s : GenealogyState) : GenealogyState :=
+  if s.sufferingHasMeaning then s else { s with will := .extinguished }
+
+/-- **Transition 2b (*GM* III §§15, 28 — Priestly Redirection / Ascetic Ideal)**:
+    the ascetic priest redirects *ressentiment* inward as guilt/sin
+    (`selfAsGuilt`), supplying meaning to suffering and redirecting the active
+    will to `nothingness` — preserving willing across the transition. -/
+def priestlyRedirection (s : GenealogyState) : GenealogyState :=
+  { s with
+    ressentiment := .selfAsGuilt
+    sufferingHasMeaning := true
+    will := .nothingness }
+
+/-- *GM* II §16: social enclosure turns instincts inward while preserving
+    active willing (`activeInward`), leaving suffering uninterpreted. -/
+theorem enclosure_internalises_while_instincts_still_act :
+    let s := encloseInSociety activeOutward
+    s.direction = .inward ∧ hasWill s.will = true ∧ s.sufferingHasMeaning = false := by
   decide
 
-/-- *GM* III §§15, 28 ("man would rather will nothingness than not will"):
-    priestly interpretation supplies meaning to suffering and preserves
-    willing (`hasWill = true`), at the cost of remaining self-directed. -/
-theorem priestly_ascetic_ideal_preserves_willing :
-    let s := genealogicalResponse true true
-    hasWill s.will = true ∧
-      s.sufferingHasMeaning = true ∧
-      isSelfDirected s.outcome = true := by
+/-- *GM* III §§15, 28: for *any* state `s` with active willing, priestly
+    redirection preserves `hasWill` across the transition (`hasWill s.will = true →
+    hasWill (priestlyRedirection s).will = true`), supplies meaning to suffering,
+    and redirects *ressentiment* inward as guilt. -/
+theorem priestly_redirection_preserves_willing (s : GenealogyState)
+    (_h : hasWill s.will = true) :
+    hasWill (priestlyRedirection s).will = true ∧
+      (priestlyRedirection s).sufferingHasMeaning = true ∧
+      (priestlyRedirection s).ressentiment = .selfAsGuilt := by
+  exact ⟨rfl, rfl, rfl⟩
+
+/-- **Contrast (*GM* III §28 — "man would rather will nothingness than not
+    will")**: from the enclosed bad-conscience state, `collapseWithoutMeaning`
+    extinguishes willing (`hasWill = false`), whereas `priestlyRedirection`
+    preserves willing (`hasWill = true`) via guilt and meaning. -/
+theorem ascetic_ideal_saves_will_from_collapse :
+    let enclosed := encloseInSociety activeOutward
+    hasWill enclosed.will = true ∧
+      hasWill (collapseWithoutMeaning enclosed).will = false ∧
+      hasWill (priestlyRedirection enclosed).will = true := by
   decide
 
 /-- Primary published works grounding this module. -/
