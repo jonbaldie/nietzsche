@@ -81,11 +81,11 @@ published while he was competent, with one edge case noted below.
 
 | # | German title | English title | 1st publ. | Composed | Phase |
 | --- | --- | --- | ---: | ---: | --- |
-| 1 | *Die Geburt der Tragödie aus dem Geiste der Musik* | The Birth of Tragedy | 1872 | 1872 | Early |
+| 1 | *Die Geburt der Tragödie aus dem Geiste der Musik* | The Birth of Tragedy | 1872 | 1871 | Early |
 | 2 | *Unzeitgemäße Betrachtungen* | Untimely Meditations | 1873 | 1876 | Early |
 | 3 | *Menschliches, Allzumenschliches* | Human, All Too Human | 1878 | 1878 | Middle |
 | 4 | *Vermischte Meinungen und Sprüche* | Assorted Opinions and Maxims | 1879 | 1879 | Middle |
-| 5 | *Der Wanderer und sein Schatten* | The Wanderer and His Shadow | 1880 | 1880 | Middle |
+| 5 | *Der Wanderer und sein Schatten* | The Wanderer and His Shadow | 1880 | 1879 | Middle |
 | 6 | *Morgenröthe* | Daybreak | 1881 | 1881 | Middle |
 | 7 | *Die fröhliche Wissenschaft* | The Gay Science | 1882 | 1882 | Middle |
 | 8 | *Also sprach Zarathustra* | Thus Spoke Zarathustra | 1883 | 1885 | Mature |
@@ -96,6 +96,11 @@ published while he was competent, with one edge case noted below.
 | 13 | *Der Antichrist* | The Antichrist | 1895 | 1888 | Mature |
 | 14 | *Nietzsche contra Wagner* | Nietzsche contra Wagner | 1895 | 1888 | Mature |
 | 15 | *Ecce Homo, wie man wird, was man ist* | Ecce Homo | 1908 | 1888 | Mature |
+
+Imprint-vs-composition notes: *Die Geburt der Tragödie* was composed in
+1871 (print manuscript completed late 1871) with an 1872 imprint, and
+*Der Wanderer und sein Schatten* was composed in 1879 with an 1880
+imprint.  `firstPublished` is the imprint year throughout.
 
 Two edge cases are formalised explicitly rather than smoothed over:
 

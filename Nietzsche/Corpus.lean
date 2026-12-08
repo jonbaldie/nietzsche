@@ -27,7 +27,7 @@ def birthOfTragedy : Work where
   germanTitle := "Die Geburt der Tragödie aus dem Geiste der Musik"
   englishTitle := "The Birth of Tragedy"
   firstPublished := 1872
-  composedEnd := 1872
+  composedEnd := 1871 -- print manuscript completed 1871; 1872 is the imprint year
   status := .lifetime
   phase := .early
   theses := [.apollonianDionysian]
@@ -63,7 +63,7 @@ def wandererAndShadow : Work where
   germanTitle := "Der Wanderer und sein Schatten"
   englishTitle := "The Wanderer and His Shadow"
   firstPublished := 1880
-  composedEnd := 1880
+  composedEnd := 1879 -- composed and set in type 1879; 1880 is the imprint year
   status := .lifetime
   phase := .middle
   theses := [.freeSpirit]
@@ -175,10 +175,11 @@ def supplements : List Work :=
 
 /--
   All twelve works first published 1872–1889, in first-publication order.
-  *Götzendämmerung* was already in the press (announced autumn 1888) when he
-  collapsed in January 1889 and appeared weeks later; the 1895 and 1908
-  manuscripts were not in the press and appear in `postCollapseWorks`,
-  although the 1895 volumes were published during his biological lifetime.
+  *Götzendämmerung* was announced and with its publisher in autumn 1888,
+  when he collapsed in January 1889, and appeared weeks later; the 1895 and
+  1908 volumes (of which *Nietzsche contra Wagner* had been set in type
+  but not issued) appear in `postCollapseWorks`, although the 1895 volumes
+  were published during his biological lifetime.
 -/
 def worksPublished1872to1889 : List Work :=
   [birthOfTragedy, untimelyMeditations, humanAllTooHuman, assortedOpinions,

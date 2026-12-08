@@ -97,13 +97,13 @@ theorem works_1872to1889_max_first_publication_gap :
     maxOf (successiveGaps (pubYears worksPublished1872to1889)) = 5 := rfl
 
 /--
-  Activity gaps of the principal books: 1, 2, 4, 1, 1, 1, 1, 1.
+  Activity gaps of the principal books: 2, 2, 4, 1, 1, 1, 1, 1.
   The four-year interval is 1878 (*Menschliches*) to 1882 (*Die fröhliche
   Wissenschaft*); it contains the two supplements *Der Wanderer und sein
   Schatten* (1880) and *Morgenröthe* (1881).
 -/
 theorem principal_activity_gaps :
-    activityGaps principalWorks = [1, 2, 4, 1, 1, 1, 1, 1] := rfl
+    activityGaps principalWorks = [2, 2, 4, 1, 1, 1, 1, 1] := rfl
 
 theorem principal_max_activity_gap :
     maxOf (activityGaps principalWorks) = 4 := rfl
