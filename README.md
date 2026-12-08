@@ -176,6 +176,30 @@ in works assigned `theses := []`.  Theorems assert ordering facts *within*
 this encoding (`god_is_dead_before_overman`, etc.), which is the strongest
 claim the formalisation makes.
 
+## 6b. Philosophy layer (Concepts + Arguments)
+
+Beyond the bibliography, the repo formalises the *philosophy* as formal
+objects over the corpus:
+
+* **Fourteen doctrines** (`Concepts.lean`): Apollonian, Dionysian,
+  Socratic optimism, slave/master morality, ressentiment, will to power,
+  eternal recurrence, amor fati, Übermensch, perspectivism, God is dead,
+  herd morality, genealogy — each assigned a phase and a first work in the
+  corpus.
+* **Value-systems as functions** (Genealogy I, toy model): the master's and
+  slave's valuations over an eight-trait ontology, with the proved identity
+  `slave = revalue ∘ master` — the slave revolt as a literal function
+  composition.
+* **Eternal recurrence** (`Arguments.lean`): a seven-moment life cycle with
+  the proved return theorem `recCycle step x = x` for every moment.
+* **Amor fati**: identity operator (proved fixed point and idempotence).
+* **The overcoming order**: a reflexive, transitive relation for which the
+  Übermensch provably overcomes all human types and the Last Man none but
+  himself.
+
+The trait model and phase assignments are interpretive (see §9); what is
+proved is that these formal objects satisfy their stated properties.
+
 ## 7. Famous passages
 
 Six quotations (`famousPassages`), each with work and section: the
