@@ -90,14 +90,15 @@ theorem principal_max_first_publication_gap :
   1880, 1881, 1882, 1883, 1886, 1887, 1888, 1889.  The largest gap remains
   the five years from the first *Unzeitgemäße Betrachtung* (1873) to
   *Menschliches* (1878); accounting for the meditations' composition span
-  (next theorem) closes it to two years of actual silence.
+  (next theorem) closes it to a two-year maximum successive gap at year
+  granularity (see `activityGaps`).
 -/
 theorem works_1872to1889_max_first_publication_gap :
     maxOf (successiveGaps (pubYears worksPublished1872to1889)) = 5 := rfl
 
 /--
   Activity gaps of the principal books: 1, 2, 4, 1, 1, 1, 1, 1.
-  The four-year silence is 1878 (*Menschliches*) to 1882 (*Die fröhliche
+  The four-year interval is 1878 (*Menschliches*) to 1882 (*Die fröhliche
   Wissenschaft*); it contains the two supplements *Der Wanderer und sein
   Schatten* (1880) and *Morgenröthe* (1881).
 -/
@@ -108,7 +109,7 @@ theorem principal_max_activity_gap :
     maxOf (activityGaps principalWorks) = 4 := rfl
 
 /-- With supplements included, no activity gap exceeds two years:
-    the 1879–1882 publications fill the silence between the principal books. -/
+    the 1879–1882 publications fill that interval. -/
 theorem works_1872to1889_max_activity_gap :
     maxOf (activityGaps worksPublished1872to1889) = 2 := rfl
 

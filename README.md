@@ -30,7 +30,7 @@ Nietzsche/
   Aphorisms.lean   six canonical quotations, each attributed to its work
 ```
 
-89 theorems.  There are no `sorry`/`admit`/`axiom` declarations anywhere;
+90 theorems.  There are no `sorry`/`admit`/`axiom` declarations anywhere;
 sampled theorems depend only on standard axioms (`propext` at most,
 usually none).
 
@@ -155,7 +155,7 @@ God-is-dead parable (GS §125), the eternal-recurrence thought experiment
 (GS §341, abridged), the monsters aphorism (BGE §146), "What does not
 kill me makes me stronger" (*Götzendämmerung*, Aphorismen und Pfeile §8),
 the why/how aphorism (§12), and "I am not a man, I am dynamite"
-(*Ecce Homo*, Warum ich so klug bin §1).  The theorem
+(*Ecce Homo*, Warum ich ein Schicksal bin §1).  The theorem
 `passages_all_attested` proves every passage's work title is in the corpus.
 
 ## 8. Structure counts

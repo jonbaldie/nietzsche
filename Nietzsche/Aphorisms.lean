@@ -15,11 +15,11 @@ namespace Nietzsche
 /-- Six canonical passages from the published output. -/
 def famousPassages : List Aphorism :=
   [{ workGermanTitle := "Die fröhliche Wissenschaft"
-     sectionRef := "§125 (Book IV)"
+     sectionRef := "§125"
      german := "Gott ist tot. Gott bleibt tot. Und wir haben ihn getötet."
      english := "God is dead. God remains dead. And we have killed him." },
    { workGermanTitle := "Die fröhliche Wissenschaft"
-     sectionRef := "§341 (Book V)"
+     sectionRef := "§341"
      german := "Wie, wenn dir eines Tages oder einer Nacht ein Dämon in deine einsamste Einsamkeit nachfolgte und dir sagte: Dieses Leben, wie du es jetzt lebst und gelebt hast, musst du noch einmal und noch unzählige Male leben […]"
      english := "What if some day or night a demon were to steal after you into your loneliest loneliness and say to you: This life as you now live it and have lived it, you will have to live once more and innumerable times more […]" },
    { workGermanTitle := "Jenseits von Gut und Böse"
@@ -35,13 +35,18 @@ def famousPassages : List Aphorism :=
      german := "Wer ein Warum zu leben hat, erträgt fast jedes Wie."
      english := "He who has a why to live can bear with almost any how." },
    { workGermanTitle := "Ecce Homo, wie man wird, was man ist"
-     sectionRef := "Warum ich so klug bin, §1"
+     sectionRef := "Warum ich ein Schicksal bin, §1"
      german := "Ich bin kein Mensch, ich bin Dynamit."
      english := "I am not a man, I am dynamite." }]
 
 /-- German originals of the passages are non-empty. -/
 def passagesGermanAllNonempty : List Bool :=
   famousPassages.map fun a => decide (a.german ≠ "")
+
+/-- Number of passages attributed to a given work title. -/
+def countByTitle (t : String) : List Aphorism → Nat
+  | [] => 0
+  | a :: rest => (if a.workGermanTitle = t then 1 else 0) + countByTitle t rest
 
 /-- Every passage is attributed to a work in the corpus. -/
 def passagesAllAttested : List Bool :=
@@ -59,10 +64,16 @@ theorem passages_all_attested :
     allTrue passagesAllAttested = true := rfl
 
 set_option maxRecDepth 8192 in
-/-- The *Götzendämmerung* passages are correctly attributed to the 1889 work. -/
-theorem twilight_passages_attested :
+/-- The *Götzendämmerung* title occurs among the passages' titles. -/
+theorem twilight_title_present :
     containsString twilightOfIdols.germanTitle
       (famousPassages.map Aphorism.workGermanTitle) = true := rfl
+
+set_option maxRecDepth 8192 in
+/-- Exactly two passages are attributed to *Götzendämmerung*
+    (Maxims and Arrows §§8 and 12). -/
+theorem twilight_passages_both_attested :
+    countByTitle twilightOfIdols.germanTitle famousPassages = 2 := rfl
 
 set_option maxRecDepth 8192 in
 /-- The first passage is the God-is-dead parable, *Die fröhliche
@@ -70,7 +81,7 @@ set_option maxRecDepth 8192 in
 theorem passages_first :
     firstAphorism famousPassages = some
       { workGermanTitle := "Die fröhliche Wissenschaft"
-        sectionRef := "§125 (Book IV)"
+        sectionRef := "§125"
         german := "Gott ist tot. Gott bleibt tot. Und wir haben ihn getötet."
         english := "God is dead. God remains dead. And we have killed him." } := rfl
 
@@ -80,7 +91,7 @@ set_option maxRecDepth 8192 in
 theorem passages_last :
     lastAphorism famousPassages = some
       { workGermanTitle := "Ecce Homo, wie man wird, was man ist"
-        sectionRef := "Warum ich so klug bin, §1"
+        sectionRef := "Warum ich ein Schicksal bin, §1"
         german := "Ich bin kein Mensch, ich bin Dynamit."
         english := "I am not a man, I am dynamite." } := rfl
 
