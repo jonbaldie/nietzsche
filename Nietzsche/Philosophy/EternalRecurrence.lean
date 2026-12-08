@@ -23,14 +23,15 @@ set_option autoImplicit false
      `L` using `iter (cycleStep L.length hL) t ⟨0, hL⟩`.  Two equal-length
      lives yield the same recurring stream iff they have the exact same
      sequence (`recurringAt_preserves_order`).
-  3. **Part C — The Demon's Test, Holistic Entanglement (*Z* IV §10), and
+  3. **Part C — The Demon's Test, Causal-Cycle Entanglement (*Z* IV §10), and
      *Amor Fati* vs. Resignation & Concealment (*EH* "Why I Am So Clever" §10)**:
-     * `HolisticWilling` formalises *Z* IV §10's entanglement premise ("All
-       things are entangled, ensnared, enamored"): affirming one moment in a
-       life commits one to affirming every moment entangled with it — hence
-       saying Yes to *one joy* in a life containing suffering entails saying
-       Yes to *all suffering* in that life (`affirming_one_joy_entails_affirming_all_suffering`),
-       without assuming whole-life affirmation up front.
+     * `RespectsLocalCause` models local one-step causal dependence along the
+       recurring cycle (including the cyclic wraparound edge as an interpretive
+       model of *Z* IV §10's "All things are entangled, ensnared, enamored"):
+       backward induction (`local_cause_propagates`) and cyclic reachability
+       (`cycle_reaches_all`) derive that saying Yes to *one joy* in a recurring
+       life entails saying Yes to *all suffering* in that life
+       (`affirming_one_joy_entails_affirming_all_suffering`).
      * `Moment.necessary` is load-bearing across four stances (`selective`,
        `concealment`, `resignation`, `amorFati`): on any life containing a
        necessary moment, `concealment` fails to bear necessity, `resignation`

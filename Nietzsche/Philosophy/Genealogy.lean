@@ -250,8 +250,8 @@ theorem priestly_redirection_requires_ressentiment (s : GenealogyState)
 
 /-- **Contrast (*GM* III §28 — "man would rather will nothingness than not
     will")**: from the enclosed bad-conscience state,
-    * `collapseWithoutMeaning` extinguishes willing irreversibly (even
-      subsequent `priestlyRedirection` cannot revive it), whereas
+    * `collapseWithoutMeaning` extinguishes willing so that subsequent
+      `priestlyRedirection` cannot revive it, whereas
     * `priestlyRedirection` applied *before* collapse preserves willing and
       averts subsequent collapse (`collapseWithoutMeaning` becomes a no-op). -/
 theorem ascetic_ideal_averts_collapse :
