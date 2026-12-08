@@ -61,16 +61,17 @@ inductive DemonReply where
   | affirmation
   deriving DecidableEq, Repr
 
-/-- The reply function is total: every life receives one of the two. -/
-def demonReply : Bool → DemonReply
-  | true => .affirmation
-  | false => .despair
+/-- The reply function takes the life itself: the null (empty) life is
+    despised; every actual life is put the demon's question. -/
+def demonReply : Life → DemonReply
+  | [] => .despair
+  | _ => .affirmation
+
+theorem demon_despairs_empty_life :
+    demonReply [] = DemonReply.despair := rfl
 
 theorem demon_affirms_some_life :
-    demonReply true = DemonReply.affirmation := rfl
-
-theorem demon_despairs_some_life :
-    demonReply false = DemonReply.despair := rfl
+    demonReply [true] = DemonReply.affirmation := rfl
 
 /-- The chain of human types in the overcoming order. -/
 inductive Man where

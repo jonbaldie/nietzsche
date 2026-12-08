@@ -9,13 +9,13 @@
   * three book-length lifetime supplements (`supplements`): the second
     and third parts of the *Menschliches* series and its free-standing
     sequel *Morgenröthe*;
-  * five other lifetime publications (`otherLifetimeWorks`): the 1867–1873
-    Rheinisches Museum philological studies and the 1882 journal poem
-    cycle *Idyllen aus Messina*;
-  * seven works composed before the collapse and first published in
+  * seven other lifetime publications (`otherLifetimeWorks`): the 1867–1873
+    Rheinisches Museum philological studies (including the 1869 inaugural
+    lecture *Homer und die klassische Philologie*) and the 1882 journal
+    poem cycle *Idyllen aus Messina*;
+  * six works composed before the collapse and first published in
     1893–1908 (`postCollapseWorks`): the Basel lectures on education, the
-    early essay *Die Philosophie im tragischen Zeitalter*, the 1869
-    lecture *Homer und die klassische Philologie*, the 1873 essay
+    early essay *Die Philosophie im tragischen Zeitalter*, the 1873 essay
     *Über Wahrheit und Lüge*, and the three 1888 books.  Of these, only
     *Ecce Homo* (1908) is strictly posthumous (after his death).
 

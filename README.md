@@ -167,7 +167,7 @@ first-prominent-appearance theorems:
 | Master–slave morality | *Jenseits von Gut und Böse* | 1886 |
 | Ressentiment | *Jenseits von Gut und Böse* | 1886 |
 | Perspectivism | *Jenseits von Gut und Böse* | 1886 |
-| Herd morality | *Die fröhliche Wissenschaft* (Book IV, §116) | 1882 |
+| Herd morality | *Die fröhliche Wissenschaft* (Book III, §116) | 1882 |
 | Nihilism (systematic) | *Zur Genealogie der Moral* | 1887 |
 
 This mapping is **interpretive and non-exhaustive**: it records first
