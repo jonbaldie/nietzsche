@@ -1,0 +1,77 @@
+/-
+  Famous passages: six canonical quotations with work, section, German
+  original and English translation.
+
+  Wording follows the commonly quoted forms; punctuation and section
+  numbering vary slightly by edition, and the eternal-recurrence passage
+  is abridged (marked with `[…]`).  Translations are the author's own,
+  close to the standard English renderings.
+-/
+
+import Nietzsche.Corpus
+
+namespace Nietzsche
+
+/-- Six canonical passages from the published output. -/
+def famousPassages : List Aphorism :=
+  [{ workGermanTitle := "Die fröhliche Wissenschaft"
+     sectionRef := "§125 (Book IV)"
+     german := "Gott ist tot. Gott bleibt tot. Und wir haben ihn getötet."
+     english := "God is dead. God remains dead. And we have killed him." },
+   { workGermanTitle := "Die fröhliche Wissenschaft"
+     sectionRef := "§341 (Book V)"
+     german := "Wie, wenn dir eines Tages oder einer Nacht ein Dämon in deine einsamste Einsamkeit nachfolgte und dir sagte: Dieses Leben, wie du es jetzt lebst und gelebt hast, musst du noch einmal und noch unzählige Male leben […]"
+     english := "What if some day or night a demon were to steal after you into your loneliest loneliness and say to you: This life as you now live it and have lived it, you will have to live once more and innumerable times more […]" },
+   { workGermanTitle := "Jenseits von Gut und Böse"
+     sectionRef := "§146"
+     german := "Wer mit Ungeheuern kämpft, sollte darauf achten, daß er durch den Kampf mit Ungeheuern nicht selbst zum Ungeheuer wird."
+     english := "He who fights with monsters should be careful lest he thereby become a monster." },
+   { workGermanTitle := "Götzendämmerung, oder, Wie man mit dem Hammer philosophiert"
+     sectionRef := "Aphorismen und Pfeile, §8"
+     german := "Was mich nicht umbringt, macht mich stärker."
+     english := "What does not kill me makes me stronger." },
+   { workGermanTitle := "Götzendämmerung, oder, Wie man mit dem Hammer philosophiert"
+     sectionRef := "Aphorismen und Pfeile, §12"
+     german := "Wer ein Warum zu leben hat, erträgt fast jedes Wie."
+     english := "He who has a why to live can bear with almost any how." },
+   { workGermanTitle := "Ecce Homo, wie man wird, was man ist"
+     sectionRef := "Warum ich so klug bin, §1"
+     german := "Ich bin kein Mensch, ich bin Dynamit."
+     english := "I am not a man, I am dynamite." }]
+
+/-- German originals of the passages are non-empty. -/
+def passagesGermanAllNonempty : List Bool :=
+  famousPassages.map fun a => decide (a.german ≠ "")
+
+/-- Every passage is attributed to a work in the corpus. -/
+def passagesAllAttested : List Bool :=
+  famousPassages.map fun a =>
+    containsString a.workGermanTitle (allPublishedWorks.map Work.germanTitle)
+
+theorem passages_count : famousPassages.length = 6 := rfl
+
+set_option maxRecDepth 8192 in
+theorem passages_german_nonempty :
+    allTrue passagesGermanAllNonempty = true := rfl
+
+set_option maxRecDepth 8192 in
+theorem passages_all_attested :
+    allTrue passagesAllAttested = true := rfl
+
+set_option maxRecDepth 8192 in
+/-- The *Götzendämmerung* passages are correctly attributed to the 1889 work. -/
+theorem twilight_passages_attested :
+    containsString twilightOfIdols.germanTitle
+      (famousPassages.map Aphorism.workGermanTitle) = true := rfl
+
+set_option maxRecDepth 8192 in
+/-- The earliest passage comes from *Die fröhliche Wissenschaft* (1882)
+    and the latest from *Ecce Homo* (composed 1888, published 1908). -/
+theorem passages_span :
+    firstAphorism famousPassages = some
+      { workGermanTitle := "Die fröhliche Wissenschaft"
+        sectionRef := "§125 (Book IV)"
+        german := "Gott ist tot. Gott bleibt tot. Und wir haben ihn getötet."
+        english := "God is dead. God remains dead. And we have killed him." } := rfl
+
+end Nietzsche

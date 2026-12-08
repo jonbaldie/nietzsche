@@ -1,0 +1,193 @@
+# Nietzsche — a Lean 4 formalisation of the published output
+
+A single Lean 4 repository formalising Friedrich Nietzsche's published
+output: his book-length works, their chronology, his life dates, the
+conventional three-period classification, the internal structure of the
+major texts, the first prominent public appearance of thirteen
+philosophical theses, and six canonical quotations.
+
+No external dependencies.  The whole project is kernel-checked finite
+data plus `rfl`/`decide` proofs over it.
+
+```bash
+lake build          # builds everything (pinned toolchain in lean-toolchain)
+```
+
+## 1. Layout
+
+```
+lean-toolchain              Lean 4.36.0 (pinned)
+lakefile.toml               library target `Nietzsche`, no dependencies
+Nietzsche.lean              root module, imports all
+Nietzsche/
+  Basic.lean       core types (Work, Phase, Thesis, Date, Aphorism) + list utils
+  Corpus.lean      data: 15 works, part lists for the major texts
+  Lifecycle.lean   life dates and arithmetic theorems
+  Chronology.lean  ordering, distinctness, spans and gaps
+  Phases.lean      three-period classification and partition theorems
+  Theses.lean      first-appearance theorems for thirteen theses
+  Structure.lean   part/section/aphorism counts for the major books
+  Aphorisms.lean   six canonical quotations, each attributed to its work
+```
+
+87 theorems.  There are no `sorry`/`admit`/`axiom` declarations anywhere;
+sampled theorems depend only on standard axioms (`propext` at most,
+usually none).
+
+## 2. Scope
+
+| Group | Count | First publication |
+| --- | ---: | --------------- |
+| Principal books (`principalWorks`) | 9 | 1872–1889 |
+| Lifetime supplements (`supplements`) | 3 | 1875–1881 |
+| Composed before the collapse, published after it (`postCollapseWorks`) | 3 | 1895–1908 |
+| Total (`allPublishedWorks`) | 15 | 1872–1908 |
+
+**Principal books** are the nine titles that make up the standard
+Nietzsche canon.  **Lifetime supplements** are book-length works published
+while he was competent but usually shelved with their parent volume:
+the Sils-Maria poems and the two works issued as continuations of
+*Menschliches, Allzumenschliches*.  **Post-collapse works** were composed
+in 1888 and first published in 1895–1908.
+
+Out of scope (and therefore absent from the data): the 1872 Basel
+lectures on education, the essay *Über die Wahrheit und Lüge im
+außermoralischen Sinne* (unpublished in his lifetime), the Nachlass,
+letters, journal and newspaper publications, and all translations.
+German originals are primary; English titles are given for reference.
+
+## 3. Life dates
+
+All dates below are encoded in `Nietzsche.Lifecycle`; the ages are
+*theorems*, computed by `ageAt` (completed years).
+
+| Event | Date | Theorem |
+| --- | ---- | ------- |
+| Born, Röcken | 15 October 1844 | — |
+| Basel professorship taken up (February 1869) | `ageAt born baselAppointment = 24` | `age_at_basel` |
+| Resigned the Basel chair | 1879 (10 calendar years) | `professor_tenure_years` |
+| Collapse, Turin | January 1889 (traditionally 3 January) | `age_at_collapse` (44) |
+| Died, Weimar | 25 August 1900 | `age_at_death` (55) |
+
+The horse anecdote attached to the collapse is legend and is not
+formalised.  February/January days are inexact by days only; any day in
+those months yields the same completed ages.
+
+## 4. Bibliography
+
+First-publication years are German originals.  `1872–1889` titles were
+published while he was competent, with one edge case noted below.
+
+| # | German title | English title | 1st publ. | Composed | Phase |
+| --- | --- | --- | ---: | ---: | --- |
+| 1 | *Die Geburt der Tragödie aus dem Geiste der Musik* | The Birth of Tragedy | 1872 | 1872 | Early |
+| 2 | *Unzeitgemäße Betrachtungen* | Untimely Meditations | 1873 | 1876 | Early |
+| 3 | *Idyllen aus Sils-Maria* | Idylls from Sils Maria | 1875 | 1875 | Early |
+| 4 | *Menschliches, Allzumenschliches* | Human, All Too Human | 1878 | 1878 | Middle |
+| 5 | *Der Wanderer und sein Schatten* | The Wanderer and His Shadow | 1880 | 1880 | Middle |
+| 6 | *Morgenröthe* | Daybreak | 1881 | 1881 | Middle |
+| 7 | *Die fröhliche Wissenschaft* | The Gay Science | 1882 | 1882 | Middle |
+| 8 | *Also sprach Zarathustra* | Thus Spoke Zarathustra | 1883 | 1885 | Mature |
+| 9 | *Jenseits von Gut und Böse* | Beyond Good and Evil | 1886 | 1886 | Mature |
+| 10 | *Zur Genealogie der Moral* | On the Genealogy of Morals | 1887 | 1887 | Mature |
+| 11 | *Der Fall Wagner* | The Case of Wagner | 1888 | 1888 | Mature |
+| 12 | *Götzendämmerung, oder, Wie man mit dem Hammer philosophiert* | Twilight of the Idols | 1889 | 1888 | Mature |
+| 13 | *Der Antichrist* | The Antichrist | 1895 | 1888 | Mature |
+| 14 | *Nietzsche contra Wagner* | Nietzsche contra Wagner | 1895 | 1888 | Mature |
+| 15 | *Ecce Homo, wie man wird, was man ist* | Ecce Homo | 1908 | 1888 | Mature |
+
+Two edge cases are formalised explicitly rather than smoothed over:
+
+* ***Götzendämmerung* (published February 1889)** appeared weeks after
+  the January collapse; it was completed and with the publisher, which is
+  why it is counted among the books of his lifetime.  In the data its
+  status is `afterCollapse` and `firstPublished = collapse.year`.
+* ***Der Antichrist* and *Nietzsche contra Wagner* (1895)** appeared
+  while he was alive but incapacitated (he died in 1900); only
+  ***Ecce Homo* (1908)** is strictly posthumous.  All three were
+  composed by 1888 (`post_collapse_works_composed_before_collapse`).
+
+## 5. Phases
+
+With cut-points around 1876 and 1882: Early 1872–1876, Middle 1878–1882,
+Mature 1883–1889.  Counts: principal books 2/2/5, full 1872–1889 corpus
+3/4/5.  The classification is proved total (every work has exactly one
+phase) and period-ordered (`early_before_middle`, `middle_before_mature`).
+Other periodisations exist (e.g. treating *Die fröhliche Wissenschaft*
+as the first mature work); the boundary conventions are documented in the
+module header and are not facts.
+
+## 6. Theses
+
+Thirteen theses are formalised as an inductive alphabet.  Key
+first-prominent-appearance theorems:
+
+| Thesis | First prominent in | Year |
+| ------ | ------------------ | ---: |
+| Apollonian/Dionysian | *Die Geburt der Tragödie* | 1872 |
+| Free spirit | *Menschliches, Allzumenschliches* | 1878 |
+| God is dead | *Die fröhliche Wissenschaft* | 1882 |
+| Eternal recurrence | *Die fröhliche Wissenschaft* | 1882 |
+| Amor fati | *Die fröhliche Wissenschaft* | 1882 |
+| Übermensch | *Also sprach Zarathustra* | 1883 |
+| Will to power | *Also sprach Zarathustra* | 1883 |
+| Christian-morality critique | *Also sprach Zarathustra* | 1883 |
+| Master–slave morality | *Jenseits von Gut und Böse* | 1886 |
+| Ressentiment | *Jenseits von Gut und Böse* | 1886 |
+| Perspectivism | *Jenseits von Gut und Böse* | 1886 |
+| Herd morality | *Jenseits von Gut und Böse* | 1886 |
+| Nihilism (systematic) | *Zur Genealogie der Moral* | 1887 |
+
+This mapping is **interpretive and non-exhaustive**: it records first
+*prominent* appearances, so e.g. master morality is previewed aphoristically
+before BGE §260-style formulations, and precursors of any thesis may exist
+in works assigned `theses := []`.  Theorems assert ordering facts *within*
+this encoding (`god_is_dead_before_overman`, etc.), which is the strongest
+claim the formalisation makes.
+
+## 7. Famous passages
+
+Six quotations (`famousPassages`), each with work and section: the
+God-is-dead parable (GS §125), the eternal-recurrence thought experiment
+(GS §341, abridged), the monsters aphorism (BGE §146), "What does not
+kill me makes me stronger" (*Götzendämmerung*, Aphorismen und Pfeile §8),
+the why/how aphorism (§12), and "I am not a man, I am dynamite"
+(*Ecce Homo*, Warum ich so klug bin §1).  The theorem
+`passages_all_attested` proves every passage's work title is in the corpus.
+
+## 8. Structure counts
+
+Standard numbers for commonly cited editions (see `Nietzsche.Structure`):
+
+* *Die Geburt der Tragödie*: 25 sections.
+* *Unzeitgemäße Betrachtungen*: 4 meditations (1873, 1874, 1874, 1876).
+* *Menschliches, Allzumenschliches*: 638 aphorisms.
+* *Die fröhliche Wissenschaft* (1887 ed.): 5 books, 383 aphorisms.
+* *Also sprach Zarathustra*: 4 parts (1883, 1883, 1884, 1885).
+* *Jenseits von Gut und Böse*: 9 parts, 296 aphorisms.
+* *Zur Genealogie der Moral*: 3 treatises (1887).
+* Aphoristic total (Human + Gay Science + Beyond): 1317.
+
+Numbering varies slightly by edition; the theorems pin the encoded
+numbers and their arithmetic, not the underlying scholarship.
+
+## 9. What is proved — and what is not
+
+* **Proved:** the encoded corpus is internally consistent — chronologically
+  ordered, titles distinct, gaps as computed (principal books: first
+  max gap 5, activity max gap 4; with supplements: 3 and 3), phases
+  partition the corpus, every thesis is attested, life-date arithmetic
+  is correct.
+* **Not proved:** any historical claim itself.  Bibliographic facts are
+  *data* (`Nietzsche.Corpus`); the theorems certify that the formalisation
+  hangs together.  Thesis attributions are interpretive (§6).
+
+## 10. Building and checking
+
+```bash
+lake build                                   # full build
+rm -rf .lake && lake build                   # clean build
+grep -rn -E '\bsorry\b|\badmit\b|\baxiom\b' Nietzsche.lean Nietzsche/   # must print nothing
+```
+
+The project has no dependencies beyond Lean core, so builds work offline.
