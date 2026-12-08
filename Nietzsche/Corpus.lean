@@ -2,9 +2,12 @@
   The published output: bibliographic data.
 
   Scope (README §2 gives the full discussion).  The corpus is every work
-  Nietzsche published in his lifetime, plus every complete work composed
-  before the January 1889 collapse whose first publication fell in the
-  first posthumous wave (1893–1908):
+  Nietzsche published in his lifetime (including the 1871 private
+  printing *Sokrates und die griechische Tragödie*), plus every substantial
+  work composed before the January 1889 collapse whose first publication
+  fell in the first posthumous wave (1893–1908) — including
+  *Die Philosophie im tragischen Zeitalter*, which is unfinished
+  (KSA: *unvollendete Schrift*) but was published posthumously:
   * nine principal books first published 1872–1889 (`principalWorks`);
   * three book-length lifetime supplements (`supplements`): the second
     and third parts of the *Menschliches* series and its free-standing
@@ -150,6 +153,15 @@ def gayScience : Work where
   phase := .middle
   theses := [.godIsDead, .eternalRecurrence, .amorFati, .herdMorality]
 
+def sokrates : Work where
+  germanTitle := "Sokrates und die griechische Tragödie"
+  englishTitle := "Socrates and the Greek Tragedy"
+  firstPublished := 1871
+  composedEnd := 1871
+  status := .lifetime
+  phase := .early
+  theses := [] -- Basel lecture, privately printed 1871 (Privatdruck)
+
 def idyllsFromMessina : Work where
   germanTitle := "Idyllen aus Messina"
   englishTitle := "Idylls from Messina"
@@ -293,7 +305,7 @@ def worksPublished1872to1889 : List Work :=
     philological studies and the 1882 Messina idylls. -/
 def otherLifetimeWorks : List Work :=
   [theognis, laertius, betraege, homerPhilology, analecta,
-    florentineTreatise, idyllsFromMessina]
+    florentineTreatise, sokrates, idyllsFromMessina]
 
 /--
   Works composed before the collapse but first published after it (1893–1908).
@@ -305,10 +317,10 @@ def postCollapseWorks : List Work :=
   [futureOfEducation, tragicAge, antichrist, nietzscheContraWagner,
     truthAndLies, ecceHomo]
 
-/-- The full formalised corpus: twenty-five works, chronological. -/
+/-- The full formalised corpus: twenty-six works, chronological. -/
 def allPublishedWorks : List Work :=
   [theognis, laertius, betraege, homerPhilology, analecta,
-    florentineTreatise] ++ worksPublished1872to1889 ++ postCollapseWorks
+    florentineTreatise, sokrates] ++ worksPublished1872to1889 ++ postCollapseWorks
 
 /-- First-publication years of a list of works. -/
 def pubYears (ws : List Work) : List Nat :=

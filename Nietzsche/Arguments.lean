@@ -55,23 +55,29 @@ theorem amorFati_idempotent (l : Life) :
     amorFati (amorFati l) = amorFati l := rfl
 
 /-- The two possible answers to the demon's question (§341): despair or
-    affirmation. -/
+    affirmation — both genuinely possible for the same lived life. -/
 inductive DemonReply where
   | despair
   | affirmation
   deriving DecidableEq, Repr
 
-/-- The reply function takes the life itself: the null (empty) life is
-    despised; every actual life is put the demon's question. -/
-def demonReply : Life → DemonReply
-  | [] => .despair
-  | _ => .affirmation
+/-- The respondent's attitude towards the life offered. -/
+inductive Attitude where
+  | despairing
+  | affirming
+  deriving DecidableEq, Repr
 
-theorem demon_despairs_empty_life :
-    demonReply [] = DemonReply.despair := rfl
+/-- The reply function: the same life is answered by despair or by
+    affirmation according to the respondent's attitude. -/
+def demonReply (_life : Life) : Attitude → DemonReply
+  | .despairing => .despair
+  | .affirming => .affirmation
 
-theorem demon_affirms_some_life :
-    demonReply [true] = DemonReply.affirmation := rfl
+theorem demon_despairs_for_desparing_attitude :
+    demonReply [true] .despairing = DemonReply.despair := rfl
+
+theorem demon_affirms_for_affirming_attitude :
+    demonReply [true] .affirming = DemonReply.affirmation := rfl
 
 /-- The chain of human types in the overcoming order. -/
 inductive Man where

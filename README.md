@@ -21,7 +21,7 @@ lakefile.toml               library target `Nietzsche`, no dependencies
 Nietzsche.lean              root module, imports all
 Nietzsche/
   Basic.lean       core types (Work, Phase, Thesis, Date, Aphorism) + list utils
-  Corpus.lean      data: 25 works, part lists for the major texts
+  Corpus.lean      data: 26 works, part lists for the major texts
   Lifecycle.lean   life dates and arithmetic theorems
   Chronology.lean  ordering, distinctness, spans and gaps
   Phases.lean      three-period classification and partition theorems
@@ -42,9 +42,9 @@ all theorems depend only on standard axioms (`propext`, `Quot.sound`).
 | --- | ---: | --------------- |
 | Principal books (`principalWorks`) | 9 | 1872–1889 |
 | Lifetime supplements (`supplements`) | 3 | 1879–1881 |
-| Other lifetime publications (`otherLifetimeWorks`) | 7 | 1867–1882 |
+| Other lifetime publications (`otherLifetimeWorks`) | 8 | 1867–1882 |
 | Composed before the collapse, published 1893–1908 (`postCollapseWorks`) | 6 | 1893–1908 |
-| Total (`allPublishedWorks`) | 25 | 1867–1908 |
+| Total (`allPublishedWorks`) | 26 | 1867–1908 |
 
 **Principal books** are the nine titles that make up the standard
 Nietzsche canon.  **Lifetime supplements** are book-length works published
@@ -57,7 +57,7 @@ Florentine-treatise study of the contest of Homer and Hesiod, in two
 instalments, 1870 and 1873) and the 1882 journal poem cycle *Idyllen aus
 Messina*.  (Public lectures whose first printings appeared only long
 after 1908 are unreleased prelectures under the scope rule: e.g. *Das
-griechische Musikdrama*, delivered 1870, first printed 1926.)  **Post-collapse works** are complete works composed before
+griechische Musikdrama*, delivered 1870, first printed 1926.)  **Post-collapse works** are substantial works composed before
 the January 1889 collapse and first published in 1893–1908: the Basel
 lectures on education (delivered 1872, first serialized 1893), *Die
 Philosophie im tragischen Zeitalter* (1873; 1893), *Über Wahrheit und
@@ -65,7 +65,7 @@ Lüge* (1873; 1896), and the three 1888 books.  Only *Ecce Homo* (1908) is
 strictly posthumous.
 
 In scope, therefore, are every work Nietzsche published in his lifetime
-and every complete work he composed before the collapse and published
+and every substantial work he composed before the collapse and published
 in the first posthumous wave (1893–1908).  Out of scope: correspondence,
 the Nachlass notebooks, and unreleased prelectures — material Nietzsche
 never prepared for publication as a work — and all translations.  German
@@ -101,25 +101,26 @@ published while he was competent, with one edge case noted below.
 | 4 | *Homer und die klassische Philologie* | Homer and Classical Philology | 1869 | 1869 | Early |
 | 5 | *Analecta Laertiana* | Laertian Miscellany | 1870 | 1870 | Early |
 | 6 | *Der florentinische Tractat über Homer und Hesiod* | The Florentine Treatise on Homer and Hesiod | 1870 | 1873 | Early |
-| 7 | *Die Geburt der Tragödie aus dem Geiste der Musik* | The Birth of Tragedy | 1872 | 1871 | Early |
-| 8 | *Unzeitgemäße Betrachtungen* | Untimely Meditations | 1873 | 1876 | Early |
-| 9 | *Menschliches, Allzumenschliches* | Human, All Too Human | 1878 | 1878 | Middle |
-| 10 | *Vermischte Meinungen und Sprüche* | Assorted Opinions and Maxims | 1879 | 1879 | Middle |
-| 11 | *Der Wanderer und sein Schatten* | The Wanderer and His Shadow | 1880 | 1879 | Middle |
-| 12 | *Morgenröthe* | Daybreak | 1881 | 1881 | Middle |
-| 13 | *Die fröhliche Wissenschaft* | The Gay Science | 1882 | 1882 | Middle |
-| 14 | *Idyllen aus Messina* | Idylls from Messina | 1882 | 1882 | Middle |
-| 15 | *Also sprach Zarathustra* | Thus Spoke Zarathustra | 1883 | 1885 | Mature |
-| 16 | *Jenseits von Gut und Böse* | Beyond Good and Evil | 1886 | 1886 | Mature |
-| 17 | *Zur Genealogie der Moral* | On the Genealogy of Morals | 1887 | 1887 | Mature |
-| 18 | *Der Fall Wagner* | The Case of Wagner | 1888 | 1888 | Mature |
-| 19 | *Götzendämmerung, oder, Wie man mit dem Hammer philosophiert* | Twilight of the Idols | 1889 | 1888 | Mature |
-| 20 | *Gedanken über die Zukunft unserer Bildungsanstalten* | Thoughts on the Future of Our Educational Institutions | 1893 | 1872 | Early |
-| 21 | *Die Philosophie im tragischen Zeitalter der Griechen* | Philosophy in the Tragic Age of the Greeks | 1893 | 1873 | Early |
-| 22 | *Der Antichrist* | The Antichrist | 1895 | 1888 | Mature |
-| 23 | *Nietzsche contra Wagner* | Nietzsche contra Wagner | 1895 | 1888 | Mature |
-| 24 | *Über Wahrheit und Lüge im außermoralischen Sinne* | On Truth and Lies in the Nonmoral Sense | 1896 | 1873 | Early |
-| 25 | *Ecce Homo, wie man wird, was man ist* | Ecce Homo | 1908 | 1888 | Mature |
+| 7 | *Sokrates und die griechische Tragödie* | Socrates and the Greek Tragedy | 1871 | 1871 | Early |
+| 8 | *Die Geburt der Tragödie aus dem Geiste der Musik* | The Birth of Tragedy | 1872 | 1871 | Early |
+| 9 | *Unzeitgemäße Betrachtungen* | Untimely Meditations | 1873 | 1876 | Early |
+| 10 | *Menschliches, Allzumenschliches* | Human, All Too Human | 1878 | 1878 | Middle |
+| 11 | *Vermischte Meinungen und Sprüche* | Assorted Opinions and Maxims | 1879 | 1879 | Middle |
+| 12 | *Der Wanderer und sein Schatten* | The Wanderer and His Shadow | 1880 | 1879 | Middle |
+| 13 | *Morgenröthe* | Daybreak | 1881 | 1881 | Middle |
+| 14 | *Die fröhliche Wissenschaft* | The Gay Science | 1882 | 1882 | Middle |
+| 15 | *Idyllen aus Messina* | Idylls from Messina | 1882 | 1882 | Middle |
+| 16 | *Also sprach Zarathustra* | Thus Spoke Zarathustra | 1883 | 1885 | Mature |
+| 17 | *Jenseits von Gut und Böse* | Beyond Good and Evil | 1886 | 1886 | Mature |
+| 18 | *Zur Genealogie der Moral* | On the Genealogy of Morals | 1887 | 1887 | Mature |
+| 19 | *Der Fall Wagner* | The Case of Wagner | 1888 | 1888 | Mature |
+| 20 | *Götzendämmerung, oder, Wie man mit dem Hammer philosophiert* | Twilight of the Idols | 1889 | 1888 | Mature |
+| 21 | *Gedanken über die Zukunft unserer Bildungsanstalten* | Thoughts on the Future of Our Educational Institutions | 1893 | 1872 | Early |
+| 22 | *Die Philosophie im tragischen Zeitalter der Griechen* | Philosophy in the Tragic Age of the Greeks | 1893 | 1873 | Early |
+| 23 | *Der Antichrist* | The Antichrist | 1895 | 1888 | Mature |
+| 24 | *Nietzsche contra Wagner* | Nietzsche contra Wagner | 1895 | 1888 | Mature |
+| 25 | *Über Wahrheit und Lüge im außermoralischen Sinne* | On Truth and Lies in the Nonmoral Sense | 1896 | 1873 | Early |
+| 26 | *Ecce Homo, wie man wird, was man ist* | Ecce Homo | 1908 | 1888 | Mature |
 
 Imprint-vs-composition notes: *Die Geburt der Tragödie* was composed in
 1871 (print manuscript completed late 1871) with an 1872 imprint, and
