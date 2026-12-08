@@ -10,5 +10,7 @@ import Nietzsche.Lifecycle
 import Nietzsche.Chronology
 import Nietzsche.Phases
 import Nietzsche.Theses
+import Nietzsche.Concepts
+import Nietzsche.Arguments
 import Nietzsche.Structure
 import Nietzsche.Aphorisms

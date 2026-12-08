@@ -28,9 +28,12 @@ Nietzsche/
   Theses.lean      first-appearance theorems for thirteen theses
   Structure.lean   part/section/aphorism counts for the major books
   Aphorisms.lean   six canonical quotations, each attributed to its work
+  Concepts.lean     the fourteen doctrines, value-system models (GM I)
+  Arguments.lean    argument schemas: eternal recurrence, amor fati,
+                    the overcoming order (Zarathustra)
 ```
 
-92 theorems.  There are no `sorry`/`admit`/`axiom` declarations anywhere;
+111 theorems.  There are no `sorry`/`admit`/`axiom` declarations anywhere;
 sampled theorems depend only on standard axioms (`propext` at most,
 usually none).
 
@@ -205,7 +208,9 @@ numbers and their arithmetic, not the underlying scholarship.
   ordered, titles distinct, gaps as computed (principal books: first
   max gap 5, activity max gap 4; with supplements: 5 and 2), phases
   partition the corpus, every thesis is attested, life-date arithmetic
-  is correct.
+  is correct, the slave valuation is exactly the revaluation of the
+  master's (every trait case), and the seven-step recurrence returns to
+  its start for every moment.
 * **Not proved:** any historical claim itself.  Bibliographic facts are
   *data* (`Nietzsche.Corpus`); the theorems certify that the formalisation
   hangs together.  Thesis attributions are interpretive (§6).
