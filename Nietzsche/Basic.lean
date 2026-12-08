@@ -142,6 +142,11 @@ def allLT (n : Nat) : List Nat → Bool
   | [] => true
   | x :: xs => decide (x < n) && allLT n xs
 
+/-- Maximum of a list, 0 if empty. -/
+def maxOf : List Nat → Nat
+  | [] => 0
+  | x :: xs => Nat.max x (maxOf xs)
+
 /-- First element, if any. -/
 def firstOf : List Work → Option Work
   | [] => none
@@ -151,6 +156,12 @@ def firstOf : List Work → Option Work
 def firstAphorism : List Aphorism → Option Aphorism
   | [] => none
   | a :: _ => some a
+
+/-- Last element of an aphorism list, if any. -/
+def lastAphorism : List Aphorism → Option Aphorism
+  | [] => none
+  | [a] => some a
+  | _ :: a :: rest => lastAphorism (a :: rest)
 
 /-- Last element, if any. -/
 def lastOf : List Work → Option Work

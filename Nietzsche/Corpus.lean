@@ -3,16 +3,17 @@
 
   Scope (README §2 gives the full discussion):
   * nine principal books first published 1872–1889 (`principalWorks`);
-  * three book-length lifetime supplements (`supplements`): the Sils-Maria
-    poems and the two works issued as continuations of
-    *Menschliches, Allzumenschliches*;
+  * three book-length lifetime supplements (`supplements`): the second
+    and third parts of the *Menschliches* series and its free-standing
+    sequel *Morgenröthe*; the 1882 *Idyllen aus Messina* are journal
+    publications and out of scope.
   * three works written before the January 1889 collapse but first
     published after it (`postCollapseWorks`); of these, only *Ecce Homo*
     is strictly posthumous (after his death).
 
   Lectures, the unpublished essay on truth and lies, the Nachlass,
-  correspondence and journal publications are out of scope and recorded
-  nowhere in this data.
+  correspondence, journal publications (e.g. *Idyllen aus Messina*, 1882)
+  and all translations are out of scope and recorded nowhere in this data.
 
   Years are first-publication years in the original German.  Thesis
   attributions are interpretive and non-exhaustive (see `Nietzsche.Theses`).
@@ -40,14 +41,14 @@ def untimelyMeditations : Work where
   phase := .early
   theses := [] -- cultural polemic; none of the thirteen theses in isolation
 
-def idyllsFromSilsMaria : Work where
-  germanTitle := "Idyllen aus Sils-Maria"
-  englishTitle := "Idylls from Sils Maria"
-  firstPublished := 1875
-  composedEnd := 1875
+def assortedOpinions : Work where
+  germanTitle := "Vermischte Meinungen und Sprüche"
+  englishTitle := "Assorted Opinions and Maxims"
+  firstPublished := 1879
+  composedEnd := 1879
   status := .lifetime
-  phase := .early
-  theses := [] -- poetry
+  phase := .middle
+  theses := [.freeSpirit]
 
 def humanAllTooHuman : Work where
   germanTitle := "Menschliches, Allzumenschliches"
@@ -166,9 +167,11 @@ def principalWorks : List Work :=
     thusSpokeZarathustra, beyondGoodAndEvil, genealogyOfMorals, caseOfWagner,
     twilightOfIdols]
 
-/-- Book-length lifetime supplements, in first-publication order. -/
+/-- Book-length lifetime supplements, in first-publication order: the second
+    and third parts of the *Menschliches* series (1879, 1880) and its
+    free-standing sequel (1881). -/
 def supplements : List Work :=
-  [idyllsFromSilsMaria, wandererAndShadow, daybreak]
+  [assortedOpinions, wandererAndShadow, daybreak]
 
 /--
   All twelve works first published 1872–1889, in first-publication order.
@@ -178,8 +181,8 @@ def supplements : List Work :=
   although the 1895 volumes were published during his biological lifetime.
 -/
 def worksPublished1872to1889 : List Work :=
-  [birthOfTragedy, untimelyMeditations, idyllsFromSilsMaria,
-    humanAllTooHuman, wandererAndShadow, daybreak, gayScience,
+  [birthOfTragedy, untimelyMeditations, humanAllTooHuman, assortedOpinions,
+    wandererAndShadow, daybreak, gayScience,
     thusSpokeZarathustra, beyondGoodAndEvil, genealogyOfMorals, caseOfWagner,
     twilightOfIdols]
 
@@ -220,7 +223,7 @@ def zarathustraParts : List SubWork :=
 /-- The three treatises of *Zur Genealogie der Moral*. -/
 def genealogyTreatises : List SubWork :=
   [{ title := "Gut und Böse, Gut und Schlecht", year := 1887 },
-   { title := "Von der Genealogie der Moral", year := 1887 },
+   { title := "Schuld, schlechtes Gewissen und Verwandtes", year := 1887 },
    { title := "Was bedeuten asketische Ideale?", year := 1887 }]
 
 end Nietzsche

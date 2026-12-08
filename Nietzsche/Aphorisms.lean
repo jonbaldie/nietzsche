@@ -65,13 +65,23 @@ theorem twilight_passages_attested :
       (famousPassages.map Aphorism.workGermanTitle) = true := rfl
 
 set_option maxRecDepth 8192 in
-/-- The earliest passage comes from *Die fröhliche Wissenschaft* (1882)
-    and the latest from *Ecce Homo* (composed 1888, published 1908). -/
-theorem passages_span :
+/-- The first passage is the God-is-dead parable, *Die fröhliche
+    Wissenschaft* (1882). -/
+theorem passages_first :
     firstAphorism famousPassages = some
       { workGermanTitle := "Die fröhliche Wissenschaft"
         sectionRef := "§125 (Book IV)"
         german := "Gott ist tot. Gott bleibt tot. Und wir haben ihn getötet."
         english := "God is dead. God remains dead. And we have killed him." } := rfl
+
+set_option maxRecDepth 8192 in
+/-- The last passage is the dynamite self-portrait, *Ecce Homo*
+    (composed 1888, published 1908). -/
+theorem passages_last :
+    lastAphorism famousPassages = some
+      { workGermanTitle := "Ecce Homo, wie man wird, was man ist"
+        sectionRef := "Warum ich so klug bin, §1"
+        german := "Ich bin kein Mensch, ich bin Dynamit."
+        english := "I am not a man, I am dynamite." } := rfl
 
 end Nietzsche

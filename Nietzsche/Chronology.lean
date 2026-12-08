@@ -30,11 +30,6 @@ def successiveGaps : List Nat → List Nat
   | [_] => []
   | a :: b :: rest => (b - a) :: successiveGaps (b :: rest)
 
-/-- Maximum of a list, 0 if empty. -/
-def maxOf : List Nat → Nat
-  | [] => 0
-  | x :: xs => Nat.max x (maxOf xs)
-
 /-- Gaps between a work's first publication and the previous work's
     composition end.  Truncated subtraction: a work appearing inside the
     previous work's composition span contributes gap 0. -/
@@ -91,11 +86,14 @@ theorem principal_max_first_publication_gap :
     maxOf (successiveGaps (pubYears principalWorks)) = 5 := rfl
 
 /--
-  Including the supplements, first publications run 1872, 1873, 1875, 1878,
-  1880, 1881, 1882, 1883, 1886, 1887, 1888, 1889, so no gap exceeds three years.
+  Including the supplements, first publications run 1872, 1873, 1878, 1879,
+  1880, 1881, 1882, 1883, 1886, 1887, 1888, 1889.  The largest gap remains
+  the five years from the first *Unzeitgemäße Betrachtung* (1873) to
+  *Menschliches* (1878); accounting for the meditations' composition span
+  (next theorem) closes it to two years of actual silence.
 -/
 theorem works_1872to1889_max_first_publication_gap :
-    maxOf (successiveGaps (pubYears worksPublished1872to1889)) = 3 := rfl
+    maxOf (successiveGaps (pubYears worksPublished1872to1889)) = 5 := rfl
 
 /--
   Activity gaps of the principal books: 1, 2, 4, 1, 1, 1, 1, 1.
@@ -109,9 +107,10 @@ theorem principal_activity_gaps :
 theorem principal_max_activity_gap :
     maxOf (activityGaps principalWorks) = 4 := rfl
 
-/-- With supplements included, no activity gap exceeds three years. -/
+/-- With supplements included, no activity gap exceeds two years:
+    the 1879–1882 publications fill the silence between the principal books. -/
 theorem works_1872to1889_max_activity_gap :
-    maxOf (activityGaps worksPublished1872to1889) = 3 := rfl
+    maxOf (activityGaps worksPublished1872to1889) = 2 := rfl
 
 /-- *Zarathustra* was composed over three years (1883–1885) with all four
     parts published as they were completed. -/

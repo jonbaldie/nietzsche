@@ -53,8 +53,11 @@ theorem first_publication_year_difference :
 theorem publications_before_death :
     allLT died.year (pubYears worksPublished1872to1889) = true := rfl
 
-/-- Every work in the corpus was composed by the collapse year (1888 or earlier). -/
-theorem composed_by_collapse : allLE collapse.year (composedYears allPublishedWorks) = true := rfl
+/-- Every work in the corpus was composed in 1888 or earlier, i.e. in a year
+    strictly before the January 1889 collapse.  The three 1888 manuscripts
+    were composed in the collapse's shadow, not after it. -/
+theorem composed_before_collapse_year :
+    allLE (collapse.year - 1) (composedYears allPublishedWorks) = true := rfl
 
 /-- *Götzendämmerung* is published after the collapse but before death:
     written 1888, published 1889. -/
@@ -83,11 +86,17 @@ theorem first_after_collapse_publications_before_death :
     antichrist.firstPublished < died.year ∧
       nietzscheContraWagner.firstPublished < died.year := by decide
 
-/-- *Ecce Homo* alone is strictly posthumous, published eight years after death. -/
+/-- *Ecce Homo* alone is strictly posthumous. -/
 theorem ecce_status : ecceHomo.status = .posthumous := rfl
 
 theorem ecce_published_after_death : ecceHomo.firstPublished > died.year := by decide
 
-theorem longest_posthumous_delay : ecceHomo.firstPublished - died.year = 8 := rfl
+/-- *Ecce Homo*, the latest publication of all, appeared eight years after death. -/
+theorem ecce_eight_years_after_death : ecceHomo.firstPublished - died.year = 8 := rfl
+
+/-- Measured from the collapse year, the longest delay to first publication
+    is nineteen years (1889 → 1908, *Ecce Homo*); the 1895 volumes waited six. -/
+theorem post_collapse_delay_max :
+    maxOf (postCollapseWorks.map fun w => w.firstPublished - collapse.year) = 19 := rfl
 
 end Nietzsche

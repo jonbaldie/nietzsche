@@ -30,7 +30,7 @@ Nietzsche/
   Aphorisms.lean   six canonical quotations, each attributed to its work
 ```
 
-87 theorems.  There are no `sorry`/`admit`/`axiom` declarations anywhere;
+89 theorems.  There are no `sorry`/`admit`/`axiom` declarations anywhere;
 sampled theorems depend only on standard axioms (`propext` at most,
 usually none).
 
@@ -39,19 +39,20 @@ usually none).
 | Group | Count | First publication |
 | --- | ---: | --------------- |
 | Principal books (`principalWorks`) | 9 | 1872–1889 |
-| Lifetime supplements (`supplements`) | 3 | 1875–1881 |
+| Lifetime supplements (`supplements`) | 3 | 1879–1881 |
 | Composed before the collapse, published after it (`postCollapseWorks`) | 3 | 1895–1908 |
 | Total (`allPublishedWorks`) | 15 | 1872–1908 |
 
 **Principal books** are the nine titles that make up the standard
 Nietzsche canon.  **Lifetime supplements** are book-length works published
 while he was competent but usually shelved with their parent volume:
-the Sils-Maria poems and the two works issued as continuations of
-*Menschliches, Allzumenschliches*.  **Post-collapse works** were composed
+the second and third parts of the *Menschliches* series and its
+free-standing sequel *Morgenröthe*.  **Post-collapse works** were composed
 in 1888 and first published in 1895–1908.
 
 Out of scope (and therefore absent from the data): the 1872 Basel
-lectures on education, the essay *Über die Wahrheit und Lüge im
+lectures on education, the journal poetry *Idyllen aus Messina* (1882),
+the essay *Über die Wahrheit und Lüge im
 außermoralischen Sinne* (unpublished in his lifetime), the Nachlass,
 letters, journal and newspaper publications, and all translations.
 German originals are primary; English titles are given for reference.
@@ -82,8 +83,8 @@ published while he was competent, with one edge case noted below.
 | --- | --- | --- | ---: | ---: | --- |
 | 1 | *Die Geburt der Tragödie aus dem Geiste der Musik* | The Birth of Tragedy | 1872 | 1872 | Early |
 | 2 | *Unzeitgemäße Betrachtungen* | Untimely Meditations | 1873 | 1876 | Early |
-| 3 | *Idyllen aus Sils-Maria* | Idylls from Sils Maria | 1875 | 1875 | Early |
-| 4 | *Menschliches, Allzumenschliches* | Human, All Too Human | 1878 | 1878 | Middle |
+| 3 | *Menschliches, Allzumenschliches* | Human, All Too Human | 1878 | 1878 | Middle |
+| 4 | *Vermischte Meinungen und Sprüche* | Assorted Opinions and Maxims | 1879 | 1879 | Middle |
 | 5 | *Der Wanderer und sein Schatten* | The Wanderer and His Shadow | 1880 | 1880 | Middle |
 | 6 | *Morgenröthe* | Daybreak | 1881 | 1881 | Middle |
 | 7 | *Die fröhliche Wissenschaft* | The Gay Science | 1882 | 1882 | Middle |
@@ -98,10 +99,12 @@ published while he was competent, with one edge case noted below.
 
 Two edge cases are formalised explicitly rather than smoothed over:
 
-* ***Götzendämmerung* (published February 1889)** appeared weeks after
-  the January collapse; it was completed and with the publisher, which is
-  why it is counted among the books of his lifetime.  In the data its
-  status is `afterCollapse` and `firstPublished = collapse.year`.
+* ***Götzendämmerung* (published in 1889, within weeks of the collapse;
+  the exact day is not stated uniformly across reference works)**
+  appeared after the January collapse; it was completed and with the
+  publisher, which is why it is counted among the books of his lifetime.
+  In the data its status is `afterCollapse` and
+  `firstPublished = collapse.year`.
 * ***Der Antichrist* and *Nietzsche contra Wagner* (1895)** appeared
   while he was alive but incapacitated (he died in 1900); only
   ***Ecce Homo* (1908)** is strictly posthumous.  All three were
@@ -111,7 +114,7 @@ Two edge cases are formalised explicitly rather than smoothed over:
 
 With cut-points around 1876 and 1882: Early 1872–1876, Middle 1878–1882,
 Mature 1883–1889.  Counts: principal books 2/2/5, full 1872–1889 corpus
-3/4/5.  The classification is proved total (every work has exactly one
+2/5/5.  The classification is proved total (every work has exactly one
 phase) and period-ordered (`early_before_middle`, `middle_before_mature`).
 Other periodisations exist (e.g. treating *Die fröhliche Wissenschaft*
 as the first mature work); the boundary conventions are documented in the
@@ -175,7 +178,7 @@ numbers and their arithmetic, not the underlying scholarship.
 
 * **Proved:** the encoded corpus is internally consistent — chronologically
   ordered, titles distinct, gaps as computed (principal books: first
-  max gap 5, activity max gap 4; with supplements: 3 and 3), phases
+  max gap 5, activity max gap 4; with supplements: 5 and 2), phases
   partition the corpus, every thesis is attested, life-date arithmetic
   is correct.
 * **Not proved:** any historical claim itself.  Bibliographic facts are

@@ -96,8 +96,10 @@ theorem god_is_dead_works_count : (worksWith .godIsDead).length = 2 := rfl
     *Zarathustra*, *Beyond Good and Evil* and *Twilight of the Idols*. -/
 theorem will_to_power_works_count : (worksWith .willToPower).length = 3 := rfl
 
-/-- The free-spirit stance is prominent in exactly four works. -/
-theorem free_spirit_works_count : (worksWith .freeSpirit).length = 4 := rfl
+/-- The free-spirit stance is prominent in exactly five works:
+    *Menschliches*, *Vermischte Meinungen und Sprüche*, *Der Wanderer und
+    sein Schatten*, *Morgenröthe* and *Beyond Good and Evil*. -/
+theorem free_spirit_works_count : (worksWith .freeSpirit).length = 5 := rfl
 
 /-- Nihilism is prominent in exactly two works: *Genealogy* and *Antichrist*. -/
 theorem nihilism_works_count : (worksWith .nihilism).length = 2 := rfl
