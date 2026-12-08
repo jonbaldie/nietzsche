@@ -3,7 +3,7 @@
 
   With the cut-points adopted here (early 1872–1876, middle 1878–1882,
   mature 1883–1889), the principal books fall 2 / 2 / 5 across the phases
-  and the full 1872–1889 corpus falls 2 / 5 / 5.  The classification is
+  and the full 1872–1889 corpus falls 3 / 6 / 5.  The classification is
   total (every work has exactly one phase) and period-ordered: each
   phase's first-publication years precede the next phase's.
 -/
@@ -25,10 +25,10 @@ theorem principal_phases_partition :
     = principalWorks.length := rfl
 
 theorem works_1872to1889_early_count :
-    countPhase .early worksPublished1872to1889 = 2 := rfl
+    countPhase .early worksPublished1872to1889 = 3 := rfl
 
 theorem works_1872to1889_middle_count :
-    countPhase .middle worksPublished1872to1889 = 5 := rfl
+    countPhase .middle worksPublished1872to1889 = 6 := rfl
 
 theorem works_1872to1889_mature_count :
     countPhase .mature worksPublished1872to1889 = 5 := rfl
@@ -55,10 +55,13 @@ theorem early_before_middle :
 theorem middle_before_mature :
     gayScience.firstPublished < thusSpokeZarathustra.firstPublished := by decide
 
-/-- The early period begins with *Die Geburt der Tragödie* and the mature
-    period ends outside the lifetime corpus with the post-collapse works,
-    all composed in the mature period. -/
-theorem post_collapse_all_mature :
-    allTrue (postCollapseWorks.map fun w => decide (w.phase = .mature)) = true := rfl
+/-- The early period begins with *Die Geburt der Tragödie*.  The three
+    1888 post-collapse books are mature; the 1873 essay *Über Wahrheit
+    und Lüge*, published in 1896, remains an early-period work. -/
+theorem post_collapse_1888_works_mature :
+    allTrue ([antichrist, nietzscheContraWagner, ecceHomo].map
+      fun w => decide (w.phase = .mature)) = true := rfl
+
+theorem truth_and_lies_is_early : truthAndLies.phase = .early := rfl
 
 end Nietzsche

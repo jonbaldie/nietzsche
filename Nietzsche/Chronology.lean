@@ -42,17 +42,22 @@ theorem principal_count : principalWorks.length = 9 := rfl
 
 theorem supplements_count : supplements.length = 3 := rfl
 
-theorem works_1872to1889_count : worksPublished1872to1889.length = 12 := rfl
+theorem other_lifetime_count : otherLifetimeWorks.length = 2 := rfl
 
-theorem post_collapse_count : postCollapseWorks.length = 3 := rfl
+theorem works_1872to1889_count : worksPublished1872to1889.length = 14 := rfl
 
-theorem all_published_count : allPublishedWorks.length = 15 := rfl
+theorem post_collapse_count : postCollapseWorks.length = 4 := rfl
+
+theorem all_published_count : allPublishedWorks.length = 18 := rfl
 
 theorem principal_years_ordered :
     strictlyIncreasing (pubYears principalWorks) = true := rfl
 
+/-- Non-decreasing: two first-publication years are shared
+    (1872: *Geburt* and the Basel lectures; 1882: *Gay Science* and the
+    Messina idylls). -/
 theorem works_1872to1889_years_ordered :
-    strictlyIncreasing (pubYears worksPublished1872to1889) = true := rfl
+    sortedLE (pubYears worksPublished1872to1889) = true := rfl
 
 /-- The full corpus is non-decreasing in publication year; *Der Antichrist* and
     *Nietzsche contra Wagner* were both published in 1895. -/

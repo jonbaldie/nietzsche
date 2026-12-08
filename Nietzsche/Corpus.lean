@@ -1,19 +1,23 @@
 /-
   The published output: bibliographic data.
 
-  Scope (README §2 gives the full discussion):
+  Scope (README §2 gives the full discussion).  Every work Nietzsche
+  published in his lifetime, and every complete work composed before the
+  collapse that was published afterwards, is included:
   * nine principal books first published 1872–1889 (`principalWorks`);
   * three book-length lifetime supplements (`supplements`): the second
     and third parts of the *Menschliches* series and its free-standing
-    sequel *Morgenröthe*; the 1882 *Idyllen aus Messina* are journal
-    publications and out of scope.
-  * three works written before the January 1889 collapse but first
-    published after it (`postCollapseWorks`); of these, only *Ecce Homo*
-    is strictly posthumous (after his death).
+    sequel *Morgenröthe*;
+  * two shorter lifetime publications (`otherLifetimeWorks`): the 1872
+    Basel lectures and the 1882 journal poem cycle *Idyllen aus Messina*;
+  * four works composed before the January 1889 collapse but first
+    published after it (`postCollapseWorks`), including the 1873 essay
+    *Über Wahrheit und Lüge*, published in 1896; of these, only
+    *Ecce Homo* is strictly posthumous (after his death).
 
-  Lectures, the unpublished essay on truth and lies, the Nachlass,
-  correspondence, journal publications (e.g. *Idyllen aus Messina*, 1882)
-  and all translations are out of scope and recorded nowhere in this data.
+  Correspondence and Nachlass notebooks — material never prepared by
+  Nietzsche for publication as a work — are not in this corpus, nor are
+  translations.
 
   Years are first-publication years in the original German.  Thesis
   attributions are interpretive and non-exhaustive (see `Nietzsche.Theses`).
@@ -31,6 +35,15 @@ def birthOfTragedy : Work where
   status := .lifetime
   phase := .early
   theses := [.apollonianDionysian]
+
+def futureOfEducation : Work where
+  germanTitle := "Gedanken über die Zukunft unserer Bildungsanstalten"
+  englishTitle := "Thoughts on the Future of Our Educational Institutions"
+  firstPublished := 1872
+  composedEnd := 1872
+  status := .lifetime
+  phase := .early
+  theses := [] -- five Basel lectures (January–March 1872), published the same year
 
 def untimelyMeditations : Work where
   germanTitle := "Unzeitgemäße Betrachtungen"
@@ -85,6 +98,17 @@ def gayScience : Work where
   status := .lifetime
   phase := .middle
   theses := [.godIsDead, .eternalRecurrence, .amorFati]
+
+def idyllsFromMessina : Work where
+  germanTitle := "Idyllen aus Messina"
+  englishTitle := "Idylls from Messina"
+  firstPublished := 1882
+  composedEnd := 1882
+  status := .lifetime
+  phase := .middle
+  theses := [] -- eight Sicilian poems, first published in the journal
+  -- *Internationale Monatsschrift* (May 1882); revised and reprinted as
+  -- an appendix to *Die fröhliche Wissenschaft* (1887).
 
 def thusSpokeZarathustra : Work where
   germanTitle := "Also sprach Zarathustra"
@@ -152,6 +176,15 @@ def nietzscheContraWagner : Work where
   theses := -- writings collected and published while he was incapacitated
     []
 
+def truthAndLies : Work where
+  germanTitle := "Über Wahrheit und Lüge im außermoralischen Sinne"
+  englishTitle := "On Truth and Lies in the Nonmoral Sense"
+  firstPublished := 1896
+  composedEnd := 1873
+  status := .afterCollapse
+  phase := .early
+  theses := [] -- essay of 1873, published by his sister in 1896
+
 def ecceHomo : Work where
   germanTitle := "Ecce Homo, wie man wird, was man ist"
   englishTitle := "Ecce Homo"
@@ -174,7 +207,7 @@ def supplements : List Work :=
   [assortedOpinions, wandererAndShadow, daybreak]
 
 /--
-  All twelve works first published 1872–1889, in first-publication order.
+  All fourteen works first published 1872–1889, in first-publication order.
   *Götzendämmerung* was announced and with its publisher in autumn 1888,
   when he collapsed in January 1889, and appeared weeks later; the 1895 and
   1908 volumes (of which *Nietzsche contra Wagner* had been set in type
@@ -182,20 +215,25 @@ def supplements : List Work :=
   were published during his biological lifetime.
 -/
 def worksPublished1872to1889 : List Work :=
-  [birthOfTragedy, untimelyMeditations, humanAllTooHuman, assortedOpinions,
-    wandererAndShadow, daybreak, gayScience,
-    thusSpokeZarathustra, beyondGoodAndEvil, genealogyOfMorals, caseOfWagner,
-    twilightOfIdols]
+  [birthOfTragedy, futureOfEducation, untimelyMeditations, humanAllTooHuman,
+    assortedOpinions, wandererAndShadow, daybreak, gayScience,
+    idyllsFromMessina, thusSpokeZarathustra, beyondGoodAndEvil,
+    genealogyOfMorals, caseOfWagner, twilightOfIdols]
+
+/-- Other shorter publications of his lifetime, in first-publication order. -/
+def otherLifetimeWorks : List Work :=
+  [futureOfEducation, idyllsFromMessina]
 
 /--
   Works composed before the collapse but first published after it (1895–1908).
-  *Der Antichrist* and *Nietzsche contra Wagner* appeared while he was alive
-  but incapacitated; *Ecce Homo* alone is strictly posthumous.
+  *Der Antichrist*, *Nietzsche contra Wagner* and *Über Wahrheit und Lüge*
+  appeared while he was alive but incapacitated; *Ecce Homo* alone is
+  strictly posthumous.
 -/
 def postCollapseWorks : List Work :=
-  [antichrist, nietzscheContraWagner, ecceHomo]
+  [antichrist, nietzscheContraWagner, truthAndLies, ecceHomo]
 
-/-- The full formalised corpus: fifteen works, chronological. -/
+/-- The full formalised corpus: eighteen works, chronological. -/
 def allPublishedWorks : List Work :=
   worksPublished1872to1889 ++ postCollapseWorks
 

@@ -21,7 +21,7 @@ lakefile.toml               library target `Nietzsche`, no dependencies
 Nietzsche.lean              root module, imports all
 Nietzsche/
   Basic.lean       core types (Work, Phase, Thesis, Date, Aphorism) + list utils
-  Corpus.lean      data: 15 works, part lists for the major texts
+  Corpus.lean      data: 18 works, part lists for the major texts
   Lifecycle.lean   life dates and arithmetic theorems
   Chronology.lean  ordering, distinctness, spans and gaps
   Phases.lean      three-period classification and partition theorems
@@ -30,7 +30,7 @@ Nietzsche/
   Aphorisms.lean   six canonical quotations, each attributed to its work
 ```
 
-90 theorems.  There are no `sorry`/`admit`/`axiom` declarations anywhere;
+92 theorems.  There are no `sorry`/`admit`/`axiom` declarations anywhere;
 sampled theorems depend only on standard axioms (`propext` at most,
 usually none).
 
@@ -40,22 +40,26 @@ usually none).
 | --- | ---: | --------------- |
 | Principal books (`principalWorks`) | 9 | 1872–1889 |
 | Lifetime supplements (`supplements`) | 3 | 1879–1881 |
-| Composed before the collapse, published after it (`postCollapseWorks`) | 3 | 1895–1908 |
-| Total (`allPublishedWorks`) | 15 | 1872–1908 |
+| Other lifetime publications (`otherLifetimeWorks`) | 2 | 1872 & 1882 |
+| Composed before the collapse, published after it (`postCollapseWorks`) | 4 | 1895–1908 |
+| Total (`allPublishedWorks`) | 18 | 1872–1908 |
 
 **Principal books** are the nine titles that make up the standard
 Nietzsche canon.  **Lifetime supplements** are book-length works published
 while he was competent but usually shelved with their parent volume:
 the second and third parts of the *Menschliches* series and its
-free-standing sequel *Morgenröthe*.  **Post-collapse works** were composed
-in 1888 and first published in 1895–1908.
+free-standing sequel *Morgenröthe*.  **Other lifetime publications**
+are the five 1872 Basel lectures and the 1882 journal poem cycle
+*Idyllen aus Messina*.  **Post-collapse works** are complete works
+composed before the January 1889 collapse and first published in
+1895–1908 — three 1888 books and the 1873 essay *Über Wahrheit und Lüge*.
 
-Out of scope (and therefore absent from the data): the 1872 Basel
-lectures on education, the journal poetry *Idyllen aus Messina* (1882),
-the essay *Über die Wahrheit und Lüge im
-außermoralischen Sinne* (unpublished in his lifetime), the Nachlass,
-letters, journal and newspaper publications, and all translations.
-German originals are primary; English titles are given for reference.
+In scope, therefore, are every work Nietzsche published in his lifetime
+and every complete work he composed before the collapse that was
+published afterwards.  Out of scope: correspondence and the Nachlass
+(notebooks never prepared by Nietzsche for publication as a work),
+and all translations.  German originals are primary; English titles are
+given for reference.
 
 ## 3. Life dates
 
@@ -82,20 +86,23 @@ published while he was competent, with one edge case noted below.
 | # | German title | English title | 1st publ. | Composed | Phase |
 | --- | --- | --- | ---: | ---: | --- |
 | 1 | *Die Geburt der Tragödie aus dem Geiste der Musik* | The Birth of Tragedy | 1872 | 1871 | Early |
-| 2 | *Unzeitgemäße Betrachtungen* | Untimely Meditations | 1873 | 1876 | Early |
-| 3 | *Menschliches, Allzumenschliches* | Human, All Too Human | 1878 | 1878 | Middle |
-| 4 | *Vermischte Meinungen und Sprüche* | Assorted Opinions and Maxims | 1879 | 1879 | Middle |
-| 5 | *Der Wanderer und sein Schatten* | The Wanderer and His Shadow | 1880 | 1879 | Middle |
-| 6 | *Morgenröthe* | Daybreak | 1881 | 1881 | Middle |
-| 7 | *Die fröhliche Wissenschaft* | The Gay Science | 1882 | 1882 | Middle |
-| 8 | *Also sprach Zarathustra* | Thus Spoke Zarathustra | 1883 | 1885 | Mature |
-| 9 | *Jenseits von Gut und Böse* | Beyond Good and Evil | 1886 | 1886 | Mature |
-| 10 | *Zur Genealogie der Moral* | On the Genealogy of Morals | 1887 | 1887 | Mature |
-| 11 | *Der Fall Wagner* | The Case of Wagner | 1888 | 1888 | Mature |
-| 12 | *Götzendämmerung, oder, Wie man mit dem Hammer philosophiert* | Twilight of the Idols | 1889 | 1888 | Mature |
-| 13 | *Der Antichrist* | The Antichrist | 1895 | 1888 | Mature |
-| 14 | *Nietzsche contra Wagner* | Nietzsche contra Wagner | 1895 | 1888 | Mature |
-| 15 | *Ecce Homo, wie man wird, was man ist* | Ecce Homo | 1908 | 1888 | Mature |
+| 2 | *Gedanken über die Zukunft unserer Bildungsanstalten* | Thoughts on the Future of Our Educational Institutions | 1872 | 1872 | Early |
+| 3 | *Unzeitgemäße Betrachtungen* | Untimely Meditations | 1873 | 1876 | Early |
+| 4 | *Menschliches, Allzumenschliches* | Human, All Too Human | 1878 | 1878 | Middle |
+| 5 | *Vermischte Meinungen und Sprüche* | Assorted Opinions and Maxims | 1879 | 1879 | Middle |
+| 6 | *Der Wanderer und sein Schatten* | The Wanderer and His Shadow | 1880 | 1879 | Middle |
+| 7 | *Morgenröthe* | Daybreak | 1881 | 1881 | Middle |
+| 8 | *Die fröhliche Wissenschaft* | The Gay Science | 1882 | 1882 | Middle |
+| 9 | *Idyllen aus Messina* | Idylls from Messina | 1882 | 1882 | Middle |
+| 10 | *Also sprach Zarathustra* | Thus Spoke Zarathustra | 1883 | 1885 | Mature |
+| 11 | *Jenseits von Gut und Böse* | Beyond Good and Evil | 1886 | 1886 | Mature |
+| 12 | *Zur Genealogie der Moral* | On the Genealogy of Morals | 1887 | 1887 | Mature |
+| 13 | *Der Fall Wagner* | The Case of Wagner | 1888 | 1888 | Mature |
+| 14 | *Götzendämmerung, oder, Wie man mit dem Hammer philosophiert* | Twilight of the Idols | 1889 | 1888 | Mature |
+| 15 | *Der Antichrist* | The Antichrist | 1895 | 1888 | Mature |
+| 16 | *Nietzsche contra Wagner* | Nietzsche contra Wagner | 1895 | 1888 | Mature |
+| 17 | *Über Wahrheit und Lüge im außermoralischen Sinne* | On Truth and Lies in the Nonmoral Sense | 1896 | 1873 | Early |
+| 18 | *Ecce Homo, wie man wird, was man ist* | Ecce Homo | 1908 | 1888 | Mature |
 
 Imprint-vs-composition notes: *Die Geburt der Tragödie* was composed in
 1871 (print manuscript completed late 1871) with an 1872 imprint, and
@@ -118,8 +125,8 @@ Two edge cases are formalised explicitly rather than smoothed over:
 ## 5. Phases
 
 With cut-points around 1876 and 1882: Early 1872–1876, Middle 1878–1882,
-Mature 1883–1889.  Counts: principal books 2/2/5, full 1872–1889 corpus
-2/5/5.  The classification is proved total (every work has exactly one
+Mature 1883–1889.  Counts: principal books 2/2/5, full 1872–1889
+corpus 3/6/5 (the Basel lectures are early, the Messina idylls middle).  The classification is proved total (every work has exactly one
 phase) and period-ordered (`early_before_middle`, `middle_before_mature`).
 Other periodisations exist (e.g. treating *Die fröhliche Wissenschaft*
 as the first mature work); the boundary conventions are documented in the
