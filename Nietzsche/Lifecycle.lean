@@ -74,7 +74,7 @@ def worksPublishedBeforeCollapse : List Work :=
 theorem before_collapse_count : worksPublishedBeforeCollapse.length = 12 := rfl
 
 /-- The post-collapse works were all composed before the collapse,
-    although published in 1895 and 1908. -/
+    although published in 1893–1908. -/
 theorem post_collapse_works_composed_before_collapse :
     composedYears postCollapseWorks = [1872, 1873, 1888, 1869, 1888, 1873, 1888] := rfl
 

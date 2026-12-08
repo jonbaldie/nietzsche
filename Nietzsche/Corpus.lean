@@ -9,7 +9,7 @@
   * three book-length lifetime supplements (`supplements`): the second
     and third parts of the *Menschliches* series and its free-standing
     sequel *Morgenröthe*;
-  * six other lifetime publications (`otherLifetimeWorks`): the 1867–1873
+  * five other lifetime publications (`otherLifetimeWorks`): the 1867–1873
     Rheinisches Museum philological studies and the 1882 journal poem
     cycle *Idyllen aus Messina*;
   * seven works composed before the collapse and first published in
