@@ -1,7 +1,9 @@
 /-
-  Nietzsche.lean — formalisation of Friedrich Nietzsche's published output.
+  Nietzsche.lean — Lean 4 formalisation of the philosophy of Friedrich
+  Nietzsche, grounded in his published output.
 
-  Root module: imports the corpus data and all theorem modules.
+  Root module: imports the formalised philosophy layer (`Nietzsche.Philosophy`)
+  and the textual/bibliographic grounding layer.
 -/
 
 import Nietzsche.Basic
@@ -14,3 +16,4 @@ import Nietzsche.Concepts
 import Nietzsche.Arguments
 import Nietzsche.Structure
 import Nietzsche.Aphorisms
+import Nietzsche.Philosophy

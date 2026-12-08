@@ -1,13 +1,25 @@
-# Nietzsche — a Lean 4 formalisation of the published output
+# Nietzsche — a Lean 4 formalisation of Friedrich Nietzsche's philosophy
 
-A single Lean 4 repository formalising Friedrich Nietzsche's published
-output: his book-length works, their chronology, his life dates, the
-conventional three-period classification, the internal structure of the
-major texts, the first prominent public appearance of thirteen
-philosophical theses, and six canonical quotations.
+A single, zero-dependency Lean 4 repository formalising the philosophy of
+Friedrich Nietzsche, grounded in his published output:
 
-No external dependencies.  The whole project is kernel-checked finite
-data plus `rfl`/`decide` proofs over it.
+1. **Formalised Philosophy (`Nietzsche.Philosophy.*`)**: six structural Lean 4
+   modules proving polymorphic, inductive, and relational theorems over
+   value genealogy (*gut/schlecht* vs. *gut/böse*, irreversibility of
+   revaluation, bad conscience, ascetic ideal), perspectivism and the collapse
+   of two-world metaphysics, will to power (drive-hierarchy *Rangordnung*,
+   decadence, sublimation vs. extirpation, unbounded self-overcoming),
+   arbitrary-period eternal recurrence and *amor fati* vs. resignation and
+   selective hedonism, the death of God / nihilism / immanent revaluation
+   transition system, and Apollonian–Dionysian tragic aesthetics.
+2. **Textual & Bibliographic Grounding (`Nietzsche.*`)**: 26 published works
+   (1867–1908), life dates, chronology, three-period classification, internal
+   structure of the major texts, first prominent appearances of thirteen
+   theses, fourteen indexed doctrines, and six canonical German quotations.
+
+No external dependencies.  All 163 theorems are kernel-checked in pure Lean 4
+core (`lean-toolchain`: `4.36.0`) with zero `sorry`/`admit`/`axiom`
+declarations.
 
 ```bash
 lake build          # builds everything (pinned toolchain in lean-toolchain)
@@ -20,21 +32,82 @@ lean-toolchain              Lean 4.36.0 (pinned)
 lakefile.toml               library target `Nietzsche`, no dependencies
 Nietzsche.lean              root module, imports all
 Nietzsche/
-  Basic.lean       core types (Work, Phase, Thesis, Date, Aphorism) + list utils
-  Corpus.lean      data: 26 works, part lists for the major texts
-  Lifecycle.lean   life dates and arithmetic theorems
-  Chronology.lean  ordering, distinctness, spans and gaps
-  Phases.lean      three-period classification and partition theorems
-  Theses.lean      first-appearance theorems for thirteen theses
-  Structure.lean   part/section/aphorism counts for the major books
-  Aphorisms.lean   six canonical quotations, each attributed to its work
-  Concepts.lean     the fourteen doctrines, value-system models (GM I)
-  Arguments.lean    argument schemas: eternal recurrence, amor fati,
-                    the overcoming order (Zarathustra)
+  Philosophy.lean           aggregator for the formalised philosophy layer
+  Philosophy/
+    Genealogy.lean          master/slave asymmetry, irreversibility of revaluation,
+                            bad conscience, ascetic ideal (BGE §§195,260; GM I–III)
+    Perspectivism.lean      affective objectivity (GM III §12), no view from
+                            nowhere, collapse of the "true world" (TI)
+    WillToPower.lean        drive-hierarchy (Rangordnung), decadence (CW §7),
+                            sublimation vs. extirpation (TI), self-overcoming (Z II)
+    EternalRecurrence.lean  arbitrary-period recurrence (∀ n > 0), demon's test
+                            (GS §341), amor fati vs. resignation (GS §276, EH)
+    Nihilism.lean           death of God, shadows of God (GS §108), passive vs.
+                            active nihilism, immanent revaluation
+    Aesthetics.lean         Apollonian–Dionysian tragic synthesis, Socratic turn
+                            (BT §§1–15, 24)
+  Basic.lean                core types (Work, Phase, Thesis, Date, Aphorism) + utils
+  Corpus.lean               data: 26 works, part lists for the major texts
+  Lifecycle.lean            life dates and arithmetic theorems
+  Chronology.lean           ordering, distinctness, spans and gaps
+  Phases.lean               three-period classification and partition theorems
+  Theses.lean               first-appearance theorems for thirteen theses
+  Structure.lean            part/section/aphorism counts for the major books
+  Aphorisms.lean            six canonical quotations, each attributed to its work
+  Concepts.lean             fourteen doctrines and concrete GM I trait table
+  Arguments.lean            compact finite argument schemas (7-cycle, overcoming)
 ```
 
-111 theorems.  There are no `sorry`/`admit`/`axiom` declarations anywhere;
-all theorems depend only on standard axioms (`propext`, `Quot.sound`).
+163 theorems (52 in `Nietzsche.Philosophy.*`, 111 in the corpus and grounding
+modules).  There are no `sorry`/`admit`/`axiom` declarations anywhere; all
+theorems depend only on standard Lean axioms (`propext`, `Quot.sound`) — not
+even `Classical.choice`.
+
+## 1b. Formalised Philosophy (`Nietzsche.Philosophy`)
+
+Each module in `Nietzsche/Philosophy/` formalises a core pillar of Nietzsche's
+thought as general mathematical/logical structures and links directly to its
+attesting primary works in `Nietzsche.Corpus`:
+
+* **Genealogy (`Philosophy.Genealogy`)**: polymorphic master (*gut/schlecht*,
+  primary affirmation) vs. slave (*gut/böse*, reactive negation) valuations
+  over any trait space `α`.  Proves `slave_eq_revalue_master`,
+  `master_never_evil`, `slave_never_bad`, `master_slave_disagree_everywhere`,
+  and **non-involutivity of revaluation** (`revalue_not_involutive`,
+  `revalue_never_produces_bad`): once *ressentiment* introduces `evil`, another
+  reactive flip cannot restore innocent noble `bad`.  Also formalises *GM* II
+  §16 and III §28 (`ascetic_preserves_willing`, `ascetic_entails_bad_conscience`).
+* **Perspectivism (`Philosophy.Perspectivism`)**: perspectival systems over
+  arbitrary domains, perspectives, and features.  Proves monotonicity of
+  affective objectivity (`objectivity_monotone`, *GM* III §12), union-additivity
+  (`objectivity_union`), strict enrichment under novel perspectives
+  (`objectivity_strictly_enriched`), `no_view_from_nowhere`, and
+  `no_single_perspective_complete` under complementarity.  Also formalises the
+  six stages of *TI* "How the 'True World' Finally Became a Fable" and proves
+  `abolishing_true_world_abolishes_apparent`.
+* **Will to Power (`Philosophy.WillToPower`)**: psyche as a social structure of
+  drives (*BGE* §§12, 19).  Proves `sublimate_preserves_vitality`,
+  `extirpate_strictly_reduces_vitality`, and `sublimate_dominates_extirpate`
+  (*TI* "Morality as Anti-Nature" §1); uniqueness of the commanding drive in a
+  well-ordered hierarchy (`commander_unique`) vs. decadence when top drives tie
+  (`tied_top_drives_are_decadent`, *CW* §7); and unbounded self-overcoming
+  (`overcome_strictly_increases`, `self_overcoming_unbounded`, *Z* II, *BGE* §13).
+* **Eternal Recurrence & *Amor Fati* (`Philosophy.EternalRecurrence`)**:
+  cleanly separates (A) arbitrary-period finite recurrence (`∀ n > 0`,
+  `recurrence_after_period`, `recurrence_infinitely_often`, `cycleStep_ne_self`)
+  from (B) the existential demon's test (*GS* §341, *Z* IV §10): proves
+  `amorFati_passes_demon_test`, `selective_fails_with_suffering`, and
+  `amorFati_strictly_stronger_than_resignation` (*EH* "Why I Am So Clever" §10).
+* **Nihilism & Revaluation (`Philosophy.Nihilism`)**: cultural value-grounding
+  transition system (`transcendentGrounded` → `shadowOfGod` → `passiveNihilism`
+  / `activeNihilism` → `revaluation`).  Proves `shadowOfGod_incoherent` (*GS*
+  §108), irreversibility of the death of God (`no_return_to_transcendent`),
+  necessity of active nihilism before revaluation
+  (`revaluation_requires_active_nihilism`), and immanent coherence of
+  `revaluation`.
+* **Aesthetics (`Philosophy.Aesthetics`)**: Attic tragedy as the synthesis of
+  Apollonian form and Dionysian depth (*BT* §§1–15, 24).  Proves neither drive
+  alone produces tragedy and `socratic_turn_destroys_tragedy`.
 
 ## 2. Scope
 
@@ -236,16 +309,25 @@ numbers and their arithmetic, not the underlying scholarship.
 
 ## 9. What is proved — and what is not
 
-* **Proved:** the encoded corpus is internally consistent — chronologically
-  ordered, titles distinct, gaps as computed (principal books: first
-  max gap 5, activity max gap 4; with supplements: 5 and 2), phases
-  partition the corpus, every thesis is attested, life-date arithmetic
-  is correct, the slave valuation is exactly the revaluation of the
-  master's (every trait case), and the seven-step recurrence returns to
-  its start for every moment.
-* **Not proved:** any historical claim itself.  Bibliographic facts are
-  *data* (`Nietzsche.Corpus`); the theorems certify that the formalisation
-  hangs together.  Thesis attributions are interpretive (§6).
+* **Proved:**
+  * *Philosophy layer (`Nietzsche.Philosophy.*`)*: the structural, algebraic,
+    order-theoretic, and transition-system properties of the six formalised
+    pillars — e.g. non-involutivity of slave revaluation, monotonicity and
+    incompleteness of perspectival objectivity, collapse of the two-world
+    contrast, preservation of vitality under sublimation vs. loss under
+    extirpation, uniqueness of a commanding drive, arbitrary-period recurrence
+    (`∀ n > 0`), strict separation of *amor fati* from resignation and
+    selective hedonism, irreversibility of the death of God, necessity of
+    active nihilism before revaluation, and destruction of Attic tragedy under
+    the Socratic turn.
+  * *Textual/bibliographic layer (`Nietzsche.*`)*: internal consistency of the
+    26-work corpus — chronological ordering, distinct titles, publication gaps,
+    phase partitions, thesis attestations, life-date arithmetic, and source
+    attestations linking every philosophy module to its primary works.
+* **Not proved:** any historical or interpretive claim as empirical/exegetical
+  truth.  Bibliographic entries are *data* (`Nietzsche.Corpus`), and formal
+  philosophical models capture explicit structural reconstructions of
+  Nietzsche's positions rather than exhaustive exegesis.
 
 ## 10. Building and checking
 
