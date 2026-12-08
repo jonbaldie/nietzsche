@@ -146,7 +146,7 @@ def daybreak : Work where
   composedEnd := 1881
   status := .lifetime
   phase := .middle
-  theses := [.freeSpirit]
+  theses := [.freeSpirit, .christianMoralityCritique]
 
 def gayScience : Work where
   germanTitle := "Die fröhliche Wissenschaft"

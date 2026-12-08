@@ -1,5 +1,7 @@
 import Nietzsche.Basic
 import Nietzsche.Corpus
+import Nietzsche.Philosophy.Genealogy
+import Nietzsche.Philosophy.Aesthetics
 
 namespace Nietzsche
 
@@ -148,6 +150,35 @@ def revalue : Valuation → Valuation
   | .good => .evil
   | .bad => .good
   | .evil => .good
+
+/-- Noble-trait predicate for the concrete 8-trait *GM* I ontology. -/
+def isNobleTrait : Trait → Bool
+  | .power    => true
+  | .weakness => false
+  | .pride    => true
+  | .humility => false
+  | .strength => true
+  | .meekness => false
+  | .health   => true
+  | .sickness => false
+
+/-- Translation between `Valuation` and `Philosophy.MoralValue`. -/
+def Valuation.toMoralValue : Valuation → Philosophy.MoralValue
+  | .good => .good
+  | .bad  => .bad
+  | .evil => .evil
+
+/-- The concrete 8-trait `masterValuation` instantiates the polymorphic
+    `Philosophy.mkMasterValuation`. -/
+theorem masterValuation_instantiates_genealogy (t : Trait) :
+    (masterValuation t).toMoralValue = Philosophy.mkMasterValuation isNobleTrait t := by
+  cases t <;> rfl
+
+/-- The concrete 8-trait `slaveValuation` instantiates the polymorphic
+    `Philosophy.mkSlaveValuation`. -/
+theorem slaveValuation_instantiates_genealogy (t : Trait) :
+    (slaveValuation t).toMoralValue = Philosophy.mkSlaveValuation isNobleTrait t := by
+  cases t <;> rfl
 
 /-- The slave's table is exactly the revaluation of the master's table. -/
 theorem slave_is_revaluation (t : Trait) :

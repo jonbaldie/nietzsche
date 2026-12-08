@@ -6,29 +6,32 @@ namespace Nietzsche.Philosophy
 set_option autoImplicit false
 
 /-!
-  # Value Genealogy, Master vs. Slave Morality, and the Ascetic Ideal
+  # Value Genealogy, Master vs. Slave Morality, Bad Conscience, and the Ascetic Ideal
 
-  Formalises the structural asymmetry of Nietzsche's genealogy of morals
+  Formalises structural features of Nietzsche's genealogy of morals
   (*Beyond Good and Evil* §§195, 260; *On the Genealogy of Morals* I §§2,
-  7, 10–13, II §16, III §§1, 28):
+  7, 10–13, II §16, III §§1, 15, 28):
 
-  1. **Master morality** (*gut/schlecht*) begins with an affirmative,
-     self-positing *Yes* (`good`) and derives `bad` (*schlecht*) only as a
-     secondary pale contrast.  It never deploys the moralised category `evil`.
-  2. **Slave morality** (*gut/böse*) begins with a reactive *No* (`evil`)
-     directed outward through *ressentiment*, and derives `good` secondarily
-     as the negation of `evil`.
-  3. **Irreversibility of revaluation**: `revalue` maps `good ↦ evil` and
-     `bad ↦ good`, so applying `revalue` to any master table yields a slave
-     table — but `revalue` is *not* an involution (`revalue (revalue .bad) ≠ .bad`).
-     Once `evil` enters the value vocabulary, a second reactive inversion cannot
-     restore the non-moralised `bad` (*schlecht*); overcoming slave morality
-     requires a new creative positing, not mere negation.
-  4. **Bad conscience and the ascetic ideal** (*GM* II §16, III §28): when
-     outward discharge of drives is blocked, turning the drive inward
-     (bad conscience) and willing nothingness (the ascetic ideal) preserve
-     willing itself against passive extinction, at the cost of self-directed
-     cruelty.
+  1. **Master vs. Slave valuation (*GM* I §§10–11, *BGE* §260)**:
+     * Master morality (*gut/schlecht*) posits `good` affirmatively and derives
+       non-moralised `bad` as secondary contrast; it never uses `evil`.
+     * Slave morality (*gut/böse*) reacts against noble traits as `evil` and
+       derives `good` secondarily; it never uses `bad`.
+     * Under the 3-valued revaluation operator `revalueValue` (`good ↦ evil`,
+       `bad ↦ good`, `evil ↦ good`), `mkSlaveValuation = revalueValue ∘ mkMasterValuation`
+       pointwise for any trait type `α`, and `revalueValue` is non-involutive
+       (`revalueValue (revalueValue .bad) ≠ .bad`): reactive inversion can
+       never recover the non-moralised noble `bad` (*schlecht*).
+  2. **Two-stage genealogy of bad conscience and the ascetic ideal**:
+     * **Stage 1 (*GM* II §16)**: social enclosure (`outwardBlocked = true`)
+       turns instinctual drives inward (*bad conscience*), generating
+       self-directed suffering that initially lacks meaning.
+     * **Stage 2 (*GM* III §§15, 28)**: the ascetic priest
+       (`priestlyInterpretation = true`) redirects *ressentiment* inward as
+       guilt/sin, supplying a meaning to suffering and directing the will
+       toward nothingness — preserving willing (`hasWill = true`) against
+       suicidal nihilism (`passiveExtinction`), at the cost of self-directed
+       cruelty.
 -/
 
 /-- The three moral-evaluative categories distinguished in *GM* I §§10–11. -/
@@ -44,8 +47,8 @@ inductive ValuationOrigin where
   | reactiveNegation    -- Slave: "You are *evil*" → therefore I am *good*
   deriving DecidableEq, Repr
 
-/-- A master valuation over an arbitrary trait space `α` affirms a predicate
-    `isNoble` as `good` and treats its complement as non-moralised `bad`. -/
+/-- A master valuation over an arbitrary trait space `α` affirms `isNoble` as
+    `good` and treats its complement as non-moralised `bad`. -/
 def mkMasterValuation {α : Type} (isNoble : α → Bool) (x : α) : MoralValue :=
   if isNoble x then .good else .bad
 
@@ -74,7 +77,7 @@ theorem slave_never_bad {α : Type} (isNoble : α → Bool) (x : α) :
   cases isNoble x <;> decide
 
 /-- For any trait space `α` and nobility predicate `isNoble`, the slave
-    valuation is pointwise the composition `revalueValue ∘ mkMasterValuation`. -/
+    valuation is pointwise `revalueValue ∘ mkMasterValuation`. -/
 theorem slave_eq_revalue_master {α : Type} (isNoble : α → Bool) (x : α) :
     mkSlaveValuation isNoble x = revalueValue (mkMasterValuation isNoble x) := by
   unfold mkSlaveValuation mkMasterValuation revalueValue
@@ -93,9 +96,7 @@ theorem master_bad_iff_slave_good {α : Type} (isNoble : α → Bool) (x : α) :
   cases isNoble x <;> simp
 
 /-- Revaluation is **not** an involution: applying `revalueValue` twice to
-    `bad` yields `evil`, never recovering the innocent noble `bad` (*schlecht*).
-    Once *ressentiment* moralises opposition into `evil`, another reactive flip
-    cannot restore noble valuation. -/
+    `bad` yields `evil`, never recovering noble `bad` (*schlecht*). -/
 theorem revalue_not_involutive :
     revalueValue (revalueValue .bad) ≠ .bad := by
   decide
@@ -118,20 +119,19 @@ def slaveCode {α : Type} (isNoble : α → Bool) : MoralCode α :=
   { origin := .reactiveNegation, eval := mkSlaveValuation isNoble }
 
 /-- Master and slave codes have distinct genealogical origins even when they
-    share the word `good` (*GM* I §10–11). -/
+    share the word `good` (*GM* I §§10–11). -/
 theorem master_slave_origins_distinct {α : Type} (isNoble : α → Bool) :
     (masterCode isNoble).origin ≠ (slaveCode isNoble).origin := by
   intro h
   cases h
 
-/-- Master and slave codes disagree on every single trait (no trait receives
-    the same `MoralValue` under both). -/
+/-- Master and slave codes disagree on every single trait. -/
 theorem master_slave_disagree_everywhere {α : Type} (isNoble : α → Bool) (x : α) :
     (masterCode isNoble).eval x ≠ (slaveCode isNoble).eval x := by
   simp only [masterCode, slaveCode, mkMasterValuation, mkSlaveValuation]
   cases isNoble x <;> simp
 
-/-! ### Bad Conscience and the Ascetic Ideal (*GM* II §16, III §28) -/
+/-! ### Two-Stage Model: Bad Conscience (*GM* II §16) & Ascetic Ideal (*GM* III §§15, 28) -/
 
 /-- The fate of an instinctual drive under social conditions (*GM* II §16). -/
 inductive DriveOutcome where
@@ -147,6 +147,14 @@ inductive WillObject where
   | none          -- not willing at all
   deriving DecidableEq, Repr
 
+/-- Psychological state resulting from social enclosure (`outwardBlocked`) and
+    optional priestly interpretation (`priestlyInterpretation`). -/
+structure GenealogyState where
+  outcome : DriveOutcome
+  will : WillObject
+  sufferingHasMeaning : Bool
+  deriving DecidableEq, Repr
+
 /-- Whether an agent still possesses an active will. -/
 def hasWill : WillObject → Bool
   | .lifeAffirming => true
@@ -159,23 +167,39 @@ def isSelfDirected : DriveOutcome → Bool
   | .badConscience     => true
   | .passiveExtinction => false
 
-/-- Under blocked outward discharge, the ascetic strategy internalises the
-    drive (`badConscience`) and wills `nothingness` rather than ceasing to will. -/
-def asceticResponse (outwardBlocked : Bool) : DriveOutcome × WillObject :=
-  if outwardBlocked then (.badConscience, .nothingness)
-  else (.outwardDischarge, .lifeAffirming)
+/-- Two-stage genealogical response:
+    * Unblocked (`outwardBlocked = false`): active outward discharge.
+    * Blocked without priestly interpretation (*GM* II §16): internalisation
+      (`badConscience`), meaningless suffering, collapsing toward `WillObject.none`.
+    * Blocked *with* priestly interpretation (*GM* III §§15, 28): the ascetic
+      ideal interprets internalised suffering as guilt, giving suffering a
+      meaning and preserving willing (`nothingness`) against extinction. -/
+def genealogicalResponse (outwardBlocked priestlyInterpretation : Bool) : GenealogyState :=
+  if !outwardBlocked then
+    { outcome := .outwardDischarge, will := .lifeAffirming, sufferingHasMeaning := true }
+  else if priestlyInterpretation then
+    { outcome := .badConscience, will := .nothingness, sufferingHasMeaning := true }
+  else
+    { outcome := .badConscience, will := .none, sufferingHasMeaning := false }
 
-/-- *GM* III §28 ("man would rather will nothingness than not will"): when
-    outward discharge is blocked, the ascetic ideal preserves willing
-    (`hasWill = true`), unlike passive extinction (`hasWill = false`). -/
-theorem ascetic_preserves_willing :
-    hasWill (asceticResponse true).2 = true ∧ hasWill .none = false := by
+/-- *GM* II §16 without *GM* III: social enclosure alone internalises the drive
+    into bad conscience without yet giving suffering an ascetic meaning. -/
+theorem enclosure_alone_produces_meaningless_bad_conscience :
+    let s := genealogicalResponse true false
+    isSelfDirected s.outcome = true ∧
+      s.sufferingHasMeaning = false ∧
+      hasWill s.will = false := by
   decide
 
-/-- The cost of preserving willing under blocked discharge is internalisation:
-    the drive becomes self-directed (*GM* II §16). -/
-theorem ascetic_entails_bad_conscience :
-    isSelfDirected (asceticResponse true).1 = true := rfl
+/-- *GM* III §§15, 28 ("man would rather will nothingness than not will"):
+    priestly interpretation supplies meaning to suffering and preserves
+    willing (`hasWill = true`), at the cost of remaining self-directed. -/
+theorem priestly_ascetic_ideal_preserves_willing :
+    let s := genealogicalResponse true true
+    hasWill s.will = true ∧
+      s.sufferingHasMeaning = true ∧
+      isSelfDirected s.outcome = true := by
+  decide
 
 /-- Primary published works grounding this module. -/
 def genealogySources : List Work :=

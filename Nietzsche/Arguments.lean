@@ -1,92 +1,70 @@
 import Nietzsche.Basic
+import Nietzsche.Philosophy.EternalRecurrence
 
 namespace Nietzsche
 
 set_option autoImplicit false
 
-/-
-  Arguments: three of Nietzsche's argument-schemas as formal objects.
+/-!
+  Arguments: concrete instantiations of the formalised eternal-recurrence and
+  *amor fati* models from `Nietzsche.Philosophy.EternalRecurrence`, plus the
+  three-step overcoming preorder from *Also sprach Zarathustra*.
 
-  1. The demon of *The Gay Science* §341 (eternal recurrence): a finite
-     model of a life repeated every seven "moments", in which the recurrence
-     provably returns to its start — "this life as it is, and once more".
-
-  2. Amor fati as an idempotent affirmation operator: willing the same life
-     again is a fixed point, containing no complaint.
-
-  3. The Übermensch as the non-weak end of an overcoming order:
-     `overcomes` is reflexive, transitive, and total from the Übermensch.
-
-  These are toys formalising argument *shape*, not full exegesis; the
-  textual claims they model remain interpretive (README §9).
+  For the general polymorphic/inductive theorems (`∀ n > 0` periodicity,
+  sequence-preserving `LifeHistory` recurrence, and the three-way separation
+  of *amor fati*, resignation, and concealment), see
+  `Nietzsche.Philosophy.EternalRecurrence`.
 -/
 
-/-- One step of the recurrence: a seven-moment life cycling to its start. -/
-def recurrenceStep (x : Fin 7) : Fin 7 :=
-  ⟨(x.val + 1) % 7, Nat.mod_lt _ (by decide)⟩
+/-- Concrete 7-moment cycle: instantiates `Philosophy.cycleStep 7`. -/
+abbrev recurrenceStep (x : Fin 7) : Fin 7 :=
+  Philosophy.cycleStep 7 (by decide) x
 
-/-- Seven applications of a step: one full life cycle. -/
-def recCycle (f : Fin 7 → Fin 7) (x : Fin 7) : Fin 7 :=
-  f (f (f (f (f (f (f x))))))
+/-- Seven applications of `recurrenceStep`: one full life cycle. -/
+abbrev recCycle (x : Fin 7) : Fin 7 :=
+  Philosophy.iter recurrenceStep 7 x
 
-/-- After seven steps the same moment recurs: the life repeats exactly. -/
-theorem recurrence_returns (x : Fin 7) : recCycle recurrenceStep x = x := by
-  revert x
-  decide
+/-- After seven steps the same moment recurs (instantiating the general
+    `∀ n > 0` theorem `Philosophy.recurrence_after_period`). -/
+theorem recurrence_returns (x : Fin 7) : recCycle x = x :=
+  Philosophy.recurrence_after_period 7 (by decide) x
 
-/-- The step is never identity: recurrence is not stagnation but return. -/
-theorem recurrence_advances (x : Fin 7) : recurrenceStep x ≠ x := by
-  intro h
-  have hv : (x.val + 1) % 7 = x.val := congrArg Fin.val h
-  have hlt : x.val < 7 := x.isLt
-  omega
+/-- Each step in the 7-cycle genuinely advances (instantiating
+    `Philosophy.cycleStep_ne_self`). -/
+theorem recurrence_advances (x : Fin 7) : recurrenceStep x ≠ x :=
+  Philosophy.cycleStep_ne_self 7 (by decide) x
 
-/-- A life is a list of moments/events. -/
-abbrev Life := List Bool
+/-- A sample mixed life containing both necessary suffering and joy. -/
+def sampleLife : Philosophy.LifeHistory :=
+  [ { valence := .joy,       necessary := true }
+  , { valence := .suffering, necessary := true }
+  , { valence := .neutral,   necessary := false } ]
 
-/-- Amor fati: affirmation that wills the life exactly as it is — the
-    identity operator on events. -/
-def amorFati (life : Life) : Life := life
+theorem sampleLife_nonempty : sampleLife.length > 0 := by decide
 
-theorem amorFati_fixed : ∀ (l : Life), amorFati l = l := fun _ => rfl
+/-- *Amor fati* passes the sequence-indexed demon's test on `sampleLife`. -/
+theorem sampleLife_amorFati_passes :
+    Philosophy.PassesDemonTest .amorFati sampleLife sampleLife_nonempty :=
+  Philosophy.amorFati_passes_demon_test sampleLife sampleLife_nonempty
 
-/-- Idempotence: affirming the affirmed life adds nothing. -/
-theorem amorFati_idempotent (l : Life) :
-    amorFati (amorFati l) = amorFati l := rfl
+/-- Selective hedonism fails the demon's test infinitely often on `sampleLife`
+    (specifically at every return of its suffering moment at index 1). -/
+theorem sampleLife_selective_fails_infinitely_often :
+    ∀ k : Nat,
+      Philosophy.affirmsMoment .selective
+        (Philosophy.recurringAt sampleLife sampleLife_nonempty (1 + k * sampleLife.length)) =
+        false :=
+  Philosophy.selective_fails_infinitely_often sampleLife sampleLife_nonempty
+    ⟨1, by decide⟩ rfl
 
-/-- The two possible answers to the demon's question (§341): despair or
-    affirmation — both genuinely possible for the same lived life. -/
-inductive DemonReply where
-  | despair
-  | affirmation
-  deriving DecidableEq, Repr
-
-/-- The respondent's attitude towards the life offered. -/
-inductive Attitude where
-  | despairing
-  | affirming
-  deriving DecidableEq, Repr
-
-/-- The reply function: the same life is answered by despair or by
-    affirmation according to the respondent's attitude. -/
-def demonReply (_life : Life) : Attitude → DemonReply
-  | .despairing => .despair
-  | .affirming => .affirmation
-
-theorem demon_despairs_for_despairing_attitude :
-    demonReply [true] .despairing = DemonReply.despair := rfl
-
-theorem demon_affirms_for_affirming_attitude :
-    demonReply [true] .affirming = DemonReply.affirmation := rfl
-
-/-- The chain of human types in the overcoming order. -/
+/-- The chain of human types in the overcoming order (*Zarathustra* Prologue). -/
 inductive Man where
   | lastMan
   | man
   | ubermensch
   deriving DecidableEq, Repr
 
-/-- `overcomes a b`: a is at or beyond b in the overcoming order.  The
+/-- `overcomes a b`: `a` is at or beyond `b` in the overcoming order.  The
     Übermensch overcomes every type; the Last Man overcomes only himself. -/
 def overcomes : Man → Man → Bool
   | .lastMan, .lastMan => true

@@ -11,44 +11,53 @@ set_option autoImplicit false
   Formalises Nietzsche's early aesthetics of Attic tragedy
   (*The Birth of Tragedy* §§1–15, 24):
 
-  1. **Apollonian–Dionysian synthesis**: Attic tragedy arises only from the
-     creative tension of *both* the Apollonian drive (individuation, form,
-     measure, dream) and the Dionysian drive (dissolution of individuation,
-     intoxication, music) — uncorrupted by Socratic theoretical optimism.
-  2. **The Socratic turn** (*BT* §§12–15): Socratic rationalism ("virtue is
-     knowledge; sin is ignorance; the virtuous man is happy") expels the
-     Dionysian from drama, destroying the tragic synthesis.
-  3. **Aesthetic justification** (*BT* §§5, 24): existence and the world are
-     justified only as an aesthetic phenomenon, realised in the tragic union
-     rather than in moral or dialectical optimism.
+  1. **Apollonian–Dionysian synthesis (*BT* §1)**: Attic tragedy arises from
+     the union of Apollonian form/individuation and Dionysian music/depth,
+     uncorrupted by Socratic theoretical optimism.
+  2. **The Socratic-Euripidean turn (*BT* §§12–15)**: introducing Socratic
+     rationalist optimism ("virtue is knowledge; sin is ignorance; the
+     virtuous man is happy") expels the Dionysian from drama, destroying
+     tragedy.
+  3. **Aesthetic justification through pleasure in dissonance (*BT* §§5, 24)**:
+     distinct from the structural definition of Attic tragedy, §24 explains
+     aesthetic justification via tragic myth's capacity to confront primordial
+     suffering/dissonance (`confrontsDissonance`) and transfigure it through
+     Apollonian form (`transfiguresIntoPleasure`) — a mechanism precluded by
+     Socratic optimism, which denies tragic dissonance.
 -/
 
-/-- An artistic culture characterised by the presence of the Apollonian drive,
-    the Dionysian drive, and Socratic theoretical optimism. -/
+/-- An artistic culture characterised by its drives, its stance toward
+    tragic dissonance (*BT* §24), and whether Socratic optimism dominates. -/
 structure ArtisticCulture where
   apollonian : Bool
   dionysian : Bool
+  confrontsDissonance : Bool
   socraticOptimism : Bool
   deriving DecidableEq, Repr
 
-/-- Attic tragedy requires both Apollonian form and Dionysian depth without
-    Socratic suppression of the Dionysian (*BT* §§1, 12). -/
+/-- Attic tragedy (*BT* §1, §12): requires both Apollonian form and Dionysian
+    depth in tension without Socratic suppression. -/
 def isAtticTragedy (c : ArtisticCulture) : Bool :=
   c.apollonian && c.dionysian && !c.socraticOptimism
 
-/-- Aesthetic justification of existence in *The Birth of Tragedy* (§§5, 24)
-    is realised in the tragic synthesis. -/
-def aestheticallyJustified (c : ArtisticCulture) : Bool :=
-  isAtticTragedy c
+/-- *BT* §24 aesthetic justification: transfiguring tragic dissonance into
+    aesthetic pleasure requires confronting dissonance (which presupposes
+    Dionysian depth) and giving it Apollonian form, without Socratic denial. -/
+def justifiesViaDissonance (c : ArtisticCulture) : Bool :=
+  c.confrontsDissonance && c.apollonian && !c.socraticOptimism
 
-/-- The Socratic-Euripidean turn (*BT* §§12–15): introduces theoretical
-    optimism and expels the Dionysian element. -/
+/-- The Socratic-Euripidean turn (*BT* §§12–15): imposes Socratic theoretical
+    optimism (which treats suffering as remediable error rather than tragic
+    dissonance). -/
 def applySocraticTurn (c : ArtisticCulture) : ArtisticCulture :=
-  { c with dionysian := false, socraticOptimism := true }
+  { c with socraticOptimism := true }
 
 /-- Canonical Attic tragic culture (Aeschylus / Sophocles). -/
 def atticTragicCulture : ArtisticCulture :=
-  { apollonian := true, dionysian := true, socraticOptimism := false }
+  { apollonian := true
+    dionysian := true
+    confrontsDissonance := true
+    socraticOptimism := false }
 
 /-- Pure Apollonian culture (plastic/epic dream without Dionysian depth) is
     not tragedy. -/
@@ -67,26 +76,33 @@ theorem dionysian_without_apollonian_not_tragic (c : ArtisticCulture)
   rw [ha]
   simp
 
-/-- Any culture dominated by Socratic theoretical optimism fails to sustain
-    Attic tragedy (*BT* §§12–15). -/
-theorem socratic_optimism_precludes_tragedy (c : ArtisticCulture)
-    (hs : c.socraticOptimism = true) :
-    isAtticTragedy c = false := by
-  unfold isAtticTragedy
-  rw [hs]
+/-- Applying the Socratic turn destroys both Attic tragedy and aesthetic
+    justification via dissonance (*BT* §§12–15, 24). -/
+theorem socratic_turn_destroys_tragedy_and_justification (c : ArtisticCulture) :
+    isAtticTragedy (applySocraticTurn c) = false ∧
+      justifiesViaDissonance (applySocraticTurn c) = false := by
+  unfold applySocraticTurn isAtticTragedy justifiesViaDissonance
   simp
 
-/-- Applying the Socratic turn destroys tragedy for *every* culture `c`. -/
-theorem socratic_turn_destroys_tragedy (c : ArtisticCulture) :
-    isAtticTragedy (applySocraticTurn c) = false := by
-  unfold applySocraticTurn isAtticTragedy
-  simp
+/-- Any Attic tragic culture that confronts Dionysian dissonance achieves
+    *BT* §24's aesthetic justification. -/
+theorem tragic_culture_justifies_via_dissonance (c : ArtisticCulture)
+    (htrag : isAtticTragedy c = true)
+    (hdiss : c.confrontsDissonance = true) :
+    justifiesViaDissonance c = true := by
+  unfold isAtticTragedy at htrag
+  unfold justifiesViaDissonance
+  cases ha : c.apollonian <;> cases hd : c.dionysian <;> cases hs : c.socraticOptimism <;>
+    simp_all
 
-/-- Attic tragedy achieves the aesthetic justification of existence (*BT* §§5, 24). -/
-theorem attic_tragedy_is_justified :
-    isAtticTragedy atticTragicCulture = true ∧
-      aestheticallyJustified atticTragicCulture = true :=
-  ⟨rfl, rfl⟩
+/-- `isAtticTragedy` and `justifiesViaDissonance` are genuinely distinct
+    predicates: confronting dissonance with Apollonian form does not by itself
+    guarantee Dionysian music/tragedy. -/
+theorem tragedy_and_dissonance_justification_distinct :
+    ∃ c : ArtisticCulture,
+      justifiesViaDissonance c = true ∧ isAtticTragedy c = false :=
+  ⟨{ apollonian := true, dionysian := false, confrontsDissonance := true,
+     socraticOptimism := false }, rfl, rfl⟩
 
 /-- Primary published work grounding this module. -/
 def aestheticsSources : List Work :=

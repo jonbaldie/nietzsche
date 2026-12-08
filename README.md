@@ -17,7 +17,7 @@ Friedrich Nietzsche, grounded in his published output:
    structure of the major texts, first prominent appearances of thirteen
    theses, fourteen indexed doctrines, and six canonical German quotations.
 
-No external dependencies.  All 163 theorems are kernel-checked in pure Lean 4
+No external dependencies.  All 170 theorems are kernel-checked in pure Lean 4
 core (`lean-toolchain`: `4.36.0`) with zero `sorry`/`admit`/`axiom`
 declarations.
 
@@ -58,56 +58,69 @@ Nietzsche/
   Arguments.lean            compact finite argument schemas (7-cycle, overcoming)
 ```
 
-163 theorems (52 in `Nietzsche.Philosophy.*`, 111 in the corpus and grounding
+170 theorems (58 in `Nietzsche.Philosophy.*`, 112 in the corpus and grounding
 modules).  There are no `sorry`/`admit`/`axiom` declarations anywhere; all
 theorems depend only on standard Lean axioms (`propext`, `Quot.sound`) — not
 even `Classical.choice`.
 
 ## 1b. Formalised Philosophy (`Nietzsche.Philosophy`)
 
-Each module in `Nietzsche/Philosophy/` formalises a core pillar of Nietzsche's
-thought as general mathematical/logical structures and links directly to its
-attesting primary works in `Nietzsche.Corpus`:
+Each module in `Nietzsche/Philosophy/` formalises structural arguments and
+conceptual relations from a core pillar of Nietzsche's thought and links to
+its attesting published works in `Nietzsche.Corpus`:
 
 * **Genealogy (`Philosophy.Genealogy`)**: polymorphic master (*gut/schlecht*,
   primary affirmation) vs. slave (*gut/böse*, reactive negation) valuations
   over any trait space `α`.  Proves `slave_eq_revalue_master`,
   `master_never_evil`, `slave_never_bad`, `master_slave_disagree_everywhere`,
-  and **non-involutivity of revaluation** (`revalue_not_involutive`,
-  `revalue_never_produces_bad`): once *ressentiment* introduces `evil`, another
-  reactive flip cannot restore innocent noble `bad`.  Also formalises *GM* II
-  §16 and III §28 (`ascetic_preserves_willing`, `ascetic_entails_bad_conscience`).
+  and non-involutivity of the 3-valued revaluation operator
+  (`revalue_not_involutive`, `revalue_never_produces_bad`).  Separates the two
+  genealogical stages of *GM* II §16 (social enclosure → meaningless bad
+  conscience) and *GM* III §§15, 28 (priestly interpretation → ascetic ideal
+  preserving willing at the cost of self-directed guilt).
 * **Perspectivism (`Philosophy.Perspectivism`)**: perspectival systems over
   arbitrary domains, perspectives, and features.  Proves monotonicity of
   affective objectivity (`objectivity_monotone`, *GM* III §12), union-additivity
   (`objectivity_union`), strict enrichment under novel perspectives
   (`objectivity_strictly_enriched`), `no_view_from_nowhere`, and
-  `no_single_perspective_complete` under complementarity.  Also formalises the
-  six stages of *TI* "How the 'True World' Finally Became a Fable" and proves
-  `abolishing_true_world_abolishes_apparent`.
+  `no_single_perspective_complete` under complementarity (`HasBlindSpots`).
+  Models all six stages of *TI* "How the 'True World' Finally Became a Fable"
+  with distinct structural profiles (`fable_stages_distinct`) — preserving
+  Stage 4's "unattained → unknown" distinction and separating Stage 5 from
+  Stage 6 (`stage5_incoherent_forces_stage6`).
 * **Will to Power (`Philosophy.WillToPower`)**: psyche as a social structure of
   drives (*BGE* §§12, 19).  Proves `sublimate_preserves_vitality`,
   `extirpate_strictly_reduces_vitality`, and `sublimate_dominates_extirpate`
-  (*TI* "Morality as Anti-Nature" §1); uniqueness of the commanding drive in a
-  well-ordered hierarchy (`commander_unique`) vs. decadence when top drives tie
-  (`tied_top_drives_are_decadent`, *CW* §7); and unbounded self-overcoming
-  (`overcome_strictly_increases`, `self_overcoming_unbounded`, *Z* II, *BGE* §13).
+  (*TI* "Morality as Anti-Nature" §§1, 3); index-based uniqueness of a living
+  commanding drive (`commander_index_unique`), non-well-orderedness of
+  duplicates and arbitrary tied maxima (`duplicate_drives_not_wellOrdered`,
+  `tied_max_drives_not_wellOrdered`), and part-vs-whole decadence
+  (`autonomous_parts_are_decadent`, *CW* §7); plus iterated self-overcoming
+  (`overcomeAll_eq_add_sum`, `overcomeAll_strictly_increases`,
+  `overcomeAll_unbounded`, *Z* II, *BGE* §13).
 * **Eternal Recurrence & *Amor Fati* (`Philosophy.EternalRecurrence`)**:
-  cleanly separates (A) arbitrary-period finite recurrence (`∀ n > 0`,
+  connects (A) arbitrary-period finite recurrence (`∀ n > 0`,
   `recurrence_after_period`, `recurrence_infinitely_often`, `cycleStep_ne_self`)
-  from (B) the existential demon's test (*GS* §341, *Z* IV §10): proves
-  `amorFati_passes_demon_test`, `selective_fails_with_suffering`, and
-  `amorFati_strictly_stronger_than_resignation` (*EH* "Why I Am So Clever" §10).
+  to (B) sequence-preserving recurrence of a `LifeHistory` (`recurringAt`,
+  `recurringAt_period`, `recurringAt_preserves_order`, *GS* §341 "in the same
+  succession and sequence") and (C) the demon's test and *amor fati*: proves
+  `amorFati_passes_demon_test`, `selective_fails_infinitely_often`,
+  `entangled_joy_requires_affirming_suffering` (*Z* IV §10), and the three-way
+  separation of `amorFati`, `resignation`, and `concealment` over necessary
+  moments (`amorFati_resignation_concealment_hierarchy`, *EH* "Why I Am So
+  Clever" §10).
 * **Nihilism & Revaluation (`Philosophy.Nihilism`)**: cultural value-grounding
-  transition system (`transcendentGrounded` → `shadowOfGod` → `passiveNihilism`
-  / `activeNihilism` → `revaluation`).  Proves `shadowOfGod_incoherent` (*GS*
-  §108), irreversibility of the death of God (`no_return_to_transcendent`),
-  necessity of active nihilism before revaluation
-  (`revaluation_requires_active_nihilism`), and immanent coherence of
-  `revaluation`.
-* **Aesthetics (`Philosophy.Aesthetics`)**: Attic tragedy as the synthesis of
-  Apollonian form and Dionysian depth (*BT* §§1–15, 24).  Proves neither drive
-  alone produces tragedy and `socratic_turn_destroys_tragedy`.
+  transition system combining published diagnoses (*GS* §§108–109, 125, 343;
+  *Z* Prologue §5; *GM* III; *TI*) with the explicit *active*/*passive*
+  nihilism distinction from *Nachlass* 1887, `9[35]` (KSA 12, p. 350).  Proves
+  `shadowOfGod_incoherent`, path-quantified irreversibility
+  (`no_path_returns_to_transcendent`), and path-level necessity of active
+  nihilism before revaluation (`every_path_to_revaluation_visits_active`).
+* **Aesthetics (`Philosophy.Aesthetics`)**: Attic tragedy as Apollonian–Dionysian
+  synthesis (*BT* §§1–15) and *BT* §24 aesthetic justification via confronting
+  and transfiguring dissonance (`justifiesViaDissonance`, proved distinct from
+  `isAtticTragedy`).  Proves neither drive alone produces tragedy and
+  `socratic_turn_destroys_tragedy_and_justification`.
 
 ## 2. Scope
 
@@ -158,7 +171,7 @@ All dates below are encoded in `Nietzsche.Lifecycle`; the ages are
 | Event | Date | Theorem |
 | --- | ---- | ------- |
 | Born, Röcken | 15 October 1844 | — |
-| Basel professorship taken up (February 1869) | `ageAt born baselAppointment = 24` | `age_at_basel` |
+| Appointed to Basel professorship (February 1869; duties begun April 1869) | `ageAt born baselAppointment = 24` | `age_at_basel` |
 | Resigned the Basel chair | 1879 (10 calendar years) | `professor_tenure_years` |
 | Collapse, Turin | January 1889 (traditionally 3 January) | `age_at_collapse` (44) |
 | Died, Weimar | 25 August 1900 | `age_at_death` (55) |
@@ -243,7 +256,7 @@ first-prominent-appearance theorems:
 | Amor fati | *Die fröhliche Wissenschaft* | 1882 |
 | Übermensch | *Also sprach Zarathustra* | 1883 |
 | Will to power | *Also sprach Zarathustra* | 1883 |
-| Christian-morality critique | *Also sprach Zarathustra* | 1883 |
+| Christian-morality critique | *Morgenröthe* (Daybreak, §68) | 1881 |
 | Master–slave morality | *Jenseits von Gut und Böse* | 1886 |
 | Ressentiment | *Jenseits von Gut und Böse* | 1886 |
 | Perspectivism | *Jenseits von Gut und Böse* | 1886 |
@@ -267,16 +280,17 @@ objects over the corpus:
   eternal recurrence, amor fati, Übermensch, perspectivism, God is dead,
   herd morality, genealogy — each assigned a phase and a first work in the
   corpus.
-* **Value-systems as functions** (Genealogy I, toy model): the master's and
-  slave's valuations over an eight-trait ontology, with the proved identity
-  `slave = revalue ∘ master` — the slave revolt as a literal function
-  composition.
-* **Eternal recurrence** (`Arguments.lean`): a seven-moment life cycle with
-  the proved return theorem `recCycle step x = x` for every moment.
-* **Amor fati**: identity operator (proved fixed point and idempotence).
-* **The overcoming order**: a reflexive, transitive relation for which the
-  Übermensch provably overcomes all human types and the Last Man none but
-  himself.
+* **Value-systems as functions** (Genealogy I, concrete 8-trait instance):
+  the master's and slave's valuations over an eight-trait ontology, with
+  `slave = revalue ∘ master` and bridge theorems
+  (`masterValuation_instantiates_genealogy`,
+  `slaveValuation_instantiates_genealogy`) proving that the concrete table
+  instantiates the polymorphic model in `Philosophy.Genealogy`.
+* **Concrete instantiations (`Arguments.lean`)**: instantiates the general
+  `Philosophy.EternalRecurrence` theorems on a 7-moment cycle and a concrete
+  mixed `LifeHistory`, plus the three-step overcoming preorder (`Man`,
+  `overcomes`) for which the Übermensch overcomes all human types and the
+  Last Man none but himself.
 
 The trait model and phase assignments are interpretive (see §9); what is
 proved is that these formal objects satisfy their stated properties.

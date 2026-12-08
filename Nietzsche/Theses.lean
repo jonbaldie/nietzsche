@@ -66,7 +66,7 @@ theorem first_perspectivism : firstWith .perspectivism = some beyondGoodAndEvil 
 theorem first_herd_morality : firstWith .herdMorality = some gayScience := rfl
 
 theorem first_christian_morality_critique :
-    firstWith .christianMoralityCritique = some thusSpokeZarathustra := rfl
+    firstWith .christianMoralityCritique = some daybreak := rfl
 
 theorem first_nihilism : firstWith .nihilism = some genealogyOfMorals := rfl
 
