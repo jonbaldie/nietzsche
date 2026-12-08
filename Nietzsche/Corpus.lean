@@ -1,30 +1,34 @@
 /-
   The published output: bibliographic data.
 
-  Scope (README §2 gives the full discussion).  The corpus is every work
-  Nietzsche published in his lifetime (including the 1871 private
-  printing *Sokrates und die griechische Tragödie*), plus every substantial
-  work composed before the January 1889 collapse whose first publication
-  fell in the first posthumous wave (1893–1908) — including
-  *Die Philosophie im tragischen Zeitalter*, which is unfinished
-  (KSA: *unvollendete Schrift*) but was published posthumously:
+  Scope (README §2 gives the full discussion).  The corpus covers
+  Nietzsche's books, major philological studies, the 1871 private printing
+  *Sokrates und die griechische Tragödie*, and the 1882 poem cycle
+  *Idyllen aus Messina*, plus the substantial works composed before the
+  January 1889 collapse whose first publication fell in the first
+  posthumous wave (1893–1908) — including *Die Philosophie im tragischen
+  Zeitalter*, which is unfinished (KSA: *unvollendete Schrift*) but was
+  published posthumously:
   * nine principal books first published 1872–1889 (`principalWorks`);
   * three book-length lifetime supplements (`supplements`): the second
     and third parts of the *Menschliches* series and its free-standing
     sequel *Morgenröthe*;
-  * seven other lifetime publications (`otherLifetimeWorks`): the 1867–1873
-    Rheinisches Museum philological studies (including the 1869 inaugural
-    lecture *Homer und die klassische Philologie*) and the 1882 journal
-    poem cycle *Idyllen aus Messina*;
+  * eight other lifetime publications (`otherLifetimeWorks`): the 1867–1873
+    *Rheinisches Museum* philological studies, the 1869 inaugural lecture
+    *Homer und die klassische Philologie*, the 1871 private printing
+    *Sokrates und die griechische Tragödie*, and the 1882 journal poem
+    cycle *Idyllen aus Messina*;
   * six works composed before the collapse and first published in
     1893–1908 (`postCollapseWorks`): the Basel lectures on education, the
     early essay *Die Philosophie im tragischen Zeitalter*, the 1873 essay
     *Über Wahrheit und Lüge*, and the three 1888 books.  Of these, only
     *Ecce Homo* (1908) is strictly posthumous (after his death).
 
-  Correspondence, Nachlass notebooks, and unreleased prelectures — material
-  Nietzsche never prepared for publication as a work — are not in this
-  corpus, nor are translations.
+  Occasional short periodical pieces, open letters, and book reviews (such
+  as *Ein Neujahrswort an den Herausgeber der Wochenschrift „Im neuen
+  Reich“*, 1873, or *Literarisches Centralblatt* reviews), correspondence,
+  Nachlass notebooks, and unreleased prelectures are out of scope, as are
+  translations.
 
   Years are first-publication years in the original German.  Thesis
   attributions are interpretive and non-exhaustive (see `Nietzsche.Theses`).

@@ -52,24 +52,30 @@ while he was competent but usually shelved with their parent volume:
 the second and third parts of the *Menschliches* series and its
 free-standing sequel *Morgenröthe*.  **Other lifetime publications**
 are the 1867–1873 *Rheinisches Museum* philological studies (including
-the 1869 inaugural lecture *Homer und die klassische Philologie* and the
-Florentine-treatise study of the contest of Homer and Hesiod, in two
-instalments, 1870 and 1873) and the 1882 journal poem cycle *Idyllen aus
+the Florentine-treatise study of the contest of Homer and Hesiod, in two
+instalments, 1870 and 1873), the 1869 inaugural lecture *Homer und die
+klassische Philologie*, the 1871 private printing *Sokrates und die
+griechische Tragödie*, and the 1882 journal poem cycle *Idyllen aus
 Messina*.  (Public lectures whose first printings appeared only long
 after 1908 are unreleased prelectures under the scope rule: e.g. *Das
 griechische Musikdrama*, delivered 1870, first printed 1926.)  **Post-collapse works** are substantial works composed before
 the January 1889 collapse and first published in 1893–1908: the Basel
 lectures on education (delivered 1872, first serialized 1893), *Die
-Philosophie im tragischen Zeitalter* (1873; 1893), *Über Wahrheit und
+Philosophie im tragischen Zeitalter* (1873, unfinished / KSA
+*unvollendete Schrift*; 1893), *Über Wahrheit und
 Lüge* (1873; 1896), and the three 1888 books.  Only *Ecce Homo* (1908) is
 strictly posthumous.
 
-In scope, therefore, are every work Nietzsche published in his lifetime
-and every substantial work he composed before the collapse and published
-in the first posthumous wave (1893–1908).  Out of scope: correspondence,
-the Nachlass notebooks, and unreleased prelectures — material Nietzsche
-never prepared for publication as a work — and all translations.  German
-originals are primary; English titles are given for reference.
+In scope, therefore, are Nietzsche's books, major philological studies,
+the 1871 private printing *Sokrates und die griechische Tragödie*, the
+1882 poem cycle *Idyllen aus Messina*, and the substantial works he
+composed before the collapse and published in the first posthumous wave
+(1893–1908).  Out of scope: occasional short periodical pieces, open
+letters, and book reviews (such as *Ein Neujahrswort an den Herausgeber
+der Wochenschrift „Im neuen Reich“*, 1873, or *Literarisches Centralblatt*
+reviews), correspondence, the Nachlass notebooks, unreleased prelectures,
+and translations.  German originals are primary; English titles are given
+for reference.
 
 ## 3. Life dates
 
@@ -207,7 +213,7 @@ proved is that these formal objects satisfy their stated properties.
 Six quotations (`famousPassages`), each with work and section: the
 God-is-dead parable (GS §125), the eternal-recurrence thought experiment
 (GS §341, abridged), the monsters aphorism (BGE §146), "What does not
-kill me makes me stronger" (*Götzendämmerung*, Aphorismen und Pfeile §8),
+kill me makes me stronger" (*Götzendämmerung*, Sprüche und Pfeile §8),
 the why/how aphorism (§12), and "I am not a man, I am dynamite"
 (*Ecce Homo*, Warum ich ein Schicksal bin §1).  The theorem
 `passages_all_attested` proves every passage's work title is in the corpus.

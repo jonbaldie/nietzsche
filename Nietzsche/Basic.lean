@@ -64,10 +64,11 @@ structure Date where
   deriving Repr, DecidableEq
 
 /--
-  A book-length published work.  Years are calendar years.
-  `composedEnd` is the year composition was complete, so for manuscripts
-  published posthumously the gap between `composedEnd` and `firstPublished`
-  is visible in the data.
+  A published work in the corpus.  Years are calendar years.
+  `composedEnd` is the year composition ended (or was last worked on, for
+  unfinished drafts such as *Die Philosophie im tragischen Zeitalter*), so
+  for manuscripts published posthumously the gap between `composedEnd` and
+  `firstPublished` is visible in the data.
 -/
 structure Work where
   germanTitle : String

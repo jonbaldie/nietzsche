@@ -73,7 +73,7 @@ def demonReply (_life : Life) : Attitude → DemonReply
   | .despairing => .despair
   | .affirming => .affirmation
 
-theorem demon_despairs_for_desparing_attitude :
+theorem demon_despairs_for_despairing_attitude :
     demonReply [true] .despairing = DemonReply.despair := rfl
 
 theorem demon_affirms_for_affirming_attitude :
