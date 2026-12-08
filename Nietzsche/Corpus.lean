@@ -8,7 +8,7 @@
   January 1889 collapse whose first publication fell in the first
   posthumous wave (1893–1908) — including *Die Philosophie im tragischen
   Zeitalter*, which is unfinished (KSA: *unvollendete Schrift*) but was
-  published posthumously:
+  published after the collapse:
   * nine principal books first published 1872–1889 (`principalWorks`);
   * three book-length lifetime supplements (`supplements`): the second
     and third parts of the *Menschliches* series and its free-standing
