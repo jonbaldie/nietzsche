@@ -290,7 +290,7 @@ theorem cycle_reaches_all (n : Nat) (hn : n > 0) (i j : Fin n) :
     said Yes to all woe. All things are entangled, ensnared, enamored")**:
     derived purely from *local one-step causal dependence* (`RespectsLocalCause`)
     plus *cyclic recurrence* (`cycle_reaches_all`), without any global all-or-none
-    axiom: if you affirm even a single joy at index `j`, then you affirm every
+    premise: if you affirm even a single joy at index `j`, then you affirm every
     suffering moment at any index `i` in the recurring life `L`. -/
 theorem affirming_one_joy_entails_affirming_all_suffering
     (L : LifeHistory) (hL : L.length > 0) (wills : Fin L.length → Prop)
